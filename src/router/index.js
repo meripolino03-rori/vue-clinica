@@ -76,7 +76,18 @@ const router = createRouter({
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
-    if (to.hash) return { el: to.hash, behavior: 'smooth' }
+    if (to.hash) {
+      // la página se carga bajo demanda: esperar a que exista la sección
+      return new Promise(resolve => {
+        let intentos = 0
+        const buscar = () => {
+          if (document.querySelector(to.hash) || intentos++ > 20) {
+            resolve({ el: to.hash, top: 80, behavior: 'smooth' })
+          } else setTimeout(buscar, 50)
+        }
+        buscar()
+      })
+    }
     return { top: 0 }
   },
 })

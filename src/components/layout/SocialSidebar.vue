@@ -15,9 +15,7 @@
     target="_blank"
     rel="noopener noreferrer"
     class="wa-float"
-    :class="{ 'wa-float--hidden': ocultar }"
-    :aria-hidden="ocultar"
-    :tabindex="ocultar ? -1 : 0"
+    :class="{ 'wa-float--compact': compacto }"
     aria-label="Escríbenos por WhatsApp para agendar tu cita"
     @click="trackEvent('whatsapp_click', { ubicacion: 'boton_flotante' })"
   >
@@ -32,7 +30,8 @@ import { useRoute } from 'vue-router'
 import { SITE, waLink } from '@/config/site.js'
 import { trackEvent } from '@/composables/useConsent.js'
 
-// En el Inicio, el botón flotante aparece al bajar más allá de la portada
+// En la portada del Inicio el botón se muestra compacto (solo icono) para no tapar
+// el indicador de scroll; al bajar recupera su texto
 const route = useRoute()
 const scrollY = ref(window.scrollY)
 let raf = 0
@@ -40,7 +39,7 @@ const onScroll = () => {
   if (raf) return
   raf = requestAnimationFrame(() => { raf = 0; scrollY.value = window.scrollY })
 }
-const ocultar = computed(() => route.path === '/' && scrollY.value < window.innerHeight * 0.6)
+const compacto = computed(() => route.path === '/' && scrollY.value < window.innerHeight * 0.6)
 onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
@@ -101,12 +100,16 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 }
 .wa-float i { font-size: 1.45rem; line-height: 1; }
 .wa-float:hover { background: #6add89; transform: translateY(-3px); box-shadow: inset 0 2px 4px rgba(255,255,255,0.45), 0 12px 28px rgba(19, 78, 134, 0.3); }
-.wa-float--hidden {
-  opacity: 0 !important;
-  pointer-events: none;
-  translate: 0 24px !important;
+.wa-float--compact {
+  padding: 0;
+  width: 60px;
+  height: 60px;
+  justify-content: center;
 }
-.wa-float { transition: transform 0.2s ease, background 0.2s ease, opacity 0.35s ease, translate 0.35s ease; }
+.wa-float--compact i { font-size: 1.8rem; }
+.wa-float--compact .wa-float__label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
 
 .wa-float:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
 

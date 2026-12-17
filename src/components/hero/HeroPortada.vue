@@ -76,7 +76,7 @@
         <div class="hp__card-wrap hp__card-wrap--adults hp-depth" style="--depth: 38">
           <RouterLink to="/servicios/adultos" class="hp__card hp__card--dark hp__float2">
             <span class="hp__card-icon hp__card-icon--light" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M7.6 8.4l2.4.7M16.4 8.4l-2.4.7" /><circle cx="9" cy="10.6" r=".8" fill="#0B2E5C" /><circle cx="15" cy="10.6" r=".8" fill="#0B2E5C" /><path d="M9 15.4h6" /></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M7.8 10.2c.5-.9 1.9-.9 2.4 0M13.8 10.2c.5-.9 1.9-.9 2.4 0" /><path d="M7.5 13.2h9c0 2.6-2 4.3-4.5 4.3s-4.5-1.7-4.5-4.3z" fill="#0B2E5C" /></svg>
             </span>
             <span class="hp__card-text">
               <strong>Para adultos</strong>
@@ -85,26 +85,12 @@
           </RouterLink>
         </div>
 
-        <!-- Indicador de citas -->
-        <div class="hp__pill-wrap hp-depth" style="--depth: 46">
-          <div class="hp__pill hp__float">
-            <span class="hp__dot" aria-hidden="true"></span>Citas disponibles hoy
-          </div>
-        </div>
       </div>
 
-      <!-- Llamada a la acción -->
-      <a
-        :href="whatsappUrl"
-        target="_blank"
-        rel="noopener"
-        class="hp__cta hp-in"
-        style="--d: 0.6s"
-        @click="trackEvent('whatsapp_click', { ubicacion: 'portada' })"
-      >
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4A8.5 8.5 0 1 1 8 19.3z" /><path d="M9 9.5c.3 2.6 2.4 4.8 5 5.3l1.2-1.3 2 .9" /></svg>
-        Agenda tu cita por WhatsApp
-      </a>
+      <!-- Enlace al equipo -->
+      <RouterLink to="/nosotros" class="hp__team hp-in" style="--d: 0.6s">
+        Conoce a nuestro equipo <i class="bi bi-arrow-right" aria-hidden="true"></i>
+      </RouterLink>
 
       <!-- Contador -->
       <div class="hp__counter hp-in" style="--d: 0.75s">
@@ -112,7 +98,12 @@
         <p class="hp__counter-label">sonrisas cuidadas<br />en Huánuco</p>
       </div>
 
-      <p class="hp__tags hp-in" style="--d: 0.85s">NIÑOS&nbsp; / &nbsp;ADULTOS&nbsp; / &nbsp;ORTODONCIA&nbsp; / &nbsp;IMPLANTES</p>
+      <nav class="hp__tags hp-in" style="--d: 0.85s" aria-label="Especialidades">
+        <template v-for="(t, i) in especialidades" :key="t.texto">
+          <span v-if="i" class="hp__tags-sep" aria-hidden="true">/</span>
+          <RouterLink :to="t.to">{{ t.texto }}</RouterLink>
+        </template>
+      </nav>
 
       <!-- Indicador de scroll -->
       <div class="hp__scroll hp-in" style="--d: 0.95s">
@@ -135,6 +126,13 @@ import { waLink } from '@/config/site.js'
 import { trackEvent } from '@/composables/useConsent.js'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
+
+const especialidades = [
+  { texto: 'NIÑOS', to: '/servicios/infantil' },
+  { texto: 'ADULTOS', to: '/servicios/adultos' },
+  { texto: 'ORTODONCIA', to: '/servicios/adultos#tratamientos' },
+  { texto: 'IMPLANTES', to: '/servicios/adultos#tratamientos' },
+]
 
 // ⚠️ Pon aquí el número real de pacientes atendidos
 const SONRISAS = 1500
@@ -220,7 +218,7 @@ onUnmounted(() => {
   /* Tamaño de la mascota según el alto de la pantalla (todo el escenario escala con él) */
   --m: clamp(170px, calc(36vh - 40px), 380px);
   color: #fff;
-  background: radial-gradient(120% 90% at 50% 15%, #3F84D4 0%, #1F5FAE 45%, #0E3D7A 100%);
+  background: radial-gradient(120% 90% at 50% 12%, #2C6CB5 0%, #19538F 45%, #0D3563 100%);
   isolation: isolate;
 }
 
@@ -228,7 +226,7 @@ onUnmounted(() => {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 2.5vh 6rem 2vh;
+  padding: clamp(2.5rem, 6.5vh, 4.75rem) 6rem clamp(2.5rem, 6vh, 4.5rem);
   min-height: calc(90vh - var(--navbar-height));
   display: flex;
   flex-direction: column;
@@ -248,7 +246,7 @@ onUnmounted(() => {
   left: calc(50% + var(--x) * 100%);
   top: calc(45% + var(--y) * 100%);
   translate: -50% -50%;
-  background: radial-gradient(circle, rgba(170, 215, 255, 0.35) 0%, rgba(170, 215, 255, 0) 65%);
+  background: radial-gradient(circle, rgba(142, 197, 255, 0.2) 0%, rgba(142, 197, 255, 0) 65%);
   pointer-events: none;
   z-index: -1;
 }
@@ -275,7 +273,7 @@ onUnmounted(() => {
   top: 80px;
   width: 560px;
   height: 560px;
-  background: rgba(160, 205, 255, 0.22);
+  background: rgba(142, 197, 255, 0.12);
   filter: blur(70px);
   transform: translate(calc(var(--x) * -30px), calc(var(--y) * -30px));
 }
@@ -336,7 +334,7 @@ onUnmounted(() => {
   width: var(--m);
   height: var(--m);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(220, 240, 255, 0.55) 0%, rgba(220, 240, 255, 0) 68%);
+  background: radial-gradient(circle, rgba(190, 225, 255, 0.38) 0%, rgba(190, 225, 255, 0) 68%);
 }
 
 .hp__orbit {
@@ -485,90 +483,47 @@ onUnmounted(() => {
 .hp__card--light .hp__card-text span { color: #33557F; }
 .hp__card--dark .hp__card-text span { color: #D6E8FF; }
 
-/* Indicador */
-.hp__pill-wrap {
-  position: absolute;
-  left: calc(50% + var(--m) * 0.47);
-  top: calc(var(--m) * 0.05);
-}
-
-.hp__pill {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 0.94rem;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.hp__dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #4ADE80;
-  animation: hp-pulso 2.2s ease-out infinite;
-}
-
 /* ============================================================
    CTA, CONTADOR, ETIQUETAS, SCROLL
 ============================================================ */
-.hp__cta {
+/* Enlace "Conoce a nuestro equipo" (mismo estilo que la portada anterior) */
+.hp__team {
   position: relative;
   z-index: 2;
-  margin-top: 2vh;
+  margin-top: 2.5vh;
   display: inline-flex;
   align-items: center;
-  gap: 12px;
-  height: clamp(50px, 6.6vh, 64px);
-  padding: 0 36px;
-  border-radius: 999px;
-  background: #4ADE80;
-  color: #0B2E5C;
+  gap: 8px;
+  padding: 0.7rem 0.5rem;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.15rem;
   text-decoration: none;
-  font-weight: 800;
-  font-size: 1.25rem;
-  box-shadow: 0 16px 36px rgba(8, 40, 90, 0.35);
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: color 0.25s ease;
 }
 
-.hp__cta::before {
-  /* onda de atención */
+.hp__team::after {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  z-index: -2;
-  animation: hp-pulso 2.2s ease-out infinite;
+  left: 0.5rem;
+  right: 2.1rem;
+  bottom: 0.45rem;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.hp__cta::after {
-  /* brillo que cruza al pasar el cursor */
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s ease;
-}
-
-.hp__cta:hover { transform: translateY(-2px) scale(1.03); background: #6EE7A0; color: #0B2E5C; box-shadow: 0 20px 44px rgba(8, 40, 90, 0.45); }
-.hp__cta:hover::after { transform: translateX(120%); }
-.hp__cta:active { transform: scale(0.98); }
-.hp__cta:focus-visible { outline: 3px solid #FFE68A; outline-offset: 4px; }
+.hp__team i { font-size: 1.2rem; transition: transform 0.25s ease; }
+.hp__team:hover { color: #86EFAC; }
+.hp__team:hover::after { transform: scaleX(0.4); }
+.hp__team:hover i { transform: translateX(5px); }
+.hp__team:focus-visible { outline: 3px solid #FFE68A; outline-offset: 4px; border-radius: 6px; }
 
 .hp__counter {
   position: absolute;
   left: 6rem;
-  bottom: 4vh;
+  bottom: clamp(2.5rem, 6vh, 4.5rem);
   text-align: left;
 }
 
@@ -590,16 +545,32 @@ onUnmounted(() => {
 .hp__tags {
   margin: 0;
   padding-top: 2.2vh;
-  font-size: 0.94rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #D6E8FF;
 }
 
+.hp__tags a {
+  color: #D6E8FF;
+  text-decoration: none;
+  padding: 0.25rem 0.1rem;
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.hp__tags a:hover { color: #86EFAC; border-color: currentColor; }
+.hp__tags-sep { opacity: 0.6; }
+
 .hp__scroll {
   position: absolute;
   right: 6rem;
-  bottom: 3vh;
+  bottom: clamp(2rem, 5vh, 4rem);
   width: 130px;
   height: 130px;
 }
@@ -654,7 +625,7 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .hp-in { animation: none; opacity: 1; translate: none; }
   .hp__float, .hp__float2, .hp__orbit, .hp__scroll-ring, .hp__dot,
-  .hp__spark, .hp__cta::before, .hp__scroll-btn svg { animation: none; }
+  .hp__spark, .hp__scroll-btn svg { animation: none; }
   .hp__tilt, .hp__title, .hp-depth, .hp__blob { transform: none; translate: none; }
 }
 
@@ -665,8 +636,6 @@ onUnmounted(() => {
   .hp__inner { padding-left: 3rem; padding-right: 3rem; }
   .hp__counter { left: 3rem; }
   .hp__scroll { right: 3rem; }
-  .hp__card-wrap--kids { right: calc(50% + 190px); }
-  .hp__card-wrap--adults { left: calc(50% + 190px); }
 }
 
 /* Tablet: las tarjetas pasan debajo de la mascota */
@@ -688,7 +657,6 @@ onUnmounted(() => {
     max-width: 520px;
   }
   .hp__card-wrap { position: static; }
-  .hp__pill-wrap { left: auto; right: 0; top: 10px; }
   .hp__counter {
     position: static;
     margin-top: 1.75rem;
@@ -710,15 +678,13 @@ onUnmounted(() => {
   .hp__bubble { font-size: 0.9rem; padding: 10px 14px; }
   .hp__bubble span { font-size: 0.8rem; }
   .hp__spark--1 { width: 24px; height: 24px; }
-  .hp__pill-wrap { right: -4px; top: 6px; }
-  .hp__pill { font-size: 0.78rem; padding: 7px 12px; gap: 7px; }
 
   .hp__card-wrap { width: 100%; }
   .hp__card { padding: 14px 18px 14px 14px; }
   .hp__card-text strong { font-size: 1.1rem; }
 
-  .hp__cta { width: 100%; justify-content: center; height: 58px; padding: 0 20px; font-size: 1.05rem; margin-top: 1.5rem; }
+  .hp__team { font-size: 1.05rem; margin-top: 1.25rem; }
   .hp__counter-num { font-size: 2.75rem; }
-  .hp__tags { font-size: 0.72rem; letter-spacing: 0.08em; }
+  .hp__tags { font-size: 0.7rem; letter-spacing: 0.08em; gap: 0.25rem 0.5rem; }
 }
 </style>

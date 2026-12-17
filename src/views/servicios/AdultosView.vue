@@ -51,7 +51,7 @@
         </section>
 
         <!-- 2. TRATAMIENTOS -->
-        <section class="adults-treatments">
+        <section id="tratamientos" class="adults-treatments">
             <div class="adults-container">
                 <div class="adults-treatments__header">
                     <div>
