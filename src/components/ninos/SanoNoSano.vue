@@ -15,18 +15,17 @@
         <button type="button" class="sn__btn sn__btn--no" :disabled="!!respuesta" @click="responder(false)">😖 ¡Cuidado!</button>
       </div>
 
-      <p class="sn__feedback" aria-live="polite">
-        <template v-if="respuesta">
-          <strong>{{ respuesta === 'bien' ? '¡Muy bien!' : '¡Casi!' }}</strong> {{ actual.porque }}
-        </template>
-      </p>
-
-      <Transition name="sn-tip">
-        <div v-if="respuesta && actual.consejo" class="sn__consejo-tip">
-          <span class="sn__consejo-icono" aria-hidden="true">💡</span>
-          <p><strong>Recomendación:</strong> {{ actual.consejo }}</p>
-        </div>
-      </Transition>
+      <!-- Espacio fijo para la respuesta: la ventana no cambia de tamaño -->
+      <div class="sn__respuesta" aria-live="polite">
+        <Transition name="sn-tip">
+          <div v-if="respuesta" :key="indice" class="sn__caja" :class="'sn__caja--' + respuesta">
+            <p class="sn__caja-txt">
+              <strong>{{ respuesta === 'bien' ? '¡Muy bien!' : '¡Ups, no era!' }}</strong> {{ actual.porque }}
+            </p>
+            <p v-if="actual.consejo" class="sn__caja-consejo"><span aria-hidden="true">💡</span> {{ actual.consejo }}</p>
+          </div>
+        </Transition>
+      </div>
     </template>
 
     <div v-else class="sn__final" aria-live="polite">
@@ -135,7 +134,7 @@ onUnmounted(() => clearTimeout(espera))
 }
 
 .sn__burbuja--bien { border-color: #80e89b; box-shadow: 0 7px 0 #4cc274; }
-.sn__burbuja--mal  { border-color: #FFE68A; box-shadow: 0 7px 0 #FFD95A; animation: sn-no 0.4s; }
+.sn__burbuja--mal  { border-color: #f5a3a3; box-shadow: 0 7px 0 #e57373; animation: sn-no 0.4s; }
 
 @keyframes sn-no {
   0%, 100% { transform: translateX(0); }
@@ -176,24 +175,40 @@ onUnmounted(() => clearTimeout(espera))
 .sn__btn--si:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #4cc274; }
 .sn__btn--no:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 2px 0 #FFD95A; }
 
-.sn__feedback { margin: 0; min-height: 3em; color: #33557f; font-size: var(--text-small); line-height: 1.45; max-width: 300px; }
-.sn__feedback strong { color: #134e86; }
 
-.sn__consejo-tip {
+.sn__respuesta {
+  width: 100%;
+  max-width: 340px;
+  min-height: 132px;
   display: flex;
   align-items: flex-start;
-  gap: 0.6rem;
-  max-width: 330px;
-  text-align: left;
-  background: #FFF6CC;
-  border: 2px solid #FFE68A;
-  border-radius: 18px;
-  padding: 0.7rem 0.9rem;
-  box-shadow: 0 4px 0 #FFD95A;
+  justify-content: center;
 }
 
-.sn__consejo-tip p { margin: 0; color: #134e86; font-size: 0.9rem; line-height: 1.45; }
-.sn__consejo-icono { font-size: 1.3rem; line-height: 1; }
+.sn__caja {
+  width: 100%;
+  text-align: left;
+  border-radius: 18px;
+  padding: 0.7rem 0.95rem;
+  border: 2px solid var(--b);
+  background: var(--bg);
+  box-shadow: 0 4px 0 var(--b);
+}
+
+.sn__caja--bien { --bg: #e9fbef; --b: #80e89b; --t: #1a7a43; }
+.sn__caja--mal  { --bg: #fdecec; --b: #f5a3a3; --t: #b42323; }
+
+.sn__caja-txt { margin: 0; color: #134e86; font-size: 0.9rem; line-height: 1.45; }
+.sn__caja-txt strong { color: var(--t); }
+
+.sn__caja-consejo {
+  margin: 0.4rem 0 0;
+  padding-top: 0.4rem;
+  border-top: 1px dashed var(--b);
+  color: #134e86;
+  font-size: 0.86rem;
+  line-height: 1.4;
+}
 
 .sn-tip-enter-active { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
 .sn-tip-leave-active { transition: opacity 0.2s ease; }

@@ -10,16 +10,12 @@
           <p>Visítanos en el corazón de Huánuco. Escríbenos, llámanos o ven directamente: te atendemos con gusto.</p>
         </div>
       </div>
+      <!-- Ola hacia el formulario -->
+      <svg class="hero-ct__ola" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="hero-ct__ola-back" d="M0 40 C 240 90 480 0 720 40 S 1200 90 1440 30 V100 H0 Z" />
+        <path class="hero-ct__ola-front" d="M0 60 C 200 20 420 100 720 60 S 1240 20 1440 64 V100 H0 Z" />
+      </svg>
     </section>
-
-    <!-- Divisor entre la portada y el formulario -->
-    <div class="ct-divisor" aria-hidden="true">
-      <span class="ct-divisor__linea"></span>
-      <span class="ct-divisor__centro">
-        <img :src="dienteOrbita" alt="" width="44" height="30" />
-      </span>
-      <span class="ct-divisor__linea ct-divisor__linea--der"></span>
-    </div>
 
     <!-- FORMULARIO -->
     <section class="formulario">
@@ -203,60 +199,32 @@ function enviarFormulario() {
 /* ============================================================
    HERO
 ============================================================ */
-.contacto-top {
-  background:
-    radial-gradient(ellipse 60% 45% at 95% 5%, rgba(142, 197, 255, 0.45), transparent 70%),
-    linear-gradient(170deg, #0d3560 0%, #134e86 38%, #134e86 100%);
-}
+.contacto-top { background: #134e86; }
 
+/* Portada en un azul más claro, separada del formulario con una ola */
 .hero-ct {
-  background: transparent;
+  position: relative;
+  background:
+    radial-gradient(ellipse 55% 60% at 90% 0%, rgba(142, 197, 255, 0.55), transparent 70%),
+    linear-gradient(160deg, #1c64a8 0%, #2C6CB5 55%, #3b7fc4 100%);
   overflow: hidden;
   display: flex;
   align-items: center;
   margin-top: calc(-1 * var(--navbar-height));
-  padding: calc(var(--navbar-height) + 4.5rem) 0 2.5rem;
+  padding: calc(var(--navbar-height) + 4.5rem) 0 6.5rem;
 }
 
-/* Divisor: dos líneas que se desvanecen y el diente al centro */
-.ct-divisor {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 0 2rem;
+.hero-ct__ola {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 90px;
 }
 
-.ct-divisor__linea {
-  flex: 1;
-  height: 2px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, transparent, rgba(128, 232, 155, 0.8));
-}
+.hero-ct__ola-back { fill: rgba(19, 78, 134, 0.45); }
+.hero-ct__ola-front { fill: #134e86; }
 
-.ct-divisor__linea--der {
-  background: linear-gradient(90deg, rgba(128, 232, 155, 0.8), transparent);
-}
-
-.ct-divisor__centro {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04);
-  flex-shrink: 0;
-}
-
-.ct-divisor__centro img {
-  width: 44px;
-  height: auto;
-  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
-}
 
 .hero-ct__inner {
   width: 100%;
@@ -370,7 +338,7 @@ function enviarFormulario() {
 ============================================================ */
 .formulario {
   background: transparent;
-  padding: 3rem 0 5rem;
+  padding: 2.5rem 0 5rem;
 }
 
 .formulario__inner {
@@ -707,6 +675,8 @@ function enviarFormulario() {
 
 @media (max-width: 768px) {
   .hero-ct__inner        { padding: 0 1.5rem; }
+  .hero-ct               { padding-bottom: 4.5rem; }
+  .hero-ct__ola          { height: 50px; }
   .form__row             { grid-template-columns: 1fr; }
   .info__items           { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
   .formulario__form      { padding: 1.5rem; }
