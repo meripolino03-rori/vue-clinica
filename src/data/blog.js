@@ -66,7 +66,7 @@ export const articulos = [
     autorId: 'lincol',
     fecha: '10 Enero 2024',
     tiempo_lectura: '5 min',
-    categorias: ['Estética', 'Salud Bucal'],
+    categorias: ['Estética'],
   },
   {
     slug: 'ortodoncia-adultos',
@@ -134,7 +134,7 @@ export const articulos = [
     autorId: 'deysi',
     fecha: '8 Octubre 2023',
     tiempo_lectura: '5 min',
-    categorias: ['Salud Bucal', 'Prevención', 'Niños'],
+    categorias: ['Prevención', 'Niños'],
   },
   {
     slug: 'enfermedad-periodontal',
@@ -156,7 +156,7 @@ export const articulos = [
     autorId: 'lincol',
     fecha: '15 Septiembre 2023',
     tiempo_lectura: '6 min',
-    categorias: ['Salud Bucal', 'Adultos', 'Prevención'],
+    categorias: ['Adultos', 'Prevención'],
   },
   {
     slug: 'primer-visita-dentista-ninos',

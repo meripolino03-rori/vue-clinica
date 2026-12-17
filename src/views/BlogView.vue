@@ -218,12 +218,14 @@ function resetFiltros() {
 
 /* ===== FILTROS (cristal) ===== */
 .filtros {
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: blur(14px) saturate(1.3);
-  -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  padding: 1rem 0;
-  position: relative;
-  z-index: 1;
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  padding: 0.85rem 0;
+  /* se queda fija bajo el navbar al bajar: los artículos se ven borrosos detrás */
+  position: sticky;
+  top: var(--navbar-height);
+  z-index: 100;
   border-bottom: 1px solid rgba(128, 232, 155, 0.45);
   box-shadow: 0 8px 24px rgba(19, 78, 134, 0.06);
 }
@@ -262,8 +264,8 @@ function resetFiltros() {
   border: 1.5px solid #dbe7f3;
   border-radius: 16px;
   padding: 0 0.5rem 0 1rem;
-  height: 48px;
-  flex: 0 0 250px;
+  height: 44px;
+  flex: 0 0 230px;
   box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(19, 78, 134, 0.06);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -306,10 +308,15 @@ function resetFiltros() {
   flex: 1;
   min-width: 0;
   display: flex;
-  flex-wrap: wrap;
   gap: 0.4rem;
   padding: 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  /* si no caben todos, se deslizan y el borde derecho se difumina */
+  mask-image: linear-gradient(to right, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 93%, transparent);
 }
+.filtros__cats::-webkit-scrollbar { display: none; }
 .filtros__cats::-webkit-scrollbar { display: none; }
 
 .filtros__cat {
@@ -317,8 +324,8 @@ function resetFiltros() {
   border: 1.5px solid #dbe7f3;
   color: #134e86;
   font-weight: 700;
-  font-size: 0.86rem;
-  padding: 0.4rem 0.8rem;
+  font-size: 0.84rem;
+  padding: 0.38rem 0.75rem;
   border-radius: 999px;
   cursor: pointer;
   white-space: nowrap;
@@ -385,18 +392,7 @@ function resetFiltros() {
   background: #e3eefb;
 }
 
-/* destello tipo espejo que cruza la foto al pasar el cursor */
-.bcard__img::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
-  transform: translateX(-120%);
-  transition: transform 0.8s ease;
-  pointer-events: none;
-}
-
-.bcard:hover .bcard__img::after { transform: translateX(120%); }
+.bcard__img img { filter: brightness(1.06) saturate(1.08); }
 
 .bcard__img img {
   width: 100%;
@@ -515,6 +511,7 @@ function resetFiltros() {
 
 @media (max-width: 768px) {
   .blog__grid { grid-template-columns: 1fr; }
+  .filtros { position: relative; top: 0; }   /* en móvil no se fija para no tapar la pantalla */
   .filtros__inner { flex-direction: column; align-items: stretch; gap: 0.75rem; }
   /* en móvil los temas se deslizan en una sola línea */
   .filtros__cats {

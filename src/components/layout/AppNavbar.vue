@@ -264,9 +264,10 @@ onUnmounted(() => {
   left: 50%;
   transform: translateX(-50%) translateY(-6px);
   min-width: 210px;
-  background: #fff;
+  background: #134e86;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
-  box-shadow: 0 12px 28px rgba(13, 53, 96, 0.18);
+  box-shadow: 0 14px 30px rgba(8, 30, 60, 0.35);
   padding: 0.4rem;
   opacity: 0;
   pointer-events: none;
@@ -295,15 +296,15 @@ onUnmounted(() => {
   border-radius: 8px;
   font-size: 0.95rem;
   font-weight: 600;
-  color: #1A1A2E;
+  color: rgba(255, 255, 255, 0.9);
   text-decoration: none;
   white-space: nowrap;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .dropdown__item:hover,
-.dropdown__item:focus-visible { background: #eef4fb; color: #134e86; }
-.dropdown__item.router-link-active { color: #134e86; font-weight: 800; }
+.dropdown__item:focus-visible { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.dropdown__item.router-link-active { color: #80e89b; font-weight: 800; }
 
 /* ── CTA ── */
 .navbar__cta {
