@@ -11,9 +11,6 @@
             Profesionales capacitados y tecnología moderna para que sonrías con confianza.
           </p>
           <div class="hero__actions">
-            <a :href="whatsappUrl" target="_blank" rel="noopener" class="hero__btn--primary">
-              <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
-            </a>
             <RouterLink to="/nosotros" class="hero__link-secondary">Conoce a nuestro equipo <i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
           <ul class="hero__benefits">

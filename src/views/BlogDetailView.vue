@@ -1,12 +1,7 @@
 <template>
-  <main v-if="articulo" class="post">
+  <main class="blog-detail" v-if="articulo">
 
-    <!-- Barra de progreso de lectura -->
-    <div class="post__progress" aria-hidden="true">
-      <span :style="{ transform: `scaleX(${progreso})` }"></span>
-    </div>
-
-    <!-- ===== HERO ===== -->
+    <!-- HERO -->
     <section class="post-hero">
       <div class="post-hero__inner">
         <nav class="post-hero__crumbs" aria-label="Ruta de navegación">
@@ -25,10 +20,10 @@
 
         <div class="post-hero__meta">
           <span class="post-hero__autor">
-            <span class="avatar" aria-hidden="true">{{ iniciales }}</span>
+            <img class="avatar" :src="autor.foto" :alt="autor.nombre" />
             <span>
-              <strong>{{ articulo.autor }}</strong>
-              <small>Clínica Dental San Martín de Porres</small>
+              <strong>{{ autor.nombre }}</strong>
+              <small>{{ autor.especialidad }} · {{ autor.cop }}</small>
             </span>
           </span>
           <span><i class="bi bi-calendar3" aria-hidden="true"></i> {{ articulo.fecha }}</span>
@@ -37,223 +32,128 @@
       </div>
     </section>
 
-    <!-- ===== IMAGEN (polaroid, como en Nosotros) ===== -->
-    <div class="post-cover">
-      <div class="post-cover__frame">
-        <img :src="articulo.imagen" :alt="articulo.titulo" fetchpriority="high" />
-      </div>
-    </div>
+    <!-- CONTENIDO -->
+    <section class="detail-body">
+      <div class="container detail-body__inner">
 
-    <!-- ===== CONTENIDO ===== -->
-    <section class="post-body">
-      <div class="container post-body__inner">
-
-        <article ref="articleRef" class="post-article">
-          <p class="post-article__lead">{{ articulo.resumen }}</p>
-
-          <div class="post-article__content">
+        <article class="detail-article">
+          <p class="detail-article__resumen">{{ articulo.resumen }}</p>
+          <div class="detail-article__content">
             <p v-for="(parrafo, i) in parrafos" :key="i">{{ parrafo }}</p>
           </div>
 
-          <aside class="post-article__note">
-            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
-            <p>
-              Este artículo es informativo y no reemplaza una consulta. Cada caso es distinto:
-              si tienes molestias, agenda una evaluación con nuestros especialistas.
-            </p>
-          </aside>
-
-          <div class="post-article__tags">
-            <span>Temas:</span>
-            <RouterLink
-              v-for="cat in articulo.categorias"
-              :key="cat"
-              :to="{ path: '/blog', query: { tema: cat } }"
-            >#{{ cat }}</RouterLink>
-          </div>
-
-          <!-- CTA dentro del artículo -->
-          <div class="post-cta">
-            <img src="@/assets/images/diente-agenda.webp" alt="" aria-hidden="true" />
-            <div>
-              <h2>¿Te identificas con lo que leíste?</h2>
-              <p>Agenda una evaluación y resolvemos tus dudas en persona.</p>
-            </div>
-            <a :href="whatsappUrl" target="_blank" rel="noopener" class="btn-cta">
+          <!-- CTA -->
+          <div class="detail-cta">
+            <p>¿Tienes dudas sobre este tema? Consúltanos sin compromiso.</p>
+            <a :href="whatsappUrl" target="_blank" rel="noopener" class="detail-cta__btn">
               <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
             </a>
           </div>
         </article>
 
-        <!-- ===== SIDEBAR ===== -->
-        <aside class="post-side">
-          <div class="side-card side-card--autor">
-            <span class="avatar avatar--lg" aria-hidden="true">{{ iniciales }}</span>
+        <!-- SIDEBAR -->
+        <aside class="detail-sidebar">
+          <div class="sidebar-autor">
+            <img loading="lazy" decoding="async" :src="autor.foto" :alt="autor.nombreCompleto" />
             <div>
-              <h3>{{ articulo.autor }}</h3>
-              <p>Especialista de la Clínica Dental San Martín de Porres, Huánuco.</p>
+              <h4>{{ autor.nombreCompleto }}</h4>
+              <span>{{ autor.especialidad }} · {{ autor.cop }}</span>
             </div>
           </div>
 
-          <div class="side-card side-card--share">
-            <h3>Comparte este artículo</h3>
-            <div class="share">
-              <a :href="shareWhatsapp" target="_blank" rel="noopener" class="share__btn share__btn--wa" aria-label="Compartir por WhatsApp">
-                <i class="bi bi-whatsapp" aria-hidden="true"></i>
-              </a>
-              <a :href="shareFacebook" target="_blank" rel="noopener" class="share__btn share__btn--fb" aria-label="Compartir en Facebook">
-                <i class="bi bi-facebook" aria-hidden="true"></i>
-              </a>
-              <button type="button" class="share__btn share__btn--link" :aria-label="copiado ? 'Enlace copiado' : 'Copiar enlace'" @click="copiarEnlace">
-                <i class="bi" :class="copiado ? 'bi-check-lg' : 'bi-link-45deg'" aria-hidden="true"></i>
-              </button>
-              <span v-if="copiado" class="share__ok" role="status">¡Enlace copiado!</span>
+          <div class="sidebar-cats">
+            <h4>Categorías</h4>
+            <div class="sidebar-cats__list">
+              <RouterLink
+                v-for="cat in articulo.categorias"
+                :key="cat"
+                to="/blog"
+                class="sidebar-cat"
+              >
+                <i class="bi bi-tag"></i> {{ cat }}
+              </RouterLink>
             </div>
           </div>
 
-          <div class="side-card side-card--cta">
-            <img src="@/assets/images/diente-sonrisa.webp" alt="" aria-hidden="true" />
-            <h3>Tu primera evaluación empieza con un mensaje</h3>
-            <p>{{ SITE.horarios.map(h => `${h.dias}: ${h.horas}`).join(' · ') }}</p>
-            <a :href="whatsappUrl" target="_blank" rel="noopener" class="btn-cta">
-              <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
-            </a>
+          <div class="sidebar-relacionados" v-if="relacionados.length">
+            <h4>Artículos relacionados</h4>
+            <div class="sidebar-rel__list">
+              <RouterLink
+                v-for="r in relacionados"
+                :key="r.slug"
+                :to="'/blog/' + r.slug"
+                class="sidebar-rel__item"
+              >
+                <img loading="lazy" decoding="async" :src="r.imagen" :alt="r.titulo" />
+                <div>
+                  <p>{{ r.titulo }}</p>
+                  <span><i class="bi bi-clock"></i> {{ r.tiempo_lectura }}</span>
+                </div>
+              </RouterLink>
+            </div>
           </div>
         </aside>
 
       </div>
     </section>
 
-    <!-- ===== SIGUE LEYENDO ===== -->
-    <section class="post-more">
-      <div class="container">
-        <div class="post-more__header">
-          <span class="tag-pill">
-            <img src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="tag-pill__icon" />
-            Sigue aprendiendo
-          </span>
-          <h2>Artículos relacionados</h2>
-        </div>
-        <div class="post-more__grid">
-          <BlogCard v-for="r in relacionados" :key="r.slug" :articulo="r" />
-        </div>
-        <div class="post-more__all">
-          <RouterLink to="/blog" class="post-more__link">
-            Ver todos los artículos <i class="bi bi-arrow-right" aria-hidden="true"></i>
-          </RouterLink>
-        </div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Artículo inexistente -->
-  <main v-else class="post-404">
+  <!-- 404 -->
+  <main v-else class="blog-404">
     <div class="container">
-      <img src="@/assets/images/icono-diente.webp" alt="" aria-hidden="true" />
-      <h1>Artículo no encontrado</h1>
-      <p>El artículo que buscas no existe o fue movido.</p>
-      <RouterLink to="/blog" class="post-404__btn">Ver todos los artículos</RouterLink>
+      <i class="bi bi-file-earmark-x"></i>
+      <h2>Artículo no encontrado</h2>
+      <p>El artículo que buscas no existe o fue eliminado.</p>
+      <RouterLink to="/blog" class="blog-404__btn">Ver todos los artículos</RouterLink>
     </div>
   </main>
 </template>
 
 <script setup>
-import { computed, ref, onMounted, onUnmounted } from 'vue'
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
+import { computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { articulos } from '../data/blog.js'
-import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
-import BlogCard from '@/components/blog/BlogCard.vue'
+import { autorDe } from '../data/autores.js'
 
+const whatsappUrl = waLink('Hola, leí su blog y quisiera agendar una cita.')
 const route = useRoute()
 
-const articulo = computed(() => articulos.find(a => a.slug === route.params.slug))
-
-const whatsappUrl = computed(() =>
-  waLink(`Hola, leí el artículo "${articulo.value?.titulo ?? ''}" y quisiera agendar una cita.`)
+const articulo = computed(() =>
+  articulos.find(a => a.slug === route.params.slug)
 )
 
 const parrafos = computed(() =>
-  articulo.value?.contenido.split('\n').map(p => p.trim()).filter(Boolean) ?? []
+  articulo.value?.contenido
+    .split('\n')
+    .map(p => p.trim())
+    .filter(p => p.length > 0) ?? []
 )
 
-const iniciales = computed(() =>
-  (articulo.value?.autor ?? '')
-    .replace(/^(Dra?\.)\s*/, '')
-    .split(' ')
-    .slice(0, 2)
-    .map(p => p[0])
-    .join('')
-)
+const autor = computed(() => autorDe(articulo.value))
 
-// Relacionados: primero los que comparten tema; si faltan, completa con los más recientes
 const relacionados = computed(() => {
   if (!articulo.value) return []
-  const otros = articulos.filter(a => a.slug !== articulo.value.slug)
-  const afines = otros.filter(a => a.categorias.some(c => articulo.value.categorias.includes(c)))
-  const resto = otros.filter(a => !afines.includes(a))
-  return [...afines, ...resto].slice(0, 3)
+  return articulos
+    .filter(a =>
+      a.slug !== articulo.value.slug &&
+      a.categorias.some(c => articulo.value.categorias.includes(c))
+    )
+    .slice(0, 3)
 })
-
-// Compartir
-const urlArticulo = computed(() => `${SITE.url}/blog/${articulo.value?.slug ?? ''}`)
-const shareWhatsapp = computed(() =>
-  `https://wa.me/?text=${encodeURIComponent(`${articulo.value?.titulo} ${urlArticulo.value}`)}`
-)
-const shareFacebook = computed(() =>
-  `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlArticulo.value)}`
-)
-const copiado = ref(false)
-async function copiarEnlace() {
-  try {
-    await navigator.clipboard.writeText(urlArticulo.value)
-    copiado.value = true
-    setTimeout(() => (copiado.value = false), 2500)
-  } catch { /* navegador sin permiso */ }
-}
-
-// Progreso de lectura
-const articleRef = ref(null)
-const progreso = ref(0)
-function onScroll() {
-  const el = articleRef.value
-  if (!el) return
-  const r = el.getBoundingClientRect()
-  const total = r.height - window.innerHeight * 0.6
-  progreso.value = Math.min(1, Math.max(0, -r.top / Math.max(total, 1)))
-}
-onMounted(() => {
-  window.addEventListener('scroll', onScroll, { passive: true })
-  onScroll()
-})
-onUnmounted(() => window.removeEventListener('scroll', onScroll))
 </script>
 
 <style scoped>
-/* ===== PROGRESO ===== */
-.post__progress {
-  position: fixed;
-  top: var(--navbar-height);
-  left: 0;
-  right: 0;
-  height: 4px;
-  z-index: 999;
-  background: transparent;
+.blog-detail {
+  margin-top: calc(-1 * var(--navbar-height));
+  padding-top: var(--navbar-height);
 }
 
-.post__progress span {
-  display: block;
-  height: 100%;
-  background: #80e89b;
-  transform-origin: left;
-  transition: transform 0.1s linear;
-}
-
-/* ===== HERO ===== */
+/* ===== HERO (degradado como en Nosotros) ===== */
 .post-hero {
   background: linear-gradient(135deg, #0d3560 0%, #134e86 50%, #8ec5ff 100%);
-  margin-top: calc(-1 * var(--navbar-height));
-  padding: calc(var(--navbar-height) + 3rem) 0 9rem;
+  padding: 3.5rem 0 4rem;
 }
 
 .post-hero__inner {
@@ -315,299 +215,277 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .post-hero__meta i { color: #80e89b; margin-right: 4px; }
 
-.post-hero__autor {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  text-align: left;
-}
-
+.post-hero__autor { display: flex; align-items: center; gap: 0.6rem; text-align: left; }
 .post-hero__autor strong { display: block; color: #fff; font-weight: 800; }
-.post-hero__autor small { display: block; color: rgba(255, 255, 255, 0.8); font-size: 0.8rem; }
+.post-hero__autor small { display: block; color: rgba(255, 255, 255, 0.85); font-size: 0.8rem; }
 
 .avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #80e89b;
-  color: #134e86;
-  font-weight: 900;
-  font-size: 0.85rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
-
-.avatar--lg { width: 56px; height: 56px; font-size: 1.05rem; }
-
-/* ===== PORTADA ===== */
-.post-cover {
-  max-width: 1000px;
-  margin: -6.5rem auto 0;
-  padding: 0 2rem;
-  position: relative;
-  z-index: 2;
-}
-
-.post-cover__frame {
-  background: #fff;
-  padding: 14px;
-  border-radius: 16px;
-  box-shadow: 0 20px 45px rgba(13, 53, 96, 0.22);
-}
-
-.post-cover__frame img {
-  width: 100%;
-  aspect-ratio: 16 / 8;
-  object-fit: cover;
-  border-radius: 8px;
-  background: #e8f1fb;
-}
-
-/* ===== CUERPO ===== */
-.post-body {
-  background: #fff;
-  padding: 4rem 0 5rem;
-}
-
-.post-body__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 4rem;
-  max-width: 1150px;
-  align-items: start;
-}
-
-.post-article { max-width: 720px; }
-
-.post-article__lead {
-  font-size: 1.3rem;
-  line-height: 1.7;
-  color: #134e86;
-  font-weight: 700;
-  padding-left: 1.25rem;
-  border-left: 4px solid #80e89b;
-  margin-bottom: 2rem;
-}
-
-.post-article__content p {
-  font-size: 1.1rem;
-  line-height: 1.9;
-  color: #374151;
-  margin-bottom: 1.4rem;
-}
-
-.post-article__content p:first-child::first-letter {
-  float: left;
-  font-size: 3.4rem;
-  line-height: 0.9;
-  font-weight: 900;
-  color: #134e86;
-  margin: 0.35rem 0.6rem 0 0;
-}
-
-.post-article__note {
-  display: flex;
-  gap: 0.85rem;
-  background: #fffbf2;
-  border: 1px solid #f0e6d2;
-  border-radius: 16px;
-  padding: 1.1rem 1.25rem;
-  margin: 2.5rem 0 1.75rem;
-}
-
-.post-article__note i { color: #134e86; font-size: 1.2rem; margin-top: 2px; }
-.post-article__note p { color: #4b5563; font-size: 0.95rem; line-height: 1.65; }
-
-.post-article__tags {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 2.5rem;
-}
-
-.post-article__tags span { font-weight: 800; color: #1f2937; margin-right: 0.25rem; }
-
-.post-article__tags a {
-  background: #eae6e3;
-  color: #134e86;
-  font-weight: 700;
-  font-size: 0.88rem;
-  padding: 0.35rem 0.9rem;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: background 0.2s;
-}
-
-.post-article__tags a:hover { background: #dcd6d1; }
-
-.post-cta {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 0.5rem 1.5rem;
-  padding: 1.75rem 2rem;
-  border-radius: 24px;
-  background: linear-gradient(135deg, #1f568f, #134e86);
-  box-shadow: 0 12px 30px rgba(19, 78, 134, 0.15);
-}
-
-.post-cta img { width: 96px; grid-row: span 2; }
-.post-cta h2 { color: #fff; font-weight: 900; font-size: 1.35rem; line-height: 1.2; margin-bottom: 0.25rem; }
-.post-cta p { color: rgba(255, 255, 255, 0.9); }
-.post-cta .btn-cta { justify-self: start; }
-
-/* ===== SIDEBAR ===== */
-.post-side {
-  position: sticky;
-  top: calc(var(--navbar-height) + 1.5rem);
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-.side-card {
-  background: #fff;
-  border: 1px solid #ece7df;
-  border-radius: 24px;
-  padding: 1.5rem;
-  box-shadow: 0 2px 12px rgba(19, 78, 134, 0.06);
-}
-
-.side-card h3 { color: #134e86; font-weight: 900; font-size: 1.05rem; line-height: 1.3; }
-
-.side-card--autor { display: flex; gap: 1rem; align-items: center; }
-.side-card--autor p { color: #4b5563; font-size: 0.88rem; line-height: 1.5; margin-top: 0.2rem; }
-.side-card--autor .avatar { background: #134e86; color: #fff; }
-
-.share { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.9rem; }
-
-.share__btn {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #fff;
-  font-size: 1.2rem;
-  text-decoration: none;
-  transition: transform 0.2s;
+  object-fit: cover;
+  object-position: top;
+  border: 2px solid #80e89b;
+  background: #80e89b;
+  flex-shrink: 0;
 }
 
-.share__btn:hover { transform: translateY(-2px); }
-.share__btn--wa { background: #15803d; }
-.share__btn--fb { background: #1877f2; }
-.share__btn--link { background: #eae6e3; color: #134e86; }
-.share__ok { font-size: 0.85rem; font-weight: 700; color: #15803d; }
-
-.side-card--cta {
-  background: #8ec5ff;
-  border: none;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.6rem;
+/* ===== BODY ===== */
+.detail-body {
+  background: #f8f9fa;
+  padding: 4rem 0 6rem;
 }
 
-.side-card--cta img { width: 110px; margin-top: -0.25rem; }
-.side-card--cta h3 { font-size: 1.15rem; }
-.side-card--cta p { color: #0f3a6a; font-size: 0.85rem; line-height: 1.5; }
-.side-card--cta .btn-cta { width: 100%; font-size: 0.92rem; padding: 0.8rem 1rem; }
-
-/* ===== SIGUE LEYENDO ===== */
-.tag-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: #eae6e3;
-  color: #134e86;
-  font-weight: 700;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  font-size: var(--text-badge);
-}
-
-.tag-pill__icon { width: 22px; height: auto; }
-
-.post-more {
-  background: #fffbf2;
-  padding: 5rem 0 6rem;
-}
-
-.post-more__header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 2.5rem;
-}
-
-.post-more__header h2 {
-  font-weight: 900;
-  color: #134e86;
-  letter-spacing: -0.5px;
-  font-size: var(--text-section-title);
-}
-
-.post-more__grid {
+.detail-body__inner {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
+  grid-template-columns: 1fr 340px;
+  gap: 3rem;
+  align-items: start;
 }
 
-.post-more__all { text-align: center; margin-top: 2.5rem; }
+/* ===== ARTICLE ===== */
+.detail-article {
+  background: #fff;
+  border-radius: 24px;
+  padding: 3rem;
+}
 
-.post-more__link {
+.detail-article__resumen {
+  font-weight: 700;
+  color: #134e86;
+  line-height: 1.7;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #eae6e3;
+  margin-bottom: 1.5rem;
+}
+
+.detail-article__content p {
+  color: #4B5563;
+  line-height: 1.9;
+  margin-bottom: 1.25rem;
+}
+
+.detail-cta {
+  background: #134e86;
+  border-radius: 20px;
+  padding: 2rem;
+  margin-top: 2.5rem;
+  text-align: center;
+}
+
+.detail-cta p {
+  color: rgba(255,255,255,0.85);
+  margin-bottom: 1.25rem;
+}
+
+.detail-cta__btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #134e86;
+  background: #15803d;
   color: #fff;
   font-weight: 800;
   padding: 0.85rem 1.75rem;
   border-radius: 999px;
   text-decoration: none;
-  transition: background 0.2s;
+  transition: all 0.2s;
 }
 
-.post-more__link:hover { background: #0d3560; }
+.detail-cta__btn:hover {
+  background: #116a32;
+  transform: translateY(-2px);
+}
+
+/* ===== SIDEBAR ===== */
+.detail-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  position: sticky;
+  top: calc(var(--navbar-height) + 1rem);
+}
+
+.sidebar-autor {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.sidebar-autor img {
+  object-position: top;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sidebar-autor h4 {
+  font-weight: 800;
+  color: #134e86;
+  margin-bottom: 0.2rem;
+}
+
+.sidebar-autor span {
+  color: #6B7280;
+}
+
+.sidebar-cats {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.sidebar-cats h4 {
+  font-weight: 800;
+  color: #134e86;
+  margin-bottom: 1rem;
+}
+
+.sidebar-cats__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.sidebar-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #eae6e3;
+  color: #134e86;
+  font-weight: 600;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.sidebar-cat:hover {
+  background: #134e86;
+  color: #fff;
+}
+
+.sidebar-relacionados {
+  background: #fff;
+  border-radius: 20px;
+  padding: 1.5rem;
+}
+
+.sidebar-relacionados h4 {
+  font-weight: 800;
+  color: #134e86;
+  margin-bottom: 1rem;
+}
+
+.sidebar-rel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sidebar-rel__item {
+  display: flex;
+  gap: 0.75rem;
+  text-decoration: none;
+  align-items: flex-start;
+  transition: opacity 0.2s;
+}
+
+.sidebar-rel__item:hover { opacity: 0.75; }
+
+.sidebar-rel__item img {
+  width: 70px;
+  height: 60px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.sidebar-rel__item p {
+  font-weight: 600;
+  color: #134e86;
+  line-height: 1.3;
+  margin-bottom: 0.3rem;
+}
+
+.sidebar-rel__item span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #6B7280;
+}
 
 /* ===== 404 ===== */
-.post-404 { padding: 5rem 0 6rem; text-align: center; background: #fffbf2; }
-.post-404 img { width: 120px; margin: 0 auto 1rem; }
-.post-404 h1 { color: #134e86; font-weight: 900; font-size: 2rem; margin-bottom: 0.5rem; }
-.post-404 p { color: #4b5563; margin-bottom: 1.5rem; }
-.post-404__btn { display: inline-block; background: #134e86; color: #fff; font-weight: 800; padding: 0.8rem 1.6rem; border-radius: 999px; }
+.blog-404 {
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  text-align: center;
+  padding-top: var(--navbar-height);
+}
+
+.blog-404 i {
+  font-size: 4rem;
+  color: #d1d5db;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.blog-404 h2 {
+  font-weight: 900;
+  color: #134e86;
+  margin-bottom: 0.5rem;
+}
+
+.blog-404 p {
+  color: #6B7280;
+  margin-bottom: 1.5rem;
+}
+
+.blog-404__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #134e86;
+  color: #fff;
+  font-weight: 700;
+  padding: 0.75rem 1.75rem;
+  border-radius: 999px;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.blog-404__btn:hover {
+  background: #0d3d6e;
+  transform: translateY(-2px);
+}
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 1024px) {
-  .post-body__inner { grid-template-columns: 1fr; gap: 3rem; }
-  .post-article { max-width: none; }
-  .post-side { position: static; display: grid; grid-template-columns: 1fr 1fr; }
-  .side-card--cta { grid-column: 1 / -1; }
-  .post-more__grid { grid-template-columns: repeat(2, 1fr); }
-  .post-more__grid > :nth-child(3) { display: none; }
+  .detail-body__inner { grid-template-columns: 1fr; }
+  .detail-sidebar { position: relative; top: 0; }
 }
 
 @media (max-width: 768px) {
-  .post-hero { padding-bottom: 6rem; }
-  .post-hero__inner { padding: 0 1.5rem; }
-  .post-cover { padding: 0 1rem; margin-top: -4rem; }
-  .post-cover__frame { padding: 8px; }
-  .post-cover__frame img { aspect-ratio: 16 / 10; }
-  .post-body { padding: 2.5rem 0 3.5rem; }
-  .post-article__lead { font-size: 1.15rem; }
-  .post-article__content p { font-size: 1.05rem; }
-  .post-cta { grid-template-columns: 1fr; text-align: center; justify-items: center; padding: 1.75rem 1.25rem; }
-  .post-cta img { grid-row: auto; width: 80px; }
-  .post-cta .btn-cta { justify-self: stretch; }
-  .post-side { grid-template-columns: 1fr; }
-  .post-more { padding: 3.5rem 0 4rem; }
-  .post-more__grid { grid-template-columns: 1fr; }
-  .post-more__grid > :nth-child(3) { display: flex; }
+  .post-hero { padding: 2.5rem 0 3rem; }
+  .post-hero__inner { padding: 0 1.25rem; }
+  .detail-article { padding: 1.5rem; }
 }
+
+/* ===== TIPOGRAFÍA ===== */
+.detail-article__resumen { font-size: var(--text-body-lg); }
+.detail-article__content p { font-size: var(--text-body-lg); }
+.detail-cta p            { font-size: var(--text-body); }
+.detail-cta__btn         { font-size: var(--text-body); }
+.sidebar-autor h4        { font-size: var(--text-card-title); }
+.sidebar-autor span      { font-size: var(--text-small); }
+.sidebar-cats h4         { font-size: var(--text-card-title); }
+.sidebar-cat             { font-size: var(--text-small); }
+.sidebar-relacionados h4 { font-size: var(--text-card-title); }
+.sidebar-rel__item p     { font-size: var(--text-small); }
+.sidebar-rel__item span  { font-size: var(--text-small); }
 </style>

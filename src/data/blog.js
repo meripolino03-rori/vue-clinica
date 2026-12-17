@@ -15,7 +15,8 @@ export const articulos = [
       Recuerda que prevenir siempre es mejor que curar, y visitar al dentista regularmente evita tratamientos más complejos en el futuro.
     `,
     imagen: 'https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=800&q=80',
-    autor: 'Dra. María González',
+    autor: 'Dra. Deysi Solorzano',
+    autorId: 'deysi',
     fecha: '15 Marzo 2024',
     tiempo_lectura: '4 min',
     categorias: ['Bienestar', 'Prevención'],
@@ -36,7 +37,8 @@ export const articulos = [
       Celebra los logros con pequeñas recompensas no relacionadas con comida, como pegatinas o tiempo extra de juego.
     `,
     imagen: 'https://images.unsplash.com/photo-1588776814546-1ffedfd5b0f4?w=800&q=80',
-    autor: 'Dr. Carlos Mendoza',
+    autor: 'Dra. Deysi Solorzano',
+    autorId: 'deysi',
     fecha: '28 Febrero 2024',
     tiempo_lectura: '3 min',
     categorias: ['Niños', 'Higiene Dental'],
@@ -59,7 +61,8 @@ export const articulos = [
       Siempre consulta con un profesional antes de intentar cualquier tratamiento blanqueador.
     `,
     imagen: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=80',
-    autor: 'Dra. María González',
+    autor: 'Dr. Lincol Poma',
+    autorId: 'lincol',
     fecha: '10 Enero 2024',
     tiempo_lectura: '5 min',
     categorias: ['Estética', 'Salud Bucal'],
@@ -80,7 +83,8 @@ export const articulos = [
       El tiempo de tratamiento puede variar, pero los resultados valen completamente la pena.
     `,
     imagen: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80',
-    autor: 'Dr. Carlos Mendoza',
+    autor: 'Dr. Lincol Poma',
+    autorId: 'lincol',
     fecha: '5 Diciembre 2023',
     tiempo_lectura: '6 min',
     categorias: ['Ortodoncia', 'Adultos'],
@@ -101,7 +105,8 @@ export const articulos = [
       Con el cuidado adecuado, un implante puede durar toda la vida.
     `,
     imagen: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80',
-    autor: 'Dr. Carlos Mendoza',
+    autor: 'Dr. Lincol Poma',
+    autorId: 'lincol',
     fecha: '20 Noviembre 2023',
     tiempo_lectura: '8 min',
     categorias: ['Implantes', 'Adultos'],
@@ -124,7 +129,8 @@ export const articulos = [
       El agua es la mejor bebida para tus dientes: hidrata, limpia y no contiene azúcar ni ácidos.
     `,
     imagen: 'https://images.unsplash.com/photo-1505253304499-671c55fb57fe?w=800&q=80',
-    autor: 'Dra. María González',
+    autor: 'Dra. Deysi Solorzano',
+    autorId: 'deysi',
     fecha: '8 Octubre 2023',
     tiempo_lectura: '5 min',
     categorias: ['Salud Bucal', 'Prevención', 'Niños'],
@@ -145,7 +151,8 @@ export const articulos = [
       La buena noticia es que detectada a tiempo, la enfermedad periodontal tiene tratamiento efectivo. Las visitas regulares al dentista son fundamentales para su prevención.
     `,
     imagen: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80',
-    autor: 'Dr. Carlos Mendoza',
+    autor: 'Dr. Lincol Poma',
+    autorId: 'lincol',
     fecha: '15 Septiembre 2023',
     tiempo_lectura: '6 min',
     categorias: ['Salud Bucal', 'Adultos', 'Prevención'],
@@ -166,7 +173,8 @@ export const articulos = [
       Los dientes de leche son fundamentales para el habla, la alimentación y guían la erupción de los dientes definitivos.
     `,
     imagen: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=800&q=80',
-    autor: 'Dra. María González',
+    autor: 'Dra. Deysi Solorzano',
+    autorId: 'deysi',
     fecha: '1 Agosto 2023',
     tiempo_lectura: '4 min',
     categorias: ['Niños', 'Prevención'],

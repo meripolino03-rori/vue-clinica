@@ -15,7 +15,7 @@
                         <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                     </a>
                 </div>
-                <img :src="portadaAdulto" alt="Primer plano de encías inflamadas, uno de los problemas que tratamos en adultos" fetchpriority="high" class="adults-hero__image" />
+                <img :src="portadaAdulto" alt="Paciente adulta sonriendo en el sillón dental mientras revisa su sonrisa en un espejo" fetchpriority="high" class="adults-hero__image" />
             </div>
         </section>
 
@@ -119,18 +119,13 @@ const tratTrack = ref(null)
 const enfActivo = ref(null)
 const tratActivo = ref(null)
 
-// Fotos de enfermedades: coloca tus fotos en src/assets/images/adultos/
-// con estos nombres (caries-adulto, periodontal, sensibilidad, bruxismo-adulto,
-// manchas, perdida-adulto, halitosis) en .jpg/.png/.webp. Mientras falten,
-// se muestra una imagen genérica en vez de una imagen rota.
-const fotosAdultos = import.meta.glob('@/assets/images/adultos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
-const fallbackAdulto = new URL('@/assets/images/consulta-odontologica.webp', import.meta.url).href
-function imgAdulto(nombre) {
-    const hit = Object.entries(fotosAdultos).find(([ruta]) => ruta.split('/').pop().startsWith(nombre + '.'))
-    return hit ? hit[1] : fallbackAdulto
-}
+// Fotos de Pexels (licencia libre, uso comercial permitido, sin atribución obligatoria).
+// Todas muestran pacientes adultos o modelos dentales de adultos.
+// Si la clínica tiene fotos propias, reemplázalas aquí.
+const pexels = (id, w = 700) =>
+    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 
-const portadaAdulto = new URL('@/assets/images/portada-adulto.webp', import.meta.url).href
+const portadaAdulto = pexels(6627574, 900)
 
 function scrollTrat(dir) {
     tratTrack.value?.scrollBy({ left: dir * 300, behavior: 'smooth' })
@@ -148,37 +143,37 @@ const enfermedades = [
     {
         titulo: 'Caries Dental',
         desc: 'Destrucción progresiva del esmalte por ácidos bacterianos. Si no se trata a tiempo, puede afectar la pulpa dental y causar dolor intenso.',
-        imagen: imgAdulto('caries-adulto'),
+        imagen: pexels(6809670),
     },
     {
         titulo: 'Enfermedad Periodontal',
         desc: 'Inflamación e infección de las encías y el hueso que sostiene los dientes. Es la principal causa de pérdida dental en adultos.',
-        imagen: imgAdulto('periodontal'),
+        imagen: pexels(3845856),
     },
     {
         titulo: 'Sensibilidad Dental',
         desc: 'Dolor agudo ante estímulos fríos, calientes o dulces, causado por desgaste del esmalte o retracción de encías.',
-        imagen: imgAdulto('sensibilidad'),
+        imagen: pexels(6193198),
     },
     {
         titulo: 'Bruxismo',
         desc: 'Hábito de apretar o rechinar los dientes, frecuentemente relacionado al estrés, que desgasta el esmalte y afecta la mandíbula.',
-        imagen: imgAdulto('bruxismo-adulto'),
+        imagen: pexels(14624608),
     },
     {
         titulo: 'Manchas y Decoloración',
         desc: 'Cambios en el color natural del diente por café, tabaco, vino o el paso del tiempo, afectando la estética de la sonrisa.',
-        imagen: imgAdulto('manchas'),
+        imagen: pexels(6627575),
     },
     {
         titulo: 'Pérdida Dental',
         desc: 'Ausencia de una o más piezas dentales por caries avanzada, trauma o enfermedad periodontal, que afecta masticación y estética.',
-        imagen: imgAdulto('perdida-adulto'),
+        imagen: pexels(6812500),
     },
     {
         titulo: 'Mal Aliento (Halitosis)',
         desc: 'Olor bucal persistente causado por bacterias, mala higiene, enfermedad de encías o problemas digestivos.',
-        imagen: imgAdulto('halitosis'),
+        imagen: pexels(7699479),
     },
 ]
 
@@ -193,43 +188,43 @@ const tratamientos = [
         titulo: 'Blanqueamiento Dental',
         categoria: 'Estético',
         desc: 'Tratamiento profesional que aclara varios tonos el color de tus dientes de forma segura, con resultados visibles desde la primera sesión.',
-        imagen: 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80',
+        imagen: pexels(5622271),
     },
     {
         titulo: 'Ortodoncia Invisible',
         categoria: 'Correctivo',
         desc: 'Alineadores transparentes y removibles que corrigen la posición dental sin brackets metálicos, discretos y cómodos.',
-        imagen: 'https://images.unsplash.com/photo-1588776814546-1ffbb5e2294d?w=600&q=80',
+        imagen: pexels(11887613),
     },
     {
         titulo: 'Implantes Dentales',
         categoria: 'Rehabilitación',
         desc: 'Reemplazo permanente de piezas perdidas con tecnología de titanio biocompatible, recuperando función y estética natural.',
-        imagen: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80',
+        imagen: pexels(6502305),
     },
     {
         titulo: 'Carillas Dentales',
         categoria: 'Estético',
         desc: 'Láminas ultrafinas de porcelana o resina que cubren la cara visible del diente, corrigiendo forma, color y alineación.',
-        imagen: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',
+        imagen: pexels(6627571),
     },
     {
         titulo: 'Endodoncia',
         categoria: 'Tratamiento de Conducto',
         desc: 'Eliminación de tejido infectado dentro del diente para salvarlo de una extracción, deteniendo el dolor y la infección.',
-        imagen: 'https://images.unsplash.com/photo-1598256989361-02f1e2e11a29?w=600&q=80',
+        imagen: pexels(4687410),
     },
     {
         titulo: 'Prótesis Dentales',
         categoria: 'Rehabilitación',
         desc: 'Reposición de una o varias piezas dentales con prótesis fijas o removibles, adaptadas a tu anatomía y necesidades.',
-        imagen: 'https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=600&q=80',
+        imagen: pexels(11768114),
     },
     {
         titulo: 'Tratamiento Periodontal',
         categoria: 'Terapéutico',
         desc: 'Control y tratamiento de enfermedades de encías mediante limpieza profunda, evitando la pérdida dental a futuro.',
-        imagen: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80',
+        imagen: pexels(6627532),
     },
 ]
 </script>
@@ -366,9 +361,12 @@ const tratamientos = [
 
 .adults-hero__image {
     width: 100%;
-    max-width: 460px;
-    height: auto;
-    object-fit: contain;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 24px;
+    border: 8px solid rgba(255, 255, 255, 0.9);
+    box-shadow: 0 20px 45px rgba(13, 53, 96, 0.3);
     flex-shrink: 1;
 }
 
