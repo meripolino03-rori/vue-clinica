@@ -14,39 +14,6 @@
       </div>
     </section>
 
-    <!-- INFO + MAPA -->
-    <section class="contacto">
-      <div class="container contacto__inner">
-
-        <div class="contacto__info">
-          <span class="contacto__tag">Información de contacto</span>
-          <h2>Visítanos o contáctanos</h2>
-          <p>Estamos listos para atenderte. Elige la forma que más te convenga.</p>
-          <div class="info__items">
-            <div class="info__item" v-for="item in infoItems" :key="item.titulo">
-              <div class="info__icon">
-                <i :class="item.icono"></i>
-              </div>
-              <div class="info__text">
-                <h4>{{ item.titulo }}</h4>
-                <p v-for="linea in item.lineas" :key="linea">{{ linea }}</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- MAPA LEAFLET -->
-        <div class="contacto__mapa">
-          <div class="mapa__badge">
-            <i class="bi bi-geo-alt-fill"></i>
-            Jr. 28 de Julio 844, Huánuco
-          </div>
-          <div id="mapa-leaflet"></div>
-        </div>
-
-      </div>
-    </section>
-
     <!-- FORMULARIO -->
     <section class="formulario">
       <div class="container formulario__inner">
@@ -63,6 +30,19 @@
             </div>
             <a :href="whatsappUrl" target="_blank" rel="noopener" class="formulario__wa-btn">{{ CTA_TEXTO }}</a>
           </div>
+
+          <ul class="info__items">
+            <li class="info__item" v-for="item in infoItems" :key="item.titulo">
+              <div class="info__icon"><i :class="item.icono" aria-hidden="true"></i></div>
+              <div class="info__text">
+                <h3>{{ item.titulo }}</h3>
+                <p v-for="linea in item.lineas" :key="linea">
+                  <a v-if="item.href" :href="item.href">{{ linea }}</a>
+                  <template v-else>{{ linea }}</template>
+                </p>
+              </div>
+            </li>
+          </ul>
         </div>
 
         <form class="formulario__form" @submit.prevent="enviarFormulario" novalidate>
@@ -111,6 +91,19 @@
       </div>
     </section>
 
+    <!-- MAPA -->
+    <section class="mapa-sec" aria-label="Ubicación de la clínica">
+      <div class="container">
+        <div class="contacto__mapa">
+          <div class="mapa__badge">
+            <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+            Jr. 28 de Julio 844, Huánuco
+          </div>
+          <div id="mapa-leaflet"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- CTA FINAL -->
     <section class="cta-final">
       <div class="container cta-final__inner">
@@ -142,8 +135,8 @@ const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
 const infoItems = [
   { icono: 'bi bi-geo-alt-fill',   titulo: 'Dirección', lineas: ['Jr. 28 de Julio 844', 'Huánuco, Perú'] },
-  { icono: 'bi bi-telephone-fill', titulo: 'Teléfono',  lineas: [SITE.telefonoVisible] },
-  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: [SITE.email] },
+  { icono: 'bi bi-telephone-fill', titulo: 'Teléfono',  lineas: [SITE.telefonoVisible], href: `tel:${SITE.telefono}` },
+  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: [SITE.email], href: `mailto:${SITE.email}` },
   { icono: 'bi bi-clock-fill',     titulo: 'Horarios',  lineas: SITE.horarios.map(h => `${h.dias}: ${h.horas}`) },
 ]
 
@@ -352,97 +345,72 @@ function enviarFormulario() {
 }
 
 /* ============================================================
-   CONTACTO INFO + MAPA
+   DATOS DE CONTACTO (debajo de «Respuesta inmediata»)
 ============================================================ */
-.contacto {
-  background: rgba(255, 255, 255, 0.8);
-  padding: 5rem 0;
-}
-
-.contacto__inner {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
-  align-items: stretch;
-}
-
-.contacto__tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: #134e86;
-  font-weight: 800;
-  padding: 0.3rem 0.9rem;
-  border-radius: 999px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-  font-size: var(--text-badge);
-}
-
-.contacto__info h2 {
-  font-weight: 900;
-  color: #134e86;
-  line-height: 1.15;
-  margin-bottom: 0.75rem;
-  letter-spacing: -0.5px;
-  font-size: var(--text-section-title);
-}
-
-.contacto__info > p {
-  color: #134e86;
-  opacity: 0.75;
-  line-height: 1.7;
-  margin-bottom: 1.75rem;
-  font-size: var(--text-body);
-}
-
 .info__items {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  margin-top: 1rem;
+  list-style: none;
+  padding: 0.35rem 1.25rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 16px;
 }
 
 .info__item {
   display: flex;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem 1.25rem;
-  background: #8ec5ff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  border-radius: 20px;
-  transition: transform 0.2s, box-shadow 0.2s;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 0;
+  min-width: 0;
 }
 
-.info__item:hover {
-  transform: translateX(4px);
-  box-shadow: 0 6px 20px rgba(19, 78, 134, 0.15);
+.info__item + .info__item {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
 .info__icon {
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: rgba(128, 232, 155, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
   color: #80e89b;
-  font-size: 1.4rem;
+  font-size: 1.1rem;
   flex-shrink: 0;
+  transition: transform 0.2s;
 }
 
-.info__text h4 {
+.info__item:hover .info__icon { transform: scale(1.08); }
+
+.info__text { min-width: 0; }
+
+.info__text h3 {
   font-weight: 700;
-  color: #134e86;
+  color: #fff;
   margin-bottom: 0.2rem;
-  font-size: var(--text-card-title);
+  font-size: var(--text-body);
 }
 
 .info__text p {
-  color: #134e86;
-  opacity: 0.75;
+  color: rgba(255, 255, 255, 0.82);
   line-height: 1.5;
-  font-size: var(--text-body);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+.info__text a { color: inherit; text-decoration: none; }
+.info__text a:hover { color: #80e89b; text-decoration: underline; }
+
+/* ============================================================
+   MAPA
+============================================================ */
+.mapa-sec {
+  background: #134e86;
+  padding: 0 0 4rem;
 }
 
 /* MAPA LEAFLET */
@@ -450,8 +418,7 @@ function enviarFormulario() {
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  height: 100%;
-  min-height: 350px;
+  height: 380px;
   box-shadow:
     0 20px 60px rgba(19, 78, 134, 0.25),
     0 0 0 3px rgba(255, 255, 255, 0.4);
@@ -476,7 +443,6 @@ function enviarFormulario() {
 #mapa-leaflet {
   width: 100%;
   height: 100%;
-  min-height: 350px;
 }
 
 .mapa__badge {
@@ -555,8 +521,9 @@ function enviarFormulario() {
 
 .formulario__whatsapp {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 1rem;
+  gap: 0.9rem 1rem;
   background: rgba(255, 255, 255, 0.1);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
@@ -569,6 +536,8 @@ function enviarFormulario() {
   color: #80e89b;
   flex-shrink: 0;
 }
+
+.formulario__whatsapp > div { flex: 1 1 200px; }
 
 .formulario__whatsapp h4 {
   font-weight: 700;
@@ -584,11 +553,13 @@ function enviarFormulario() {
 }
 
 .formulario__wa-btn {
-  display: inline-block;
+  display: block;
+  flex: 1 1 100%;
+  text-align: center;
   background: #80e89b;
   color: #134e86;
   font-weight: 800;
-  padding: 0.5rem 1.1rem;
+  padding: 0.7rem 1.1rem;
   border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
@@ -861,7 +832,6 @@ function enviarFormulario() {
    RESPONSIVE
 ============================================================ */
 @media (max-width: 1024px) {
-  .contacto__inner   { grid-template-columns: 1fr; }
   .formulario__inner { grid-template-columns: 1fr; }
   .cta-final__inner  { flex-direction: column; text-align: center; }
   .cta-final__btns   { justify-content: center; }
@@ -872,7 +842,6 @@ function enviarFormulario() {
   .form__row             { grid-template-columns: 1fr; }
   .formulario__form      { padding: 1.5rem; }
   .formulario__whatsapp  { flex-wrap: wrap; }
-  .contacto__mapa        { min-height: 280px; }
-  #mapa-leaflet          { min-height: 280px; }
+  .contacto__mapa        { height: 300px; }
 }
 </style>
