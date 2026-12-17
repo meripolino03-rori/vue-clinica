@@ -13,25 +13,28 @@
     <div class="hp__blob hp__blob--green" aria-hidden="true"></div>
     <div class="hp__blob hp__blob--blue" aria-hidden="true"></div>
 
-    <!-- Dientecitos de fondo -->
-    <div class="hp__teeth" aria-hidden="true">
-      <svg v-for="d in dientesFondo" :key="d.cls" :class="['hp__tooth', d.cls]" viewBox="0 0 24 24">
-        <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
-      </svg>
-    </div>
 
     <div class="hp__inner">
-      <p class="hp__eyebrow hp-in" style="--d: 0.05s">ODONTOLOGÍA PARA NIÑOS Y ADULTOS • HUÁNUCO</p>
+      <p class="hp__eyebrow hp-in" style="--d: 0.05s">
+        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Cuidando la salud bucal de las familias huanuqueñas
+      </p>
 
       <h1 id="hp-title" class="hp__title hp-in" style="--d: 0.15s">
-        Tu sonrisa lo dice todo.<br />Nosotros la
-        <span class="hp__mark">cuidamos<svg class="hp__mark-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C70 6 170 4 296 14" /></svg></span>.
+        Tu sonrisa lo dice todo<br />y nosotros la
+        <span class="hp__mark">cuidamos<svg class="hp__mark-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C70 6 170 4 296 14" /></svg></span>
       </h1>
 
       <p class="hp__lead hp-in" style="--d: 0.3s">
-        Atención dental cálida para los más pequeños y tecnología moderna para toda la familia,
-        sin miedo y sin dolor.
+        Atención odontológica especializada para niños y adultos en Huánuco. Profesionales
+        capacitados y tecnología moderna para que sonrías con confianza.
       </p>
+
+      <!-- Dirección y horario -->
+      <ul class="hp__info hp-in" style="--d: 0.38s">
+        <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> {{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}</li>
+        <li><i class="bi bi-clock-fill" aria-hidden="true"></i> Lun – Vie: 8am – 7pm · Sáb: 8am – 2pm</li>
+      </ul>
+
 
       <!-- Escenario: mascota + tarjetas flotantes -->
       <div class="hp__stage hp-in" style="--d: 0.45s">
@@ -63,48 +66,28 @@
           <svg class="hp__spark hp__spark--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFE68A" /></svg>
         </div>
 
-        <!-- Tarjeta niños -->
-        <div class="hp__card-wrap hp__card-wrap--kids hp-depth" style="--depth: 46">
-          <svg class="hp__rays hp__rays--kids" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#FFD95A" stroke-width="3.2" stroke-linecap="round"><path d="M20 4v9" /><path d="M6 12l6 6" /><path d="M34 12l-6 6" /></g></svg>
-          <RouterLink to="/servicios/infantil" class="hp__card hp__float">
-            <span class="hp__card-icon hp__card-icon--yellow" aria-hidden="true">
-              <svg width="42" height="42" viewBox="0 0 32 32" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="16" cy="17" r="10" fill="#FFE9A8" />
-                <path d="M6.5 15c1-6 6-8.5 10.5-8 3.5.3 6.7 2.6 8 6.5-2.6-1.6-5.4-2-8-1.4-2.6.6-4.6.4-6-1.2-1 1.9-2.4 3.2-4.5 4.1z" fill="#6B3E1E" stroke="#0B2E5C" />
-                <circle cx="12.4" cy="17.4" r="1.1" fill="#0B2E5C" stroke="none" />
-                <circle cx="19.6" cy="17.4" r="1.1" fill="#0B2E5C" stroke="none" />
-                <path d="M11.8 21c1.1 1.6 2.6 2.3 4.2 2.3s3.1-.7 4.2-2.3" />
-              </svg>
-            </span>
-            <span class="hp__card-text">
-              <strong>Para los peques</strong>
-              <span>Odontopediatría sin miedo</span>
-            </span>
-            <span class="hp__card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-          </RouterLink>
-        </div>
-
-        <!-- Tarjeta adultos -->
-        <div class="hp__card-wrap hp__card-wrap--adults hp-depth" style="--depth: 38">
-          <svg class="hp__rays hp__rays--adults" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#5EE1F5" stroke-width="3.2" stroke-linecap="round"><path d="M20 4v9" /><path d="M6 12l6 6" /><path d="M34 12l-6 6" /></g></svg>
-          <RouterLink to="/servicios/adultos" class="hp__card hp__float2">
-            <span class="hp__card-icon hp__card-icon--blue" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" /></svg>
-            </span>
-            <span class="hp__card-text">
-              <strong>Para adultos</strong>
-              <span>Estética, ortodoncia<br />e implantes</span>
-            </span>
-            <span class="hp__card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
-          </RouterLink>
-        </div>
+        <!-- Beneficios: dos a cada lado -->
+        <ul class="hp__checks hp__checks--left hp-depth" style="--depth: 46">
+          <li v-for="(c, i) in checksIzq" :key="c" class="hp__check" :class="i % 2 ? 'hp__float2' : 'hp__float'">
+            <span class="hp__check-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+            <span class="hp__check-text">{{ c }}</span>
+          </li>
+        </ul>
+        <ul class="hp__checks hp__checks--right hp-depth" style="--depth: 38">
+          <li v-for="(c, i) in checksDer" :key="c" class="hp__check" :class="i % 2 ? 'hp__float' : 'hp__float2'">
+            <span class="hp__check-icon" aria-hidden="true"><i class="bi bi-check-lg"></i></span>
+            <span class="hp__check-text">{{ c }}</span>
+          </li>
+        </ul>
 
       </div>
 
-      <!-- Enlace al equipo -->
-      <RouterLink to="/nosotros" class="hp__team hp-in" style="--d: 0.6s">
-        Conoce a nuestro equipo <i class="bi bi-arrow-right" aria-hidden="true"></i>
-      </RouterLink>
+      <!-- Enlaces: equipo y blog -->
+      <div class="hp__links hp-in" style="--d: 0.6s">
+        <RouterLink to="/blog" class="hp__team">
+          Lee nuestro blog <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </RouterLink>
+      </div>
 
       <!-- Contador -->
       <div class="hp__counter hp-in" style="--d: 0.75s">
@@ -130,13 +113,14 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { waLink } from '@/config/site.js'
+import { SITE, waLink } from '@/config/site.js'
 import { trackEvent } from '@/composables/useConsent.js'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
-// Posiciones de los dientes de fondo (ver CSS .hp__tooth--N)
-const dientesFondo = [1, 2, 3, 4, 5].map(n => ({ cls: `hp__tooth--${n}` }))
+const checksIzq = ['Diagnóstico Personalizado', 'Ubicación Céntrica en Huánuco']
+const checksDer = ['Ambiente Seguro y Cómodo', 'Atención Profesional sin Dolor']
+
 
 
 // ⚠️ Pon aquí el número real de pacientes atendidos
@@ -229,7 +213,7 @@ onUnmounted(() => {
   margin-top: calc(-1 * var(--navbar-height));
   padding-top: var(--navbar-height);
   /* Tamaño de la mascota según el alto de la pantalla (todo el escenario escala con él) */
-  --m: clamp(200px, calc(43vh - 40px), 450px);
+  --m: clamp(200px, calc(40vh - 50px), 430px);
   color: #fff;
   background: radial-gradient(120% 90% at 50% 12%, #2C6CB5 0%, #19538F 45%, #0D3563 100%);
   isolation: isolate;
@@ -296,10 +280,12 @@ onUnmounted(() => {
 ============================================================ */
 .hp__eyebrow {
   margin: 0;
-  font-size: 0.875rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1rem;
   font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #D6E8FF;
+  color: #86EFAC;
 }
 
 .hp__title {
@@ -313,7 +299,7 @@ onUnmounted(() => {
 
 .hp__lead {
   margin: 1.6vh 0 0;
-  max-width: 720px;
+  max-width: 880px;
   font-size: clamp(1rem, 2.2vh, 1.25rem);
   line-height: 1.5;
   color: #E4F0FF;
@@ -414,6 +400,91 @@ onUnmounted(() => {
 
 .hp__spark--1 { left: calc(var(--m) * 0.08); top: calc(var(--m) * 0.5); width: 34px; height: 34px; }
 .hp__spark--2 { right: calc(var(--m) * 0.05); top: calc(var(--m) * 0.66); width: 24px; height: 24px; animation-delay: 1.2s; }
+
+/* Beneficios (dos a cada lado de la mascota) */
+.hp__checks {
+  position: absolute;
+  top: calc(var(--m) * 0.24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.hp__checks--left { right: calc(50% + var(--m) * 0.55); align-items: flex-end; }
+.hp__checks--right { left: calc(50% + var(--m) * 0.55); align-items: flex-start; }
+.hp__checks--left .hp__check:nth-child(2) { margin-right: 28px; }
+.hp__checks--right .hp__check:nth-child(2) { margin-left: 28px; }
+
+.hp__check {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 22px 14px 14px;
+  border-radius: 22px;
+  color: #0B2E5C;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(232, 243, 255, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 18px 36px rgba(8, 40, 90, 0.26), inset 0 1px 0 #fff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  white-space: nowrap;
+}
+
+.hp__check-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: #86EFAC;
+  color: #0B2E5C;
+  font-size: 1.35rem;
+  box-shadow: 0 6px 14px rgba(76, 194, 116, 0.35);
+}
+
+.hp__check-text { font-weight: 800; font-size: 1.08rem; }
+
+/* Dirección y horario */
+.hp__info {
+  margin: 1.8vh 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.hp__info li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.hp__info i { color: #86EFAC; }
+
+.hp__links {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 2.5rem;
+}
 
 /* Tarjetas */
 .hp__card-wrap { position: absolute; top: calc(var(--m) * 0.42); }
@@ -532,35 +603,7 @@ onUnmounted(() => {
 
 @keyframes hp-trazo { to { stroke-dashoffset: 0; } }
 
-/* Dientecitos de fondo */
-.hp__teeth {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: -1;
-}
 
-.hp__tooth {
-  position: absolute;
-  fill: rgba(142, 197, 255, 0.06);
-  stroke: rgba(170, 215, 255, 0.4);
-  stroke-width: 0.9;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px rgba(142, 197, 255, 0.45));
-  translate: calc(var(--x) * var(--dz) * 1px) calc(var(--y) * var(--dz) * 1px);
-  animation: hp-diente var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
-}
-
-.hp__tooth--1 { --dz: -20; --dur: 9s;  left: 15%;  top: 16%; width: 78px;  height: 78px; rotate: -12deg; }
-.hp__tooth--2 { --dz: -34; --dur: 11s; right: 9%;  top: 19%; width: 112px; height: 112px; rotate: 10deg; --delay: -3s; }
-.hp__tooth--3 { --dz: -14; --dur: 8s;  right: 16%; top: 37%; width: 50px;  height: 50px; rotate: -6deg; --delay: -5s; opacity: 0.8; }
-.hp__tooth--4 { --dz: -26; --dur: 10s; left: 8%;   top: 58%; width: 44px;  height: 44px; rotate: 14deg; --delay: -2s; opacity: 0.7; }
-.hp__tooth--5 { --dz: -18; --dur: 12s; right: 24%; top: 8%;  width: 36px;  height: 36px; rotate: -18deg; --delay: -6s; opacity: 0.6; }
-
-@keyframes hp-diente {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-14px); }
-}
 
 /* ============================================================
    CTA, CONTADOR, ETIQUETAS, SCROLL
@@ -684,9 +727,8 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .hp-in { animation: none; opacity: 1; translate: none; }
   .hp__float, .hp__float2, .hp__orbit, .hp__scroll-ring, .hp__dot,
-  .hp__spark, .hp__scroll-btn svg, .hp__rays, .hp__tooth { animation: none; }
+  .hp__spark, .hp__scroll-btn svg, .hp__rays { animation: none; }
   .hp__mark-line path { animation: none; stroke-dashoffset: 0; }
-  .hp__tooth { translate: none; }
   .hp__tilt, .hp__title, .hp-depth, .hp__blob { transform: none; translate: none; }
 }
 
@@ -718,6 +760,9 @@ onUnmounted(() => {
     max-width: 520px;
   }
   .hp__card-wrap { position: static; }
+  .hp__checks { position: static; align-items: stretch; gap: 0.75rem; }
+  .hp__checks--left .hp__check:nth-child(2),
+  .hp__checks--right .hp__check:nth-child(2) { margin: 0; }
   .hp__counter {
     position: static;
     margin-top: 1.75rem;
@@ -729,22 +774,24 @@ onUnmounted(() => {
 /* Móvil */
 @media (max-width: 640px) {
   .hp__inner { padding: 1.75rem 1.25rem 2rem; }
-  .hp__eyebrow { font-size: 0.72rem; letter-spacing: 0.1em; }
+  .hp__eyebrow { display: block; font-size: 0.85rem; letter-spacing: 0; }
   .hp__lead { font-size: 1.05rem; }
 
   .hp { --m: 250px; }
-  .hp__stage { margin-top: 1.75rem; }
+  .hp__stage { margin-top: 1.75rem; gap: 0.75rem; }
   .hp__card-text { white-space: normal; }
   .hp__spark--1 { width: 24px; height: 24px; }
 
   .hp__card-wrap { width: 100%; }
+  .hp__checks { width: 100%; }
+  .hp__check { white-space: normal; padding: 10px 14px 10px 10px; }
+  .hp__check-icon { width: 36px; height: 36px; font-size: 1.15rem; }
+  .hp__check-text { font-size: 1rem; }
+  .hp__info li { font-size: 0.85rem; }
   .hp__card { padding: 12px; gap: 12px; }
   .hp__card-icon { width: 48px; height: 48px; }
   .hp__card-go { width: 36px; height: 36px; margin-left: auto; }
   .hp__rays { display: none; }
-  .hp__tooth--3, .hp__tooth--4, .hp__tooth--5 { display: none; }
-  .hp__tooth--1 { left: 3%; top: 44%; width: 42px; height: 42px; }
-  .hp__tooth--2 { right: 3%; top: 38%; width: 52px; height: 52px; }
   .hp__card-text strong { font-size: 1.1rem; }
 
   .hp__team { font-size: 1.05rem; margin-top: 1.25rem; }
