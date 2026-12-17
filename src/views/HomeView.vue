@@ -2,29 +2,61 @@
   <main>
 
     <!-- HERO -->
-    <section class="hero">
+    <section class="hero" ref="heroRef" @pointermove="onPointer" @pointerleave="resetPointer">
+      <div class="hero__glow" aria-hidden="true"></div>
       <div class="hero__inner">
         <div class="hero__content">
-          <h1 class="hero__title">Tu sonrisa lo dice todo y nosotros la cuidamos</h1>
-          <p class="hero__subtitle">
+          <h1 class="hero__title hero-in" style="--d: 0.05s">Tu sonrisa lo dice todo y nosotros la cuidamos</h1>
+          <p class="hero__subtitle hero-in" style="--d: 0.2s">
             Atención odontológica especializada para niños y adultos en Huánuco.
             Profesionales capacitados y tecnología moderna para que sonrías con confianza.
           </p>
-          <div class="hero__actions">
+          <div class="hero__actions hero-in" style="--d: 0.35s">
             <RouterLink to="/nosotros" class="hero__link-secondary">Conoce a nuestro equipo <i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
           <ul class="hero__benefits">
-            <li><i class="bi bi-check-lg"></i> Diagnóstico Personalizado</li>
-            <li><i class="bi bi-check-lg"></i> Ambiente Seguro y Cómodo</li>
-            <li><i class="bi bi-check-lg"></i> Ubicación Céntrica en Huánuco</li>
-            <li><i class="bi bi-check-lg"></i> Atención Profesional sin Dolor</li>
+            <li v-for="(b, i) in beneficios" :key="b" class="hero-in" :style="{ '--d': `${0.45 + i * 0.08}s` }">
+              <i class="bi bi-check-lg" aria-hidden="true"></i> {{ b }}
+            </li>
           </ul>
-          <p class="hero__location-tag">
-            <i class="bi bi-geo-alt-fill"></i> Cuidando la salud bucal de las familias huanuqueñas
+          <p class="hero__location-tag hero-in" style="--d: 0.85s">
+            <i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Cuidando la salud bucal de las familias huanuqueñas
           </p>
         </div>
+
         <div class="hero__img-right">
-          <img src="@/assets/images/hero-clinica.webp" alt="Odontóloga atendiendo a una paciente en la Clínica Dental San Martín de Porres" fetchpriority="high" />
+          <!-- Foto con parallax (scroll) y profundidad (cursor) -->
+          <div class="hero__media">
+            <img src="@/assets/images/hero-clinica.webp" alt="Odontóloga atendiendo a una paciente en la Clínica Dental San Martín de Porres" fetchpriority="high" />
+          </div>
+
+          <!-- Elementos flotantes -->
+          <div class="hero__floats" aria-hidden="true">
+            <div class="float-card float-card--scan" style="--depth: 26; --f-delay: 0s">
+              <div class="float-card__tooth"><ToothScan /></div>
+              <div>
+                <strong>Diagnóstico digital</strong>
+                <span>Evaluación precisa y personalizada</span>
+              </div>
+            </div>
+
+            <div class="float-card float-card--care" style="--depth: 40; --f-delay: -2s">
+              <span class="float-card__icon"><i class="bi bi-shield-check"></i></span>
+              <div>
+                <strong>Atención sin dolor</strong>
+                <span>Niños y adultos</span>
+              </div>
+            </div>
+
+            <div class="float-card float-card--years" style="--depth: 18; --f-delay: -4s">
+              <strong class="float-card__num">+10</strong>
+              <span>años cuidando sonrisas en Huánuco</span>
+            </div>
+
+            <span class="float-spark float-spark--1"></span>
+            <span class="float-spark float-spark--2"></span>
+            <span class="float-spark float-spark--3"></span>
+          </div>
         </div>
       </div>
     </section>
@@ -131,13 +163,80 @@
 
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
-import { ref } from 'vue'
+import { ref, onMounted, onUnmounted } from 'vue'
+import ToothScan from '@/components/hero/ToothScan.vue'
 import { RouterLink } from 'vue-router'
 import agendaIcon   from '@/assets/images/diente-agenda.webp'
 import escuchaIcon  from '@/assets/images/diente-escuchando.webp'
 import sonrisaIcon  from '@/assets/images/diente-sonrisa.webp'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
+
+// ── HERO: beneficios ──
+const beneficios = [
+  'Diagnóstico Personalizado',
+  'Ambiente Seguro y Cómodo',
+  'Ubicación Céntrica en Huánuco',
+  'Atención Profesional sin Dolor',
+]
+
+// ── HERO: parallax y profundidad ──
+// Se escriben variables CSS (--px, --py, --scroll) en un solo requestAnimationFrame;
+// el navegador anima solo transform (GPU), sin recalcular el diseño.
+const heroRef = ref(null)
+let raf = 0
+let target = { x: 0, y: 0 }
+let actual = { x: 0, y: 0 }
+const movimientoReducido = window.matchMedia('(prefers-reduced-motion: reduce)')
+const punteroFino = window.matchMedia('(hover: hover) and (pointer: fine)')
+
+function onPointer(e) {
+  if (movimientoReducido.matches || !punteroFino.matches) return
+  const r = heroRef.value.getBoundingClientRect()
+  target = { x: (e.clientX - r.left) / r.width - 0.5, y: (e.clientY - r.top) / r.height - 0.5 }
+  loop()
+}
+
+function resetPointer() {
+  target = { x: 0, y: 0 }
+  loop()
+}
+
+function loop() {
+  if (raf) return
+  raf = requestAnimationFrame(function tick() {
+    actual.x += (target.x - actual.x) * 0.08
+    actual.y += (target.y - actual.y) * 0.08
+    const el = heroRef.value
+    if (el) {
+      el.style.setProperty('--px', actual.x.toFixed(4))
+      el.style.setProperty('--py', actual.y.toFixed(4))
+    }
+    if (Math.abs(target.x - actual.x) > 0.001 || Math.abs(target.y - actual.y) > 0.001) {
+      raf = requestAnimationFrame(tick)
+    } else {
+      raf = 0
+    }
+  })
+}
+
+let scrollRaf = 0
+const pantallaGrande = window.matchMedia('(min-width: 769px)')
+function onScroll() {
+  if (scrollRaf || movimientoReducido.matches || !pantallaGrande.matches) return
+  scrollRaf = requestAnimationFrame(() => {
+    scrollRaf = 0
+    const y = Math.min(window.scrollY, window.innerHeight)
+    heroRef.value?.style.setProperty('--scroll', y.toFixed(1))
+  })
+}
+
+onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+onUnmounted(() => {
+  window.removeEventListener('scroll', onScroll)
+  cancelAnimationFrame(raf)
+  cancelAnimationFrame(scrollRaf)
+})
 
 const pasos = [
   { imagen: agendaIcon,  titulo: 'Agenda tu cita',             desc: 'Contáctanos por WhatsApp o teléfono y elige el horario que mejor se adapte a ti.' },
@@ -297,6 +396,201 @@ const faqs = ref([
   object-fit: cover;
   object-position: center top;
   display: block;
+}
+
+/* ============================================================
+   HERO · ANIMACIONES Y PROFUNDIDAD
+============================================================ */
+.hero {
+  position: relative;
+  --px: 0;        /* posición del cursor (-0.5 a 0.5) */
+  --py: 0;
+  --scroll: 0;    /* px desplazados */
+}
+
+/* Luz suave que sigue al cursor */
+.hero__glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    600px circle at calc(30% + var(--px) * 40%) calc(45% + var(--py) * 40%),
+    rgba(128, 232, 155, 0.10),
+    transparent 60%
+  );
+  z-index: 0;
+}
+
+.hero__inner { position: relative; z-index: 1; }
+
+/* Entrada: Fade In Up escalonado (usa la propiedad translate
+   para no interferir con otros transform existentes) */
+.hero-in {
+  opacity: 0;
+  translate: 0 26px;
+  animation: hero-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s) forwards;
+}
+
+@keyframes hero-in {
+  to { opacity: 1; translate: 0 0; }
+}
+
+/* Foto: parallax al hacer scroll + inclinación al mover el cursor */
+.hero__media {
+  position: absolute;
+  inset: -6% -3%;
+  transform:
+    translate3d(calc(var(--px) * -18px), calc(var(--scroll) * 0.08px + var(--py) * -14px), 0)
+    scale(1.06);
+  will-change: transform;
+  animation: hero-media-in 1.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes hero-media-in {
+  from { opacity: 0; scale: 1.08; }
+  to   { opacity: 1; scale: 1; }
+}
+
+.hero__img-right::after {
+  /* viñeta inferior para dar profundidad y leer las tarjetas */
+  content: '';
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 40%;
+  background: linear-gradient(to top, rgba(13, 53, 96, 0.45), transparent);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Elementos flotantes */
+.hero__floats {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.float-card {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(12px) saturate(1.4);
+  -webkit-backdrop-filter: blur(12px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 18px 40px rgba(13, 53, 96, 0.25);
+  color: #134e86;
+  /* profundidad según el cursor: cada tarjeta se mueve distinto */
+  translate: calc(var(--px) * var(--depth) * 1px) calc(var(--py) * var(--depth) * 1px);
+  opacity: 0;
+  animation:
+    float-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    float-y 6s ease-in-out infinite;
+  animation-delay: calc(0.9s + var(--i, 0) * 0.15s), var(--f-delay, 0s);
+}
+
+.float-card strong { display: block; font-weight: 900; font-size: 0.95rem; line-height: 1.2; }
+.float-card span   { display: block; font-size: 0.8rem; color: #3f5f80; line-height: 1.35; }
+
+/* Solo opacity / scale / transform → animaciones en GPU, sin recalcular el diseño */
+@keyframes float-in {
+  from { opacity: 0; scale: 0.94; }
+  to   { opacity: 1; scale: 1; }
+}
+
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+.float-card--scan  { --i: 0; left: 12%; bottom: 14%; max-width: 270px; }
+.float-card--care  { --i: 1; right: 6%; top: 16%; }
+.float-card--years { --i: 2; right: 8%; bottom: 30%; flex-direction: column; align-items: flex-start; gap: 0; max-width: 170px; }
+
+.float-card__tooth {
+  width: 58px;
+  height: 66px;
+  flex-shrink: 0;
+  background: linear-gradient(160deg, #0f3a6a, #134e86);
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: inset 0 0 18px rgba(142, 197, 255, 0.35);
+}
+
+.float-card__icon {
+  width: 42px !important;
+  height: 42px;
+  border-radius: 50%;
+  background: #80e89b;
+  color: #134e86 !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem !important;
+  flex-shrink: 0;
+}
+
+.float-card__num {
+  font-size: 1.9rem !important;
+  line-height: 1 !important;
+  color: #134e86;
+  letter-spacing: -1px;
+}
+
+/* Chispas */
+.float-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #80e89b;
+  box-shadow: 0 0 0 6px rgba(128, 232, 155, 0.18), 0 0 18px rgba(128, 232, 155, 0.8);
+  translate: calc(var(--px) * 50px) calc(var(--py) * 50px);
+  animation: spark 3.6s ease-in-out infinite;
+}
+.float-spark--1 { left: 30%; top: 30%; }
+.float-spark--2 { right: 30%; top: 56%; width: 7px; height: 7px; animation-delay: -1.2s; }
+.float-spark--3 { left: 46%; bottom: 8%; width: 6px; height: 6px; animation-delay: -2.4s; }
+
+@keyframes spark {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50%      { opacity: 1; transform: scale(1.15); }
+}
+
+/* Enlace secundario interactivo */
+.hero__link-secondary {
+  position: relative;
+  text-decoration: none !important;
+  transition: color 0.25s ease;
+}
+.hero__link-secondary::after {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0.45rem;
+  height: 2px;
+  background: currentColor;
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hero__link-secondary:hover::after { transform: scaleX(0.4); transform-origin: right; }
+.hero__link-secondary i { transition: transform 0.25s ease; }
+.hero__link-secondary:hover i { transform: translateX(5px); }
+
+/* Beneficios: pequeño realce al pasar el cursor */
+.hero__benefits li { transition: transform 0.25s ease, color 0.25s ease; }
+.hero__benefits li:hover { transform: translateX(4px); color: #80e89b; }
+
+/* Movimiento reducido: todo visible, sin parallax ni flotación */
+@media (prefers-reduced-motion: reduce) {
+  .hero-in, .float-card, .hero__media { animation: none !important; opacity: 1 !important; translate: none !important; }
+  .hero__media { transform: scale(1.02); }
+  .float-spark { animation: none !important; translate: none; }
+  .hero__glow { display: none; }
 }
 
 /* ============================================================
@@ -598,7 +892,9 @@ const faqs = ref([
 }
 
 .cta-proceso__btn:hover {
-  transform: translateY(-2px) scale(1.02);
+  animation: none;
+  background: #6add89;
+  transform: translateY(-3px) scale(1.02);
   box-shadow: 0 8px 25px rgba(128,232,155,0.4);
 }
 
@@ -687,6 +983,8 @@ const faqs = ref([
 ============================================================ */
 @media (max-width: 1024px) {
   .hero__content { padding: 4rem 2rem; margin-left: 0; }
+  .float-card--scan  { left: 6%; bottom: 8%; }
+  .float-card--years { display: none; }
   .hero__title   { font-size: 2.25rem; }
   .faq__inner    { grid-template-columns: 1fr 1fr; gap: 2rem; }
   .cta-proceso   { flex-direction: column; text-align: center; gap: 1.5rem; }
@@ -696,7 +994,15 @@ const faqs = ref([
 
 @media (max-width: 768px) {
   .hero__inner           { grid-template-columns: 1fr; min-height: auto; }
-  .hero__img-right       { display: none; }
+  .hero__img-right       { width: auto; min-height: 320px; margin: 0 1.25rem 2.5rem; border-radius: 24px; }
+  .hero__media           { transform: scale(1.04); }   /* sin parallax de scroll en móvil */
+  .hero__actions         { align-items: flex-start !important; }
+  .hero__img-right::before { display: none; }
+  .float-card            { padding: 0.65rem 0.8rem; border-radius: 14px; }
+  .float-card--scan      { left: 4%; bottom: 6%; max-width: 230px; }
+  .float-card--care      { right: 4%; top: 6%; }
+  .float-card--years     { display: none; }
+  .float-card__tooth     { width: 44px; height: 50px; }
   .hero__title           { font-size: 1.85rem; }
   .hero__content         { padding: 3rem 1.5rem; margin-left: 0; max-width: 100%; }
   .hero__actions         { flex-direction: column; align-items: stretch; }

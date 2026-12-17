@@ -81,27 +81,46 @@ import { trackEvent } from '@/composables/useConsent.js'
     inset 0 -2px 4px rgba(0, 0, 0, 0.05),
     0 6px 20px rgba(19, 78, 134, 0.25);
   transition: transform 0.2s ease, background 0.2s ease;
-  animation: wa-pulse 3s ease-in-out infinite;
 }
 .wa-float i { font-size: 1.45rem; line-height: 1; }
-.wa-float:hover { background: #6add89; transform: translateY(-2px); }
+.wa-float:hover { background: #6add89; transform: translateY(-3px); box-shadow: inset 0 2px 4px rgba(255,255,255,0.45), 0 12px 28px rgba(19, 78, 134, 0.3); }
 .wa-float:focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
 
-@keyframes wa-pulse {
-  0%, 100% {
-    box-shadow:
-      inset 0 2px 4px rgba(255, 255, 255, 0.45),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.05),
-      0 6px 20px rgba(19, 78, 134, 0.25);
-  }
-  50% {
-    box-shadow:
-      inset 0 2px 4px rgba(255, 255, 255, 0.45),
-      inset 0 -2px 4px rgba(0, 0, 0, 0.05),
-      0 8px 25px rgba(128, 232, 155, 0.6);
-  }
+/* Atención sutil: una onda cada 4 s y un pequeño "timbre" del icono cada 8 s */
+.wa-float { animation: wa-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s both; isolation: isolate; }
+.wa-float::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid #80e89b;
+  z-index: -1;
+  animation: wa-ripple 4s cubic-bezier(0.22, 1, 0.36, 1) 2s infinite;
+  pointer-events: none;
 }
-@media (prefers-reduced-motion: reduce) { .wa-float { animation: none; } }
+.wa-float i { animation: wa-ring 8s ease-in-out 3s infinite; transform-origin: 50% 60%; }
+.wa-float:hover i { animation: none; transform: rotate(-8deg) scale(1.08); transition: transform 0.25s ease; }
+
+/* usa translate/scale (no transform) para no bloquear el hover */
+@keyframes wa-enter {
+  from { opacity: 0; translate: 0 20px; scale: 0.9; }
+  to   { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes wa-ripple {
+  0%   { transform: scale(1); opacity: 0.7; }
+  45%  { transform: scale(1.35, 1.6); opacity: 0; }
+  100% { transform: scale(1.35, 1.6); opacity: 0; }
+}
+@keyframes wa-ring {
+  0%, 88%, 100% { transform: rotate(0); }
+  90% { transform: rotate(-14deg); }
+  92% { transform: rotate(12deg); }
+  94% { transform: rotate(-8deg); }
+  96% { transform: rotate(5deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wa-float, .wa-float::before, .wa-float i { animation: none !important; }
+}
 
 @media (max-width: 1024px) {
   .social-sidebar { display: none; }

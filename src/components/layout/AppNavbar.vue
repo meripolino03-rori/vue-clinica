@@ -6,7 +6,20 @@
         <span class="navbar__logo-name">San Martín de Porres</span>
       </RouterLink>
 
-      <nav class="navbar__links" :class="{ 'navbar__links--open': menuOpen }">
+      <nav
+        ref="navRef"
+        class="navbar__links"
+        :class="{ 'navbar__links--open': menuOpen }"
+        @mouseover="onHover"
+        @mouseleave="moverIndicador()"
+      >
+        <!-- Indicador animado de la sección activa -->
+        <span
+          class="navbar__indicator"
+          :class="{ 'navbar__indicator--on': indicador.visible }"
+          :style="{ transform: `translateX(${indicador.x}px)`, width: `${indicador.w}px` }"
+          aria-hidden="true"
+        ></span>
         <RouterLink to="/" class="navbar__link" @click="closeAll">Inicio</RouterLink>
         <RouterLink to="/nosotros" class="navbar__link" @click="closeAll">Nosotros</RouterLink>
         <RouterLink to="/blog" class="navbar__link" @click="closeAll">Blog</RouterLink>
@@ -15,6 +28,7 @@
         <div class="navbar__dropdown" @mouseenter="openDropdown" @mouseleave="closeDropdown">
           <button
             class="navbar__link navbar__dropdown-trigger"
+            :class="{ 'is-active': route.path.startsWith('/servicios') }"
             :aria-expanded="dropdownOpen"
             aria-haspopup="true"
             @click="toggleDropdown"
@@ -58,8 +72,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { RouterLink } from 'vue-router'
+import { ref, reactive, watch, nextTick, onMounted, onUnmounted } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import { waLink } from '@/config/site.js'
 import { trackEvent } from '@/composables/useConsent.js'
 
@@ -92,11 +106,54 @@ function handleScroll() {
   isScrolled.value = window.scrollY > 10
 }
 
-onMounted(() => window.addEventListener('scroll', handleScroll))
-onUnmounted(() => window.removeEventListener('scroll', handleScroll))
+// ── Indicador deslizante (solo escritorio) ──
+const route = useRoute()
+const navRef = ref(null)
+const indicador = reactive({ x: 0, w: 0, visible: false })
+
+function moverIndicador(el) {
+  const nav = navRef.value
+  if (!nav) return
+  el = el || nav.querySelector('.navbar__link.router-link-exact-active, .navbar__link.is-active')
+  if (!el) { indicador.visible = false; return }
+  const n = nav.getBoundingClientRect()
+  const r = el.getBoundingClientRect()
+  indicador.x = r.left - n.left
+  indicador.w = r.width
+  indicador.visible = true
+}
+
+function onHover(e) {
+  const link = e.target.closest('.navbar__link')
+  if (link && navRef.value?.contains(link)) moverIndicador(link)
+}
+
+watch(() => route.path, async () => { await nextTick(); moverIndicador() })
+const onResize = () => moverIndicador()
+
+onMounted(() => {
+  window.addEventListener('scroll', handleScroll, { passive: true })
+  window.addEventListener('resize', onResize)
+  // Esperar a que cargue la fuente para medir bien
+  document.fonts?.ready.then(() => moverIndicador())
+  nextTick(() => moverIndicador())
+})
+onUnmounted(() => {
+  window.removeEventListener('scroll', handleScroll)
+  window.removeEventListener('resize', onResize)
+})
 </script>
 
 <style scoped>
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes menu-item-in {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: none; }
+}
+
 .navbar {
   position: fixed;
   top: 0;
@@ -138,7 +195,26 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
   gap: 2rem;
   flex: 1;
   justify-content: center;
+  position: relative;
 }
+
+/* Barra verde que se desliza bajo el enlace activo / con hover */
+.navbar__indicator {
+  position: absolute;
+  left: 0;
+  bottom: -10px;
+  height: 3px;
+  border-radius: 3px;
+  background: #80e89b;
+  box-shadow: 0 0 12px rgba(128, 232, 155, 0.6);
+  opacity: 0;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+  pointer-events: none;
+}
+.navbar__indicator--on { opacity: 1; }
 
 .navbar__link {
   font-size: var(--text-body);
@@ -157,10 +233,22 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
 .navbar__link:hover { color: #fff; }
 
-.navbar__link.router-link-active {
+.navbar__link.router-link-exact-active,
+.navbar__link.is-active {
   color: #80e89b;
   font-weight: 700;
 }
+
+.navbar__link { transition: color 0.25s ease, transform 0.25s ease; }
+.navbar__link:hover { transform: translateY(-1px); }
+
+/* Navbar al hacer scroll: un poco más sólido y con sombra */
+.navbar { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
+.navbar--scrolled { background: rgba(19, 78, 134, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+/* Botón del navbar */
+.navbar__wa { transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+.navbar__wa:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(128, 232, 155, 0.35); }
 
 /* ── Dropdown ── */
 .navbar__dropdown { position: relative; }
@@ -290,7 +378,20 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
   .navbar__links--open {
     display: flex;                    /* ← se muestra al hacer click */
+    animation: menu-in 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
+
+  .navbar__links--open > .navbar__link,
+  .navbar__links--open > .navbar__dropdown {
+    animation: menu-item-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .navbar__links--open > :nth-child(3) { animation-delay: 0.04s; }
+  .navbar__links--open > :nth-child(4) { animation-delay: 0.08s; }
+  .navbar__links--open > :nth-child(5) { animation-delay: 0.12s; }
+  .navbar__links--open > :nth-child(6) { animation-delay: 0.16s; }
+
+  .navbar__indicator { display: none; }
+  .navbar__link:hover { transform: none; }
 
   .navbar__link {
     width: 100%;

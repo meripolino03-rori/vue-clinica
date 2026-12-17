@@ -11,11 +11,29 @@
 </template>
 
 <script setup>
+import { onMounted, onUnmounted } from 'vue'
 import { RouterView } from 'vue-router'
+import { autoReveal } from './directives/reveal.js'
 import AppNavbar from './components/layout/AppNavbar.vue'
 import AppFooter from './components/layout/AppFooter.vue'
 import SocialSidebar from './components/layout/SocialSidebar.vue'
 import CookieBanner from './components/layout/CookieBanner.vue'
+
+// Scroll reveal automático: cuando cambia el contenido de la página
+// (navegación o secciones que aparecen), se preparan los nuevos elementos.
+let mo = null
+let pendiente = 0
+onMounted(() => {
+  const raiz = document.getElementById('contenido')
+  const programar = () => {
+    cancelAnimationFrame(pendiente)
+    pendiente = requestAnimationFrame(() => autoReveal(raiz))
+  }
+  mo = new MutationObserver(programar)
+  mo.observe(raiz, { childList: true, subtree: true })
+  programar()
+})
+onUnmounted(() => mo?.disconnect())
 </script>
 
 <style>
