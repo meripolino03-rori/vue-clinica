@@ -78,8 +78,16 @@ function autorId(nombre) {
 const IMAGEN_POR_DEFECTO =
   'https://images.pexels.com/photos/5355705/pexels-photo-5355705.jpeg?auto=compress&cs=tinysrgb&w=800'
 
-/** Filas de la hoja → artículos publicados, del más reciente al más antiguo */
-export function filasAArticulos(filas) {
+/** Fecha de hoy en Perú como aaaa-mm-dd (para los artículos programados) */
+function hoyEnPeru() {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Lima' }).format(new Date())
+}
+
+/**
+ * Filas de la hoja → artículos publicados, del más reciente al más antiguo.
+ * Publicar = "Sí": se publica ya. "Programar": se publica cuando llega su Fecha.
+ */
+export function filasAArticulos(filas, hoy = hoyEnPeru()) {
   if (!filas.length) return []
   const cab = filas[0].map(h => h.trim().toLowerCase())
   const col = nombre => cab.findIndex(h => h.startsWith(nombre))
@@ -92,7 +100,18 @@ export function filasAArticulos(filas) {
   const usados = new Set()
 
   return filas.slice(1)
-    .filter(f => /^s[ií]$/i.test(get(f, 'publicar')) && get(f, 'titulo') && get(f, 'contenido'))
+    .filter(f => get(f, 'titulo') && get(f, 'contenido'))
+    .filter(f => {
+      const estado = get(f, 'publicar').toLowerCase()
+      if (/^s[ií]$/.test(estado)) return true
+      if (estado.startsWith('program')) {
+        const d = parseFecha(get(f, 'fecha'))
+        if (!d) return false
+        const iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+        return iso <= hoy
+      }
+      return false
+    })
     .map(f => {
       const titulo = get(f, 'titulo')
       let slug = get(f, 'slug') || slugify(titulo)
