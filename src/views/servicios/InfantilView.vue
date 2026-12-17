@@ -34,7 +34,7 @@
 
                 <div class="enf__accordion">
                     <div class="enf__item" v-for="(e, i) in enfermedades" :key="e.titulo"
-                        :class="{ 'enf__item--open': enfActivo === i }"
+                        :class="{ 'enf__item--open': enfActivo === i, 'enf__item--visto': vistos.has(i) }"
                         role="button" tabindex="0"
                         :aria-expanded="enfActivo === i"
                         :aria-label="`${e.titulo}: ${enfActivo === i ? 'ocultar' : 'ver'} descripción`"
@@ -130,7 +130,11 @@ function scrollTrat(dir) {
     tratTrack.value?.scrollBy({ left: dir * 300, behavior: 'smooth' })
 }
 
+// Tarjetas ya abiertas: su "+" pasa de verde a blanco
+const vistos = ref(new Set())
+
 function toggleEnf(i) {
+    if (enfActivo.value !== null) vistos.value = new Set(vistos.value).add(enfActivo.value)
     enfActivo.value = enfActivo.value === i ? null : i
 }
 
@@ -506,11 +510,16 @@ const tratamientos = [
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(255, 255, 255, 0.9);
+    background: #80e89b;
     color: #134e86;
     font-size: 1rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
+}
+
+/* después de abrirla y cerrarla, el "+" queda blanco */
+.enf__item--visto .enf__item-plus {
+    background: rgba(255, 255, 255, 0.92);
 }
 
 .enf__item--open .enf__item-plus {
