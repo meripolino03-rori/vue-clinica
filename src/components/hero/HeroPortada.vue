@@ -3,6 +3,7 @@
   <section
     ref="heroRef"
     class="hp"
+    :class="{ 'hp--visto': yaVisto }"
     aria-labelledby="hp-title"
     @pointermove="onPointer"
     @pointerleave="resetPointer"
@@ -141,6 +142,11 @@ const dientesFondo = [1, 2, 3, 4, 5].map(n => ({ cls: `hp__tooth--${n}` }))
 // ⚠️ Pon aquí el número real de pacientes atendidos
 const SONRISAS = 1500
 
+// La entrada animada y el contador solo se ven la primera vez en la sesión;
+// al volver al Inicio la portada aparece directamente.
+const CLAVE = 'portada-vista'
+const yaVisto = (() => { try { return sessionStorage.getItem(CLAVE) === '1' } catch { return false } })()
+
 const heroRef = ref(null)
 const contadorTexto = ref(SONRISAS.toLocaleString('es-PE'))
 
@@ -182,7 +188,7 @@ function loop() {
 // ── Contador animado (0 → SONRISAS) cuando la portada es visible ──
 let rafContador = 0
 function animarContador() {
-  if (reduce.matches) return
+  if (reduce.matches || yaVisto) return
   let inicio = null
   const paso = t => {
     if (!inicio) inicio = t
@@ -199,7 +205,10 @@ function bajar() {
   sig?.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth' })
 }
 
-onMounted(animarContador)
+onMounted(() => {
+  animarContador()
+  try { sessionStorage.setItem(CLAVE, '1') } catch { /* modo privado */ }
+})
 onUnmounted(() => {
   cancelAnimationFrame(raf)
   cancelAnimationFrame(rafContador)
@@ -667,6 +676,10 @@ onUnmounted(() => {
 }
 @keyframes hp-brillo { 0%, 100% { opacity: 0.35; } 50% { opacity: 1; } }
 @keyframes hp-baja { 0%, 100% { transform: translateY(-3px); } 50% { transform: translateY(4px); } }
+
+/* Visitas siguientes: sin animación de entrada */
+.hp--visto .hp-in { animation: none; opacity: 1; translate: none; }
+.hp--visto .hp__mark-line path { animation: none; stroke-dashoffset: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   .hp-in { animation: none; opacity: 1; translate: none; }

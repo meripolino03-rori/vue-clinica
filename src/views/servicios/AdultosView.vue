@@ -34,15 +34,18 @@
 
                 <div class="adults-diseases__accordion">
                     <div class="adults-diseases__item" v-for="(e, i) in enfermedades" :key="e.titulo"
-                        :class="{ 'adults-diseases__item--open': enfActivo === i }">
+                        :class="{ 'adults-diseases__item--open': enfActivo === i }"
+                        role="button" tabindex="0"
+                        :aria-expanded="enfActivo === i"
+                        :aria-label="`${e.titulo}: ${enfActivo === i ? 'ocultar' : 'ver'} descripción`"
+                        @click="toggleEnf(i)"
+                        @keydown.enter.prevent="toggleEnf(i)"
+                        @keydown.space.prevent="toggleEnf(i)">
                         <div class="adults-diseases__item-media" :style="{ backgroundImage: `url(${e.imagen})` }">
+                            <span class="adults-diseases__item-plus" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
                             <div class="adults-diseases__item-overlay">
                                 <p class="adults-diseases__item-desc">{{ e.desc }}</p>
                                 <h4>{{ e.titulo }}</h4>
-                                <button class="adults-diseases__item-btn" @click="toggleEnf(i)">
-                                    {{ enfActivo === i ? 'Ver menos' : 'Ver más' }}
-                                    <i class="bi" :class="enfActivo === i ? 'bi-arrow-up' : 'bi-arrow-right'"></i>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -500,25 +503,33 @@ const tratamientos = [
     opacity: 1;
 }
 
-.adults-diseases__item-btn {
-    display: inline-flex;
+/* Indicador: la tarjeta completa abre/cierra la descripción */
+.adults-diseases__item-plus {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
     align-items: center;
-    gap: 6px;
-    align-self: flex-start;
-    background: #80e89b;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
     color: #134e86;
-    font-weight: 800;
-    border: none;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: var(--text-small, 0.85rem);
-    transition: all 0.2s;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
 }
 
-.adults-diseases__item-btn:hover {
-    background: #6add89;
+.adults-diseases__item--open .adults-diseases__item-plus {
+    transform: rotate(45deg);
+    background: #80e89b;
+}
+
+.adults-diseases__item:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
 }
 
 /* ============================================================

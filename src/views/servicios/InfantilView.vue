@@ -34,15 +34,18 @@
 
                 <div class="enf__accordion">
                     <div class="enf__item" v-for="(e, i) in enfermedades" :key="e.titulo"
-                        :class="{ 'enf__item--open': enfActivo === i }">
+                        :class="{ 'enf__item--open': enfActivo === i }"
+                        role="button" tabindex="0"
+                        :aria-expanded="enfActivo === i"
+                        :aria-label="`${e.titulo}: ${enfActivo === i ? 'ocultar' : 'ver'} descripción`"
+                        @click="toggleEnf(i)"
+                        @keydown.enter.prevent="toggleEnf(i)"
+                        @keydown.space.prevent="toggleEnf(i)">
                         <div class="enf__item-media" :style="{ backgroundImage: `url(${e.imagen})` }">
+                            <span class="enf__item-plus" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
                             <div class="enf__item-overlay">
                                 <p class="enf__item-desc">{{ e.desc }}</p>
                                 <h4>{{ e.titulo }}</h4>
-                                <button class="enf__item-btn" @click="toggleEnf(i)">
-                                    {{ enfActivo === i ? 'Ver menos' : 'Ver más' }}
-                                    <i class="bi" :class="enfActivo === i ? 'bi-arrow-up' : 'bi-arrow-right'"></i>
-                                </button>
                             </div>
                         </div>
                     </div>
@@ -487,29 +490,37 @@ const tratamientos = [
 }
 
 .enf__item--open .enf__item-desc {
-    max-height: 200px;
+    max-height: 320px;
     opacity: 1;
 }
 
-.enf__item-btn {
-    display: inline-flex;
+/* Indicador: la tarjeta completa abre/cierra la descripción */
+.enf__item-plus {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.85rem;
+    z-index: 2;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
     align-items: center;
-    gap: 6px;
-    align-self: flex-start;
-    background: #80e89b;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.9);
     color: #134e86;
-    font-weight: 800;
-    border: none;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: var(--text-small);
-    transition: all 0.2s;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
 }
 
-.enf__item-btn:hover {
-    background: #6add89;
+.enf__item--open .enf__item-plus {
+    transform: rotate(45deg);
+    background: #80e89b;
+}
+
+.enf__item:focus-visible {
+    outline: 3px solid #f59e0b;
+    outline-offset: 3px;
 }
 
 /* ============================================================
