@@ -5,7 +5,7 @@
 //  JavaScript puro, sin dependencias, para que funcione en ambos lados.
 // ============================================================
 
-export const SHEET_ID = '1BZVCC2vHTM3ORR7sZ2zg3myF-0QeJKauXD6ozS9hHDg'
+export const SHEET_ID = '1iABKdij3vJRLEqwBk0-E9sprohw-oF2gnVJfojF5aqk'
 export const SHEET_TAB = 'Articulos'
 export const SHEET_CSV_URL =
   `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(SHEET_TAB)}`
