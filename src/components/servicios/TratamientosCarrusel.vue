@@ -6,7 +6,7 @@
     </svg>
 
     <!-- Dientes de fondo -->
-    <svg v-for="n in 6" :key="'d' + n" class="tc__tooth" :class="'tc__tooth--' + n" viewBox="0 0 24 24" aria-hidden="true">
+    <svg v-for="n in (variante === 'ninos' ? 0 : 6)" :key="'d' + n" class="tc__tooth" :class="'tc__tooth--' + n" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
     </svg>
 
@@ -21,10 +21,10 @@
           <p>{{ subtitulo }}</p>
         </div>
         <div class="tc__arrows">
-          <button type="button" class="tc__arrow" :disabled="alInicio" aria-label="Anterior" @click="mover(-1)">
+          <button type="button" class="tc__arrow" aria-label="Anterior" @click="mover(-1)">
             <i class="bi bi-chevron-left" aria-hidden="true"></i>
           </button>
-          <button type="button" class="tc__arrow" :disabled="alFinal" aria-label="Siguiente" @click="mover(1)">
+          <button type="button" class="tc__arrow" aria-label="Siguiente" @click="mover(1)">
             <i class="bi bi-chevron-right" aria-hidden="true"></i>
           </button>
         </div>
@@ -33,17 +33,18 @@
       <div
         ref="track"
         class="tc__track"
-        :class="{ 'tc__track--drag': arrastrando, 'tc__track--ini': alInicio, 'tc__track--fin': alFinal }"
-        @scroll.passive="actualizar"
+        :class="{ 'tc__track--drag': arrastrando }"
+        @scroll.passive="alDesplazar"
         @pointerdown="iniciarArrastre"
       >
         <article
-          v-for="(t, i) in items"
-          :key="t.titulo"
+          v-for="(t, i) in lista"
+          :key="i"
           class="tc__card"
           :class="{ 'tc__card--open': abierto === i }"
           role="button"
-          tabindex="0"
+          :tabindex="esCopia(i) ? -1 : 0"
+          :aria-hidden="esCopia(i) || undefined"
           :aria-expanded="abierto === i"
           @click="alternar(i)"
           @keydown.enter.prevent="alternar(i)"
@@ -52,7 +53,7 @@
           <div class="tc__body">
             <div class="tc__top">
               <span class="tc__badge">{{ t.categoria || 'Tratamiento' }}</span>
-              <span class="tc__num" aria-hidden="true">{{ String(i + 1).padStart(2, '0') }}</span>
+              <span class="tc__num" aria-hidden="true">{{ String((i % items.length) + 1).padStart(2, '0') }}</span>
             </div>
             <h3>{{ t.titulo }}</h3>
             <p class="tc__desc">{{ t.desc }}</p>
@@ -63,7 +64,7 @@
           <div class="tc__liquid" :aria-hidden="abierto !== i">
             <span class="tc__wave tc__wave--a" aria-hidden="true"></span>
             <span class="tc__wave tc__wave--b" aria-hidden="true"></span>
-            <img v-if="!rotas.has(i)" :src="t.imagen" :alt="t.titulo" loading="lazy" decoding="async" @error="marcarRota(i)" />
+            <img v-if="!rotas.has(i % items.length)" :src="t.imagen" :alt="t.titulo" loading="lazy" decoding="async" @error="marcarRota(i % items.length)" />
             <div class="tc__overlay">
               <span class="tc__overlay-titulo">{{ t.titulo }}</span>
               <ul v-if="t.detalles?.length" class="tc__detalles">
@@ -81,9 +82,9 @@
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted, nextTick } from 'vue'
+import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 
-defineProps({
+const props = defineProps({
   titulo: { type: String, required: true },
   subtitulo: { type: String, default: '' },
   items: { type: Array, required: true },
@@ -93,8 +94,11 @@ defineProps({
 
 const track = ref(null)
 const abierto = ref(null)
-const alInicio = ref(true)
-const alFinal = ref(false)
+
+// Carrusel infinito: tres copias de la lista; se trabaja en la del medio
+// y, al acercarse a un extremo, se salta (sin animación) a la copia equivalente.
+const lista = computed(() => [...props.items, ...props.items, ...props.items])
+const esCopia = (i) => i < props.items.length || i >= props.items.length * 2
 const arrastrando = ref(false)
 const rotas = ref(new Set())
 
@@ -108,13 +112,43 @@ function alternar(i) {
   abierto.value = abierto.value === i ? null : i
 }
 
-function actualizar() {
+function anchoSet() {
   const el = track.value
-  if (!el) return
-  const max = el.scrollWidth - el.clientWidth
-  const x = el.scrollLeft
-  alInicio.value = x <= 4
-  alFinal.value = x >= max - 4
+  const cards = el?.querySelectorAll('.tc__card')
+  if (!cards || cards.length <= props.items.length) return 0
+  return cards[props.items.length].offsetLeft - cards[0].offsetLeft
+}
+
+function recolocar() {
+  const el = track.value
+  const w = anchoSet()
+  if (!el || !w || arrastrando.value) return
+  let x = el.scrollLeft
+  if (x < w * 0.5) x += w
+  else if (x > w * 1.5) x -= w
+  else return
+  el.style.scrollSnapType = 'none'
+  el.style.scrollBehavior = 'auto'
+  el.scrollLeft = x
+  requestAnimationFrame(() => {
+    el.style.scrollSnapType = ''
+    el.style.scrollBehavior = ''
+  })
+}
+
+let finScroll = null
+function alDesplazar() {
+  clearTimeout(finScroll)
+  finScroll = setTimeout(recolocar, 140)
+}
+
+function centrar() {
+  const el = track.value
+  const w = anchoSet()
+  if (!el || !w) return
+  el.style.scrollBehavior = 'auto'
+  el.scrollLeft = w
+  el.style.scrollBehavior = ''
 }
 
 function mover(dir) {
@@ -146,17 +180,19 @@ function arrastrar(e) {
 function soltar() {
   window.removeEventListener('pointermove', arrastrar)
   arrastrando.value = false
+  alDesplazar()
   // el clic llega justo después de soltar: se ignora si hubo arrastre
   setTimeout(() => { movido = false }, 0)
 }
 
 onMounted(async () => {
   await nextTick()
-  actualizar()
-  window.addEventListener('resize', actualizar)
+  centrar()
+  window.addEventListener('resize', centrar)
 })
 onUnmounted(() => {
-  window.removeEventListener('resize', actualizar)
+  clearTimeout(finScroll)
+  window.removeEventListener('resize', centrar)
   window.removeEventListener('pointermove', arrastrar)
 })
 </script>
@@ -254,18 +290,6 @@ onUnmounted(() => {
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 60px), transparent 100%);
           mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 60px), transparent 100%);
 }
-
-.tc__track--ini {
-  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent 100%);
-          mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 60px), transparent 100%);
-}
-
-.tc__track--fin {
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 100%);
-}
-
-.tc__track--ini.tc__track--fin { -webkit-mask-image: none; mask-image: none; }
 
 .tc__track::-webkit-scrollbar { display: none; }
 
@@ -517,19 +541,28 @@ onUnmounted(() => {
   z-index: 1;
 }
 
-.tc--ninos .tc__tooth--1, .tc--ninos .tc__tooth--5 { fill: rgba(255, 230, 138, 0.25); stroke: #FFE68A; }
-.tc--ninos .tc__tooth--2, .tc--ninos .tc__tooth--6 { fill: rgba(128, 232, 155, 0.22); stroke: #80e89b; }
-.tc--ninos .tc__tooth--3, .tc--ninos .tc__tooth--4 { fill: rgba(142, 197, 255, 0.25); stroke: #8ec5ff; }
-.tc--ninos .tc__tooth { stroke-width: 1.2; }
-.tc--ninos .tc__tooth--1, .tc--ninos .tc__tooth--2,
-.tc--ninos .tc__tooth--3, .tc--ninos .tc__tooth--4 { margin-top: 56px; }
+/* Niños: la foto aparece de forma simple, sin ola */
+.tc--ninos .tc__wave { display: none; }
+.tc--ninos .tc__liquid {
+  transform: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s linear, visibility 0s linear 0.4s;
+}
+.tc--ninos .tc__card--open .tc__liquid {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s linear;
+}
+.tc--ninos .tc__liquid img,
+.tc--ninos .tc__card--open .tc__liquid img { transform: none; transition: none; }
+.tc--ninos .tc__overlay { transition-delay: 0.15s; }
 
 .tc--ninos .tc__tag {
   background: #FFE68A;
   border-color: #FFD95A;
   color: #134e86;
   box-shadow: 0 3px 0 #FFD95A;
-  transform: rotate(-1.5deg);
 }
 
 .tc--ninos .tc__card {
@@ -543,8 +576,9 @@ onUnmounted(() => {
 .tc--ninos .tc__card:nth-child(3n + 2) { --kid: #80e89b; --kid-dark: #4cc274; }
 .tc--ninos .tc__card:nth-child(3n + 3) { --kid: #FFE68A; --kid-dark: #FFD95A; }
 
-.tc--ninos .tc__card:nth-child(odd):hover  { transform: translateY(-8px) rotate(-1.5deg); }
-.tc--ninos .tc__card:nth-child(even):hover { transform: translateY(-8px) rotate(1.5deg); }
+.tc--ninos .tc__card:hover { transform: translateY(-8px); }
+.tc--ninos .tc__card--open,
+.tc--ninos .tc__card--open:hover { transform: none; }
 .tc--ninos .tc__card:hover { box-shadow: 0 10px 0 var(--kid-dark), 0 24px 40px rgba(0, 0, 0, 0.22); }
 
 .tc--ninos .tc__num { color: var(--kid-dark); }

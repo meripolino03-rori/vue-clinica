@@ -4,8 +4,6 @@
         <!-- HERO -->
         <section class="hero-inf">
             <!-- Decoración infantil -->
-            <span class="kid-deco kid-deco--cloud kid-deco--c1" aria-hidden="true"></span>
-            <span class="kid-deco kid-deco--cloud kid-deco--c2" aria-hidden="true"></span>
             <svg v-for="n in 5" :key="'st' + n" class="kid-star" :class="'kid-star--' + n" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 2.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.5l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
             </svg>
@@ -74,6 +72,32 @@
             :items="tratamientos"
         />
 
+        <!-- 3. JUEGOS -->
+        <section class="juegos" aria-labelledby="juegos-titulo">
+            <svg class="juegos__ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 0 H1440 V30 C 1280 70 1120 70 960 40 S 640 0 480 35 S 160 80 0 40 Z" />
+            </svg>
+            <div class="container">
+                <div class="enf__head">
+                    <span class="quienes__tag"><i class="bi bi-controller" aria-hidden="true"></i> Zona de juegos</span>
+                    <h2 id="juegos-titulo">¡Juega y <span class="kid-squiggle">aprende</span>!</h2>
+                    <p>Mientras esperan su cita o en casa: dos juegos cortitos para aprender a cuidar los dientes.</p>
+                </div>
+                <div class="juegos__grid">
+                    <article class="juego juego--verde">
+                        <h3><span aria-hidden="true">🪥</span> ¡Cepilla al diente!</h3>
+                        <p>Pasa el cepillo hasta dejarlo brillante.</p>
+                        <CepillaDiente />
+                    </article>
+                    <article class="juego juego--amarillo">
+                        <h3><span aria-hidden="true">🍎</span> ¿Sano o no sano?</h3>
+                        <p>Adivina qué alimentos cuidan tus dientes.</p>
+                        <SanoNoSano />
+                    </article>
+                </div>
+            </div>
+        </section>
+
     </main>
 </template>
 
@@ -81,6 +105,8 @@
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
+import CepillaDiente from '@/components/ninos/CepillaDiente.vue'
+import SanoNoSano from '@/components/ninos/SanoNoSano.vue'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para mi hijo/a.')
 const enfActivo = ref(null)
@@ -248,7 +274,6 @@ const tratamientos = [
     padding: 0.4rem 1rem;
     border-radius: 999px;
     box-shadow: 0 4px 0 rgba(19, 78, 134, 0.18);
-    transform: rotate(-2deg);
 }
 
 .hero-ns__badge i { color: #f2b705; font-size: 1.1em; }
@@ -329,36 +354,7 @@ const tratamientos = [
     50%      { transform: translateY(-14px) rotate(1.5deg); }
 }
 
-/* Decoración: nubes, estrellas y puntitos */
-.kid-deco--cloud {
-    position: absolute;
-    z-index: 1;
-    background: rgba(255, 255, 255, 0.55);
-    border-radius: 999px;
-    animation: kid-cloud 40s linear infinite;
-}
-
-.kid-deco--cloud::before,
-.kid-deco--cloud::after {
-    content: '';
-    position: absolute;
-    background: inherit;
-    border-radius: 50%;
-}
-
-.kid-deco--c1 { width: 150px; height: 44px; top: 22%; left: -160px; }
-.kid-deco--c1::before { width: 64px; height: 64px; top: -30px; left: 26px; }
-.kid-deco--c1::after  { width: 46px; height: 46px; top: -20px; left: 80px; }
-
-.kid-deco--c2 { width: 110px; height: 34px; top: 62%; left: -120px; animation-duration: 55s; animation-delay: -25s; opacity: 0.8; }
-.kid-deco--c2::before { width: 48px; height: 48px; top: -22px; left: 18px; }
-.kid-deco--c2::after  { width: 34px; height: 34px; top: -14px; left: 58px; }
-
-@keyframes kid-cloud {
-    from { transform: translateX(0); }
-    to   { transform: translateX(calc(100vw + 320px)); }
-}
-
+/* Decoración: estrellas y puntitos */
 .kid-star {
     position: absolute;
     z-index: 1;
@@ -421,7 +417,6 @@ const tratamientos = [
     color: #134e86;
     font-weight: 800;
     box-shadow: 0 3px 0 #FFD95A;
-    transform: rotate(-1.5deg);
     padding: 0.3rem 0.9rem;
     border-radius: 999px;
     margin-bottom: 1rem;
@@ -614,9 +609,65 @@ const tratamientos = [
     }
 }
 
+/* ============================================================
+   3. JUEGOS
+============================================================ */
+.juegos {
+    position: relative;
+    background-color: #f0f9ff;
+    background-image: radial-gradient(rgba(142, 197, 255, 0.45) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+    padding: 6.5rem 0 5rem;
+}
+
+.juegos__ola {
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    fill: #134e86;
+}
+
+.juegos__grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.75rem;
+}
+
+.juego {
+    --kid: #80e89b;
+    --kid-dark: #4cc274;
+    background: #fff;
+    border: 5px solid var(--kid);
+    border-radius: 28px;
+    box-shadow: 0 7px 0 var(--kid-dark), 0 14px 28px rgba(19, 78, 134, 0.1);
+    padding: 1.5rem 1.25rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.juego--amarillo { --kid: #FFE68A; --kid-dark: #FFD95A; }
+
+.juego h3 {
+    margin: 0 0 0.25rem;
+    font-weight: 900;
+    color: #134e86;
+    font-size: var(--text-card-title);
+}
+
+.juego > p {
+    margin: 0 0 1.1rem;
+    color: #6B7280;
+    font-size: var(--text-small);
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .hero-inf__content h1 em, .hero-icon, .kid-deco--cloud, .kid-star, .kid-dot { animation: none; }
-    .kid-deco--cloud { display: none; }
+    .hero-inf__content h1 em, .hero-icon, .kid-star, .kid-dot { animation: none; }
 }
 
 /* ============================================================
@@ -658,6 +709,10 @@ const tratamientos = [
 }
 
 @media (max-width: 640px) {
+    .juegos__grid { grid-template-columns: 1fr; }
+    .juegos { padding-top: 5rem; }
+    .juegos__ola { height: 36px; }
+
     .enf__accordion {
         grid-template-columns: 1fr;
     }
