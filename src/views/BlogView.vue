@@ -100,19 +100,21 @@
 <script setup>
 import { ref, computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { articulos } from '../data/blog.js'
+import { useArticulos } from '@/composables/useArticulos.js'
+
+const { articulos } = useArticulos()
 
 const busqueda = ref('')
 const categoriaActiva = ref('Todos')
 
 const categorias = computed(() => {
   const cats = new Set()
-  articulos.forEach(a => a.categorias.forEach(c => cats.add(c)))
+  articulos.value.forEach(a => a.categorias.forEach(c => cats.add(c)))
   return [...cats].sort()
 })
 
 const articulosFiltrados = computed(() => {
-  return articulos.filter(a => {
+  return articulos.value.filter(a => {
     const matchBusqueda = busqueda.value === '' ||
       a.titulo.toLowerCase().includes(busqueda.value.toLowerCase()) ||
       a.resumen.toLowerCase().includes(busqueda.value.toLowerCase())

@@ -42,3 +42,17 @@ Teléfono, WhatsApp, horarios, dirección, redes, RUC, ID de Google Analytics, e
 | 18 | WhatsApp visible | Botón flotante fijo en todas las páginas |
 | 19 | Analítica | GA4 tras consentimiento: pegar ID en `site.js` → `gaId` |
 | 20 | Una sola llamada a la acción | "Agendar cita por WhatsApp" en toda la web |
+
+## Blog (Google Sheets)
+
+Los artículos se escriben en la hoja **"Blog - Clínica Dental San Martín de Porres"** de Google Drive
+(pestaña `Articulos`; instrucciones en la pestaña `Instrucciones`).
+
+- Un artículo se publica al poner **Sí** en la columna *Publicar*. Aparece en la web en unos 5 minutos.
+- La web lee la hoja desde el navegador (`src/composables/useArticulos.js`).
+- Al construir (`npm run build`), `scripts/fetch-blog.mjs` descarga la hoja y guarda una copia en
+  `src/data/blog.generated.js`, para generar la página de cada artículo (SEO) y el sitemap.
+  Si Google no responde, se usa la última copia.
+- GitHub reconstruye la web cada día a las 6:00 (hora de Perú), ver `.github/workflows/deploy.yml`.
+- El ID de la hoja está en `src/data/blogSheet.js`. La hoja debe seguir compartida como
+  "Cualquier persona con el enlace: lector".

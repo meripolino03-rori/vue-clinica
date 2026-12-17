@@ -39,7 +39,7 @@
         <article class="detail-article">
           <p class="detail-article__resumen">{{ articulo.resumen }}</p>
           <div class="detail-article__content">
-            <p v-for="(parrafo, i) in parrafos" :key="i">{{ parrafo }}</p>
+            <p v-for="(parrafo, i) in parrafos" :key="i" v-html="parrafo"></p>
           </div>
 
           <!-- CTA -->
@@ -99,6 +99,14 @@
 
   </main>
 
+  <!-- Artículo nuevo que aún se está cargando desde Google Sheets -->
+  <main v-else-if="!actualizado" class="blog-404" aria-busy="true">
+    <div class="container">
+      <i class="bi bi-hourglass-split"></i>
+      <h2>Cargando artículo…</h2>
+    </div>
+  </main>
+
   <!-- 404 -->
   <main v-else class="blog-404">
     <div class="container">
@@ -112,30 +120,39 @@
 
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
-import { computed } from 'vue'
+import { computed, watch } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
-import { articulos } from '../data/blog.js'
+import { useArticulos } from '@/composables/useArticulos.js'
 import { autorDe } from '../data/autores.js'
+import { setArticuloSeo } from '@/seo.js'
+
+const { articulos, actualizado } = useArticulos()
 
 const whatsappUrl = waLink('Hola, leí su blog y quisiera agendar una cita.')
 const route = useRoute()
 
 const articulo = computed(() =>
-  articulos.find(a => a.slug === route.params.slug)
+  articulos.value.find(a => a.slug === route.params.slug)
 )
 
+// Título y descripción también para artículos nuevos que no estaban al construir la web
+watch(articulo, a => { if (a) setArticuloSeo(a, route.path) }, { immediate: true })
+
+// Texto de la hoja → párrafos seguros. Se admite **negrita**.
+const escapar = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const parrafos = computed(() =>
-  articulo.value?.contenido
+  (articulo.value?.contenido ?? '')
     .split('\n')
     .map(p => p.trim())
-    .filter(p => p.length > 0) ?? []
+    .filter(p => p.length > 0)
+    .map(p => escapar(p).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>'))
 )
 
 const autor = computed(() => autorDe(articulo.value))
 
 const relacionados = computed(() => {
   if (!articulo.value) return []
-  return articulos
+  return articulos.value
     .filter(a =>
       a.slug !== articulo.value.slug &&
       a.categorias.some(c => articulo.value.categorias.includes(c))

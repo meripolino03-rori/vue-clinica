@@ -38,6 +38,18 @@ export function seoFor(to) {
   return { title, description, image }
 }
 
+/** Para un artículo cargado después (por ejemplo, recién publicado en la hoja) */
+export function setArticuloSeo(art, path) {
+  const title = `${art.titulo} | San Martín de Porres`
+  document.title = title
+  setMeta('name', 'description', art.resumen)
+  setMeta('property', 'og:title', title)
+  setMeta('property', 'og:description', art.resumen)
+  setMeta('property', 'og:image', art.imagen)
+  setMeta('property', 'og:url', SITE.url + path)
+  setCanonical(SITE.url + path)
+}
+
 export function applySeo(to) {
   const { title, description, image } = seoFor(to)
   const url = SITE.url + (to.path === '/' ? '/' : to.path)
