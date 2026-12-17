@@ -33,9 +33,11 @@
 
           <ul class="info__items">
             <li class="info__item" v-for="item in infoItems" :key="item.titulo">
-              <div class="info__icon"><i :class="item.icono" aria-hidden="true"></i></div>
               <div class="info__text">
-                <h3>{{ item.titulo }}</h3>
+                <div class="info__head">
+                  <div class="info__icon"><i :class="item.icono" aria-hidden="true"></i></div>
+                  <h3>{{ item.titulo }}</h3>
+                </div>
                 <p v-for="linea in item.lineas" :key="linea">
                   <a v-if="item.href" :href="item.href">{{ linea }}</a>
                   <template v-else>{{ linea }}</template>
@@ -91,19 +93,6 @@
       </div>
     </section>
 
-    <!-- MAPA -->
-    <section class="mapa-sec" aria-label="Ubicación de la clínica">
-      <div class="container">
-        <div class="contacto__mapa">
-          <div class="mapa__badge">
-            <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-            Jr. 28 de Julio 844, Huánuco
-          </div>
-          <div id="mapa-leaflet"></div>
-        </div>
-      </div>
-    </section>
-
     <!-- CTA FINAL -->
     <section class="cta-final">
       <div class="container cta-final__inner">
@@ -127,7 +116,7 @@
 
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { trackEvent } from '@/composables/useConsent.js'
 
@@ -136,7 +125,7 @@ const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 const infoItems = [
   { icono: 'bi bi-geo-alt-fill',   titulo: 'Dirección', lineas: ['Jr. 28 de Julio 844', 'Huánuco, Perú'] },
   { icono: 'bi bi-telephone-fill', titulo: 'Teléfono',  lineas: [SITE.telefonoVisible], href: `tel:${SITE.telefono}` },
-  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: [SITE.email], href: `mailto:${SITE.email}` },
+  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: [SITE.email.replace('@', '@\u200b')], href: `mailto:${SITE.email}` },
   { icono: 'bi bi-clock-fill',     titulo: 'Horarios',  lineas: SITE.horarios.map(h => `${h.dias}: ${h.horas}`) },
 ]
 
@@ -151,84 +140,6 @@ const enviado = ref(false)
 const error = ref('')
 const cargadoEn = Date.now()
 let ultimoEnvio = 0
-let mapInstance = null
-
-onMounted(async () => {
-  const L = await import('https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js')
-
-  const link = document.createElement('link')
-  link.rel = 'stylesheet'
-  link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css'
-  document.head.appendChild(link)
-
-  mapInstance = L.map('mapa-leaflet', {
-    center: [-9.9298, -76.2422],
-    zoom: 15,
-    zoomControl: false,
-    scrollWheelZoom: false,
-  })
-
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    attribution: '© OpenStreetMap © CARTO',
-    subdomains: 'abcd',
-    maxZoom: 19,
-  }).addTo(mapInstance)
-
-  // ── Coordenadas ──
-  const plaza    = [-9.9306, -76.2441]   // Plaza de Armas de Huánuco
-  const clinica  = [-9.9298, -76.2422]   // Jr. 28 de Julio 844
-
-  // ── Ruta entre plaza y clínica ──
-  L.polyline([plaza, clinica], {
-    color: '#134e86',
-    weight: 5,
-    opacity: 0.85,
-    lineJoin: 'round',
-    lineCap: 'round',
-    dashArray: '1, 8',    // línea punteada estilo moderno
-  }).addTo(mapInstance)
-
-  // ── Marcador Plaza ──
-  const iconoPlaza = L.divIcon({
-    html: `<div class="marker-plaza"><i class="bi bi-geo-fill"></i></div>`,
-    className: '',
-    iconSize: [32, 32],
-    iconAnchor: [16, 32],
-  })
-
-  L.marker(plaza, { icon: iconoPlaza })
-    .addTo(mapInstance)
-    .bindPopup(`
-      <div class="mapa-popup">
-        <strong>Plaza de Armas</strong>
-        <span>Punto de partida</span>
-      </div>
-    `)
-
-  // ── Marcador Clínica ──
-  const iconoClinica = L.divIcon({
-    html: `<div class="marker-pin"><i class="bi bi-geo-alt-fill"></i></div>`,
-    className: '',
-    iconSize: [42, 42],
-    iconAnchor: [21, 42],
-  })
-
-  L.marker(clinica, { icon: iconoClinica })
-    .addTo(mapInstance)
-    .bindPopup(`
-      <div class="mapa-popup">
-        <strong>Clínica San Martín</strong>
-        <span>Jr. 28 de Julio 844, Huánuco</span>
-      </div>
-    `)
-    .openPopup()
-
-  L.control.zoom({ position: 'bottomright' }).addTo(mapInstance)
-})
-
-onUnmounted(() => {
-  if (mapInstance) mapInstance.remove()
-})
 
 function enviarFormulario() {
   error.value = ''
@@ -348,124 +259,67 @@ function enviarFormulario() {
    DATOS DE CONTACTO (debajo de «Respuesta inmediata»)
 ============================================================ */
 .info__items {
-  display: flex;
-  flex-direction: column;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  gap: 0.85rem;
   margin-top: 1rem;
   list-style: none;
-  padding: 0.35rem 1.25rem;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
+  padding: 0;
 }
 
 .info__item {
   display: flex;
-  align-items: center;
-  gap: 0.9rem;
-  padding: 0.8rem 0;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0.8rem 1.1rem;
+  background: #8ec5ff;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s, box-shadow 0.25s;
   min-width: 0;
 }
 
-.info__item + .info__item {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+.info__item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
 .info__icon {
-  width: 38px;
-  height: 38px;
-  border-radius: 12px;
-  background: rgba(128, 232, 155, 0.15);
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #134e86;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #80e89b;
-  font-size: 1.1rem;
+  font-size: 1rem;
   flex-shrink: 0;
-  transition: transform 0.2s;
 }
 
-.info__item:hover .info__icon { transform: scale(1.08); }
+.info__head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.45rem; }
 
 .info__text { min-width: 0; }
 
 .info__text h3 {
-  font-weight: 700;
-  color: #fff;
-  margin-bottom: 0.2rem;
+  font-weight: 800;
+  color: #134e86;
+  margin: 0;
   font-size: var(--text-body);
 }
 
 .info__text p {
-  color: rgba(255, 255, 255, 0.82);
+  color: #134e86;
   line-height: 1.5;
-  font-size: var(--text-small);
-  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+  margin: 0;
 }
 
 .info__text a { color: inherit; text-decoration: none; }
-.info__text a:hover { color: #80e89b; text-decoration: underline; }
-
-/* ============================================================
-   MAPA
-============================================================ */
-.mapa-sec {
-  background: #134e86;
-  padding: 0 0 4rem;
-}
-
-/* MAPA LEAFLET */
-.contacto__mapa {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  height: 380px;
-  box-shadow:
-    0 20px 60px rgba(19, 78, 134, 0.25),
-    0 0 0 3px rgba(255, 255, 255, 0.4);
-}
-
-.contacto__mapa::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 24px;
-  background: linear-gradient(
-    135deg,
-    rgba(19, 78, 134, 0.06) 0%,
-    transparent 40%,
-    transparent 60%,
-    rgba(142, 197, 255, 0.06) 100%
-  );
-  pointer-events: none;
-  z-index: 2;
-}
-
-#mapa-leaflet {
-  width: 100%;
-  height: 100%;
-}
-
-.mapa__badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  z-index: 1000;
-  background: rgba(19, 78, 134, 0.92);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #fff;
-  font-weight: 700;
-  padding: 0.55rem 1rem;
-  border-radius: 999px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  box-shadow: 0 4px 16px rgba(19, 78, 134, 0.3);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: var(--text-small);
-}
-
-.mapa__badge i { color: #80e89b; }
+.info__text a:hover { text-decoration: underline; }
 
 /* ============================================================
    FORMULARIO
@@ -479,10 +333,11 @@ function enviarFormulario() {
   display: grid;
   grid-template-columns: 1fr 1.5fr;
   gap: 3.5rem;
-  align-items: start;
+  align-items: stretch;
 }
 
 .formulario__tag {
+  align-self: flex-start;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -501,6 +356,11 @@ function enviarFormulario() {
   text-transform: uppercase;
   margin-bottom: 0.85rem;
   font-size: var(--text-badge);
+}
+
+.formulario__content {
+  display: flex;
+  flex-direction: column;
 }
 
 .formulario__content h2 {
@@ -763,72 +623,6 @@ function enviarFormulario() {
 }
 
 /* ============================================================
-   MARCADOR Y POPUP LEAFLET
-============================================================ */
-/* estos estilos van en un <style> sin scoped o en main.css */
-</style>
-
-<!-- Estilos globales para Leaflet (sin scoped) -->
-<style>
-.marker-pin {
-  width: 42px;
-  height: 42px;
-  background: #134e86;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 4px 16px rgba(19, 78, 134, 0.45);
-  border: 3px solid #fff;
-}
-
-
-.marker-pin i {
-  transform: rotate(45deg);
-  color: #80e89b;
-  font-size: 1rem;
-}
-
-.leaflet-popup-content-wrapper {
-  background: #134e86 !important;
-  border-radius: 14px !important;
-  box-shadow: 0 8px 24px rgba(19, 78, 134, 0.35) !important;
-  border: none !important;
-}
-
-.leaflet-popup-tip {
-  background: #134e86 !important;
-}
-
-.mapa-popup {
-  display: flex;
-  flex-direction: column;
-  gap: 3px;
-  padding: 2px 0;
-}
-
-.mapa-popup strong {
-  color: #80e89b;
-  font-size: 0.9rem;
-}
-
-.mapa-popup span {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 0.8rem;
-}
-
-.leaflet-control-zoom a {
-  background: #134e86 !important;
-  color: #fff !important;
-  border-color: rgba(255, 255, 255, 0.2) !important;
-}
-
-.leaflet-control-zoom a:hover {
-  background: #0d3560 !important;
-}
-
-/* ============================================================
    RESPONSIVE
 ============================================================ */
 @media (max-width: 1024px) {
@@ -837,11 +631,15 @@ function enviarFormulario() {
   .cta-final__btns   { justify-content: center; }
 }
 
+@media (max-width: 1024px) {
+  .formulario__content > p { margin-bottom: 1.25rem; }
+}
+
 @media (max-width: 768px) {
   .hero-ct__inner        { padding: 0 1.5rem; }
   .form__row             { grid-template-columns: 1fr; }
+  .info__items           { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
   .formulario__form      { padding: 1.5rem; }
   .formulario__whatsapp  { flex-wrap: wrap; }
-  .contacto__mapa        { height: 300px; }
 }
 </style>
