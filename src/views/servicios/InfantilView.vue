@@ -60,9 +60,19 @@
                             </div>
                         </div>
                     </div>
+
+                    <!-- Botón de juegos -->
+                    <button type="button" class="enf__juegos" @click="juegosAbiertos = true">
+                        <span class="enf__juegos-emoji" aria-hidden="true">🎮</span>
+                        <span class="enf__juegos-titulo">¡Juega y aprende!</span>
+                        <span class="enf__juegos-sub">2 jueguitos para cuidar tus dientes</span>
+                        <span class="enf__juegos-btn">Jugar <i class="bi bi-play-fill" aria-hidden="true"></i></span>
+                    </button>
                 </div>
             </div>
         </section>
+
+        <JuegosModal :abierto="juegosAbiertos" @cerrar="juegosAbiertos = false" />
 
         <!-- 2. TRATAMIENTOS -->
         <TratamientosCarrusel
@@ -72,31 +82,6 @@
             :items="tratamientos"
         />
 
-        <!-- 3. JUEGOS -->
-        <section class="juegos" aria-labelledby="juegos-titulo">
-            <svg class="juegos__ola" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
-                <path d="M0 0 H1440 V30 C 1280 70 1120 70 960 40 S 640 0 480 35 S 160 80 0 40 Z" />
-            </svg>
-            <div class="container">
-                <div class="enf__head">
-                    <span class="quienes__tag"><i class="bi bi-controller" aria-hidden="true"></i> Zona de juegos</span>
-                    <h2 id="juegos-titulo">¡Juega y <span class="kid-squiggle">aprende</span>!</h2>
-                    <p>Mientras esperan su cita o en casa: dos juegos cortitos para aprender a cuidar los dientes.</p>
-                </div>
-                <div class="juegos__grid">
-                    <article class="juego juego--verde">
-                        <h3><span aria-hidden="true">🪥</span> ¡Cepilla al diente!</h3>
-                        <p>Pasa el cepillo hasta dejarlo brillante.</p>
-                        <CepillaDiente />
-                    </article>
-                    <article class="juego juego--amarillo">
-                        <h3><span aria-hidden="true">🍎</span> ¿Sano o no sano?</h3>
-                        <p>Adivina qué alimentos cuidan tus dientes.</p>
-                        <SanoNoSano />
-                    </article>
-                </div>
-            </div>
-        </section>
 
     </main>
 </template>
@@ -105,11 +90,11 @@
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
-import CepillaDiente from '@/components/ninos/CepillaDiente.vue'
-import SanoNoSano from '@/components/ninos/SanoNoSano.vue'
+import JuegosModal from '@/components/ninos/JuegosModal.vue'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para mi hijo/a.')
 const enfActivo = ref(null)
+const juegosAbiertos = ref(false)
 
 
 // Tarjetas ya abiertas: su "+" pasa de verde a blanco
@@ -609,64 +594,59 @@ const tratamientos = [
     }
 }
 
-/* ============================================================
-   3. JUEGOS
-============================================================ */
-.juegos {
-    position: relative;
-    background-color: #f0f9ff;
-    background-image: radial-gradient(rgba(142, 197, 255, 0.45) 1.5px, transparent 1.5px);
-    background-size: 26px 26px;
-    padding: 6.5rem 0 5rem;
-}
-
-.juegos__ola {
-    position: absolute;
-    top: -1px;
-    left: 0;
-    width: 100%;
-    height: 60px;
-    fill: #134e86;
-}
-
-.juegos__grid {
-    max-width: 900px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.75rem;
-}
-
-.juego {
-    --kid: #80e89b;
-    --kid-dark: #4cc274;
-    background: #fff;
-    border: 5px solid var(--kid);
+/* Botón de juegos (ocupa el hueco de la cuadrícula) */
+.enf__juegos {
+    font-family: inherit;
+    min-height: 100%;
     border-radius: 28px;
-    box-shadow: 0 7px 0 var(--kid-dark), 0 14px 28px rgba(19, 78, 134, 0.1);
-    padding: 1.5rem 1.25rem 1.75rem;
+    border: 5px dashed #FFD95A;
+    background:
+        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.9), transparent 45%),
+        #FFF6CC;
+    box-shadow: 0 7px 0 #FFD95A, 0 14px 28px rgba(19, 78, 134, 0.1);
     display: flex;
     flex-direction: column;
     align-items: center;
-    text-align: center;
-}
-
-.juego--amarillo { --kid: #FFE68A; --kid-dark: #FFD95A; }
-
-.juego h3 {
-    margin: 0 0 0.25rem;
-    font-weight: 900;
+    justify-content: center;
+    gap: 0.45rem;
+    padding: 1.5rem 1rem;
+    cursor: pointer;
     color: #134e86;
-    font-size: var(--text-card-title);
+    text-align: center;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
 }
 
-.juego > p {
-    margin: 0 0 1.1rem;
-    color: #6B7280;
-    font-size: var(--text-small);
+.enf__juegos:hover {
+    transform: translateY(-8px) rotate(1.5deg);
+    box-shadow: 0 10px 0 #FFD95A, 0 22px 36px rgba(19, 78, 134, 0.18);
+}
+
+.enf__juegos:focus-visible { outline: 3px solid #134e86; outline-offset: 4px; }
+
+.enf__juegos-emoji {
+    font-size: 3.4rem;
+    line-height: 1;
+    animation: kid-bob 2.6s ease-in-out infinite;
+}
+
+.enf__juegos-titulo { font-weight: 900; font-size: 1.35rem; }
+.enf__juegos-sub { font-size: 0.92rem; color: #33557f; }
+
+.enf__juegos-btn {
+    margin-top: 0.4rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    background: #80e89b;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    padding: 0.45rem 1.2rem;
+    font-weight: 800;
+    box-shadow: 0 4px 0 #4cc274;
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .enf__juegos-emoji { animation: none; }
     .hero-inf__content h1 em, .hero-icon, .kid-star, .kid-dot { animation: none; }
 }
 
@@ -709,9 +689,6 @@ const tratamientos = [
 }
 
 @media (max-width: 640px) {
-    .juegos__grid { grid-template-columns: 1fr; }
-    .juegos { padding-top: 5rem; }
-    .juegos__ola { height: 36px; }
 
     .enf__accordion {
         grid-template-columns: 1fr;

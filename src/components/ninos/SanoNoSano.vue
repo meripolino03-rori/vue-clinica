@@ -35,6 +35,9 @@
 
 <script setup>
 import { ref, computed, onUnmounted } from 'vue'
+import { useSonidos } from '@/composables/useSonidos.js'
+
+const sonido = useSonidos()
 
 const ALIMENTOS = [
   { emoji: '🍎', nombre: 'Manzana', sano: true, porque: 'Masticarla ayuda a limpiar los dientes.' },
@@ -82,14 +85,18 @@ function responder(dijoSano) {
   const acierto = dijoSano === actual.value.sano
   if (acierto) puntos.value++
   respuesta.value = acierto ? 'bien' : 'mal'
+  acierto ? sonido.bien() : sonido.mal()
   espera = setTimeout(() => {
     respuesta.value = null
-    if (indice.value + 1 >= ronda.value.length) terminado.value = true
-    else indice.value++
+    if (indice.value + 1 >= ronda.value.length) {
+      terminado.value = true
+      sonido.final(estrellas.value)
+    } else indice.value++
   }, 1700)
 }
 
 function nuevaRonda() {
+  sonido.clic()
   ronda.value = barajar(ALIMENTOS).slice(0, POR_RONDA)
   indice.value = 0
   puntos.value = 0

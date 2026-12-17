@@ -25,8 +25,7 @@
       </h1>
 
       <p class="hp__lead hp-in" style="--d: 0.3s">
-        Atención odontológica especializada para niños y adultos en Huánuco. Profesionales
-        capacitados y tecnología moderna para que sonrías con confianza.
+        Especialistas en niños y adultos, con tecnología moderna para que sonrías con confianza.
       </p>
 
       <!-- Dirección y horario -->
@@ -223,7 +222,7 @@ onUnmounted(() => {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: calc(clamp(2.5rem, 6.5vh, 4.75rem) - 10px) 6rem calc(clamp(2.5rem, 6vh, 4.5rem) + 10px);
+  padding: clamp(1rem, 2.2vh, 2.5rem) 6rem clamp(1.25rem, 2.6vh, 3rem);
   min-height: calc(90vh - var(--navbar-height));
   display: flex;
   flex-direction: column;
@@ -313,7 +312,7 @@ onUnmounted(() => {
   width: 100%;
   max-width: 1100px;
   height: calc(var(--m) * 1.105);
-  margin-top: 3vh;
+  margin-top: 1.2vh;
 }
 
 .hp__mascot-area {
@@ -451,7 +450,7 @@ onUnmounted(() => {
 
 /* Dirección y horario */
 .hp__info {
-  margin: 1.8vh 0 0;
+  margin: 1.4vh 0 0;
   padding: 0;
   list-style: none;
   display: flex;
@@ -612,7 +611,7 @@ onUnmounted(() => {
 .hp__team {
   position: relative;
   z-index: 2;
-  margin-top: 2.5vh;
+  margin-top: 1.2vh;
   display: inline-flex;
   align-items: center;
   gap: 8px;

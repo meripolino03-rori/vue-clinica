@@ -56,12 +56,15 @@
       <template v-if="limpio">¡Brillante! Así se cuida una sonrisa 😁</template>
       <template v-else>Pasa el cepillo por el diente: {{ porcentaje }}% limpio</template>
     </p>
-    <button v-if="limpio" type="button" class="cd__btn" @click="reiniciar">Jugar otra vez</button>
+    <button v-if="limpio" type="button" class="cd__btn" @click="jugarOtraVez">Jugar otra vez</button>
   </div>
 </template>
 
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
+import { useSonidos } from '@/composables/useSonidos.js'
+
+const sonido = useSonidos()
 
 const DIENTE = 'M60 20 C 30 20 15 45 15 75 C 15 110 30 135 38 170 C 44 200 50 212 64 212 C 80 212 80 160 100 160 C 120 160 120 212 136 212 C 150 212 156 200 162 170 C 170 135 185 110 185 75 C 185 45 170 20 140 20 C 120 20 112 30 100 30 C 88 30 80 20 60 20 Z'
 
@@ -139,6 +142,7 @@ function actualizarPorcentaje() {
   porcentaje.value = Math.min(100, Math.max(0, p))
   if (p >= 88 && !limpio.value) {
     limpio.value = true
+    sonido.brillo()
     ctx.clearRect(0, 0, 200, 220)
     porcentaje.value = 100
   }
@@ -173,6 +177,7 @@ function mover(e) {
   if (!cepillando || limpio.value) return
   const p = punto(e)
   borrar(ultimo, p)
+  if (Math.hypot(p.x - ultimo.x, p.y - ultimo.y) > 2) sonido.cepillo()
   ultimo = p
   if (!medir) medir = setTimeout(() => { medir = null; actualizarPorcentaje() }, 150)
 }
@@ -181,6 +186,11 @@ function soltar() {
   if (!cepillando) return
   cepillando = false
   actualizarPorcentaje()
+}
+
+function jugarOtraVez() {
+  sonido.clic()
+  reiniciar()
 }
 
 function reiniciar() {

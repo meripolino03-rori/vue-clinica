@@ -5,10 +5,6 @@
       <path d="M0 0 H1440 V30 C 1280 70 1120 70 960 40 S 640 0 480 35 S 160 80 0 40 Z" />
     </svg>
 
-    <!-- Dientes de fondo -->
-    <svg v-for="n in (variante === 'ninos' ? 0 : 6)" :key="'d' + n" class="tc__tooth" :class="'tc__tooth--' + n" viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
-    </svg>
 
     <div class="container tc__container">
       <div class="tc__header">
@@ -284,11 +280,9 @@ onUnmounted(() => {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
-  padding: 0.75rem 0.25rem 1.5rem;
-  margin: -0.75rem -0.25rem 0;
+  padding: 0.75rem 0 1.5rem;
+  margin: -0.75rem 0 0;
   cursor: grab;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 60px), transparent 100%);
-          mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 60px), transparent 100%);
 }
 
 .tc__track::-webkit-scrollbar { display: none; }
@@ -297,8 +291,9 @@ onUnmounted(() => {
 .tc__track--drag .tc__card { pointer-events: none; }
 
 /* ── Tarjeta ── */
+/* Siempre tarjetas completas: 4 por vista en computadora */
 .tc__card {
-  flex: 0 0 300px;
+  flex: 0 0 calc((100% - 4.5rem) / 4);
   height: 340px;
   scroll-snap-align: start;
   position: relative;
@@ -503,30 +498,6 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* ── Dientes de fondo ── */
-.tc__tooth {
-  position: absolute;
-  z-index: 1;
-  fill: rgba(142, 197, 255, 0.06);
-  stroke: rgba(170, 215, 255, 0.35);
-  stroke-width: 0.9;
-  stroke-linejoin: round;
-  filter: drop-shadow(0 0 8px rgba(142, 197, 255, 0.35));
-  animation: tc-diente var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
-  pointer-events: none;
-}
-
-.tc__tooth--1 { left: 26%;  top: 5%;  width: 64px;  height: 64px;  rotate: -12deg; --dur: 9s; }
-.tc__tooth--2 { right: 30%; top: 6%;  width: 40px;  height: 40px;  rotate: 14deg;  --dur: 11s; --delay: -3s; opacity: 0.7; }
-.tc__tooth--3 { right: 4%;  top: 4%;  width: 96px;  height: 96px;  rotate: 10deg;  --dur: 12s; --delay: -5s; }
-.tc__tooth--4 { left: 42%;  top: 12%; width: 30px;  height: 30px;  rotate: -18deg; --dur: 8s;  --delay: -2s; opacity: 0.6; }
-.tc__tooth--5 { left: 1.5%; bottom: 6%; width: 46px; height: 46px; rotate: 16deg;  --dur: 10s; --delay: -6s; opacity: 0.8; }
-.tc__tooth--6 { right: 2%;  bottom: 5%; width: 58px; height: 58px; rotate: -8deg;  --dur: 13s; --delay: -4s; }
-
-@keyframes tc-diente {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-14px); }
-}
 
 /* ── Variante niños: más color y rebote ── */
 .tc--ninos { padding-top: 7rem; }
@@ -597,20 +568,22 @@ onUnmounted(() => {
 }
 
 /* ── Responsive ── */
+@media (max-width: 1100px) {
+  .tc__card { flex-basis: calc((100% - 3rem) / 3); }
+}
+
 @media (max-width: 768px) {
   .tc { padding: 4rem 0; }
   .tc--ninos { padding-top: 5rem; }
   .tc__wave-top { height: 40px; }
-  .tc__tooth--2, .tc__tooth--4, .tc__tooth--5 { display: none; }
-  .tc__tooth--3 { width: 56px; height: 56px; }
   .tc__header { flex-direction: column; align-items: flex-start; }
   .tc__arrows { display: none; }
-  .tc__card { flex-basis: 82%; }
+  .tc__card { flex-basis: 100%; }
   .tc__track { cursor: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tc__wave, .tc__tooth { animation: none; }
+  .tc__wave { animation: none; }
   .tc__liquid, .tc__liquid img, .tc__overlay, .tc__card { transition: none; }
 }
 </style>
