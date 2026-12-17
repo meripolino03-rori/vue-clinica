@@ -10,11 +10,6 @@
           <p>Visítanos en el corazón de Huánuco. Escríbenos, llámanos o ven directamente: te atendemos con gusto.</p>
         </div>
       </div>
-      <!-- Ola hacia el formulario -->
-      <svg class="hero-ct__ola" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true">
-        <path class="hero-ct__ola-back" d="M0 40 C 240 90 480 0 720 40 S 1200 90 1440 30 V100 H0 Z" />
-        <path class="hero-ct__ola-front" d="M0 60 C 200 20 420 100 720 60 S 1240 20 1440 64 V100 H0 Z" />
-      </svg>
     </section>
 
     <!-- FORMULARIO -->
@@ -201,7 +196,7 @@ function enviarFormulario() {
 ============================================================ */
 .contacto-top { background: #134e86; }
 
-/* Portada en un azul más claro, separada del formulario con una ola */
+/* Portada en un azul más claro, separada del formulario con un borde recto */
 .hero-ct {
   position: relative;
   background:
@@ -211,19 +206,11 @@ function enviarFormulario() {
   display: flex;
   align-items: center;
   margin-top: calc(-1 * var(--navbar-height));
-  padding: calc(var(--navbar-height) + 4.5rem) 0 6.5rem;
+  padding: calc(var(--navbar-height) + 4.5rem) 0 4.5rem;
+  border-bottom: 3px solid rgba(128, 232, 155, 0.55);
 }
 
-.hero-ct__ola {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 100%;
-  height: 90px;
-}
 
-.hero-ct__ola-back { fill: rgba(19, 78, 134, 0.45); }
-.hero-ct__ola-front { fill: #134e86; }
 
 
 .hero-ct__inner {
@@ -338,7 +325,7 @@ function enviarFormulario() {
 ============================================================ */
 .formulario {
   background: transparent;
-  padding: 2.5rem 0 5rem;
+  padding: 4rem 0 5rem;
 }
 
 .formulario__inner {
@@ -675,8 +662,7 @@ function enviarFormulario() {
 
 @media (max-width: 768px) {
   .hero-ct__inner        { padding: 0 1.5rem; }
-  .hero-ct               { padding-bottom: 4.5rem; }
-  .hero-ct__ola          { height: 50px; }
+  .hero-ct               { padding-bottom: 3rem; }
   .form__row             { grid-template-columns: 1fr; }
   .info__items           { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
   .formulario__form      { padding: 1.5rem; }

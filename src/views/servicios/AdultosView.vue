@@ -15,7 +15,7 @@
                         <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                     </a>
                 </div>
-                <img :src="portadaAdulto" alt="Paciente adulta sonriendo en el sillón dental mientras revisa su sonrisa en un espejo" fetchpriority="high" class="adults-hero__image" />
+                <img src="@/assets/images/portada-adulto.webp" alt="Dos pacientes adultas sonriendo y abrazadas" width="920" height="533" fetchpriority="high" class="adults-hero__image" />
             </div>
         </section>
 
@@ -78,7 +78,6 @@ const enfActivo = ref(null)
 const pexels = (id, w = 700) =>
     `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 
-const portadaAdulto = pexels(6627574, 900)
 
 
 // Tarjetas ya abiertas: su "+" pasa de verde a blanco
@@ -207,50 +206,27 @@ const tratamientos = [
 ============================================================ */
 .adults-hero {
     display: flex;
-    align-items: center;
+    align-items: stretch;
     min-height: 500px;
     padding-top: 90px;
-    background: linear-gradient(135deg, #134e86 0%, #1c5f9e 60%, #4fa3d1 100%);
+    background: #134e86;
     overflow: hidden;
     position: relative;
     box-sizing: border-box;
-}
-
-.adults-hero::before {
-    content: '';
-    position: absolute;
-    width: 420px;
-    height: 420px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
-    top: -120px;
-    right: 8%;
-    pointer-events: none;
-}
-
-.adults-hero::after {
-    content: '';
-    position: absolute;
-    width: 220px;
-    height: 220px;
-    border-radius: 50%;
-    background: rgba(128, 232, 155, 0.08);
-    bottom: -60px;
-    right: 22%;
-    pointer-events: none;
 }
 
 .adults-hero__inner {
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
-    padding: 2rem 4rem;
+    padding: 2rem 4rem 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 3rem;
     position: relative;
     z-index: 1;
+    align-self: stretch;
 }
 
 .adults-hero__content {
@@ -318,15 +294,15 @@ const tratamientos = [
     box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4);
 }
 
+/* Imagen recortada apoyada en el borde inferior de la portada */
 .adults-hero__image {
     width: 100%;
-    max-width: 480px;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: 24px;
-    border: 8px solid rgba(255, 255, 255, 0.9);
-    box-shadow: 0 20px 45px rgba(13, 53, 96, 0.3);
+    max-width: 580px;
+    height: auto;
     flex-shrink: 1;
+    align-self: flex-end;
+    display: block;
+    filter: drop-shadow(0 -6px 24px rgba(0, 0, 0, 0.18));
 }
 
 /* ============================================================
@@ -521,7 +497,8 @@ const tratamientos = [
     }
 
     .adults-hero__image {
-        max-width: 320px;
+        max-width: 360px;
+        align-self: center;
     }
 }
 

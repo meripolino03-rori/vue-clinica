@@ -98,7 +98,7 @@ function responder(dijoSano) {
       terminado.value = true
       sonido.final(estrellas.value)
     } else indice.value++
-  }, actual.value.consejo ? 3200 : 1700)
+  }, (acierto ? 2600 : 3400) + (actual.value.consejo ? 1800 : 0))
 }
 
 function nuevaRonda() {
