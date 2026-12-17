@@ -20,6 +20,13 @@
           <strong>{{ respuesta === 'bien' ? '¡Muy bien!' : '¡Casi!' }}</strong> {{ actual.porque }}
         </template>
       </p>
+
+      <Transition name="sn-tip">
+        <div v-if="respuesta && actual.consejo" class="sn__consejo-tip">
+          <span class="sn__consejo-icono" aria-hidden="true">💡</span>
+          <p><strong>Recomendación:</strong> {{ actual.consejo }}</p>
+        </div>
+      </Transition>
     </template>
 
     <div v-else class="sn__final" aria-live="polite">
@@ -46,12 +53,12 @@ const ALIMENTOS = [
   { emoji: '💧', nombre: 'Agua', sano: true, porque: 'Limpia la boca y no tiene azúcar.' },
   { emoji: '🥛', nombre: 'Leche', sano: true, porque: 'El calcio ayuda a cuidar tus dientes.' },
   { emoji: '🥦', nombre: 'Brócoli', sano: true, porque: 'Las verduras cuidan tu boca.' },
-  { emoji: '🍬', nombre: 'Caramelo', sano: false, porque: 'El azúcar se pega y causa caries.' },
-  { emoji: '🍭', nombre: 'Chupetín', sano: false, porque: 'Mucho rato con azúcar en la boca.' },
-  { emoji: '🥤', nombre: 'Gaseosa', sano: false, porque: 'Tiene azúcar y ácido que dañan el esmalte.' },
-  { emoji: '🍫', nombre: 'Chocolate', sano: false, porque: 'Mejor poquito y luego cepillarse.' },
-  { emoji: '🍪', nombre: 'Galleta', sano: false, porque: 'Se queda entre los dientes.' },
-  { emoji: '🍩', nombre: 'Rosquilla', sano: false, porque: 'Mucho azúcar para tus dientes.' },
+  { emoji: '🍬', nombre: 'Caramelo', sano: false, porque: 'El azúcar se pega y causa caries.', consejo: 'Si comes uno, enjuágate con agua y cepíllate después.' },
+  { emoji: '🍭', nombre: 'Chupetín', sano: false, porque: 'Mucho rato con azúcar en la boca.', consejo: 'Mejor cómelo rapidito y luego toma agua.' },
+  { emoji: '🥤', nombre: 'Gaseosa', sano: false, porque: 'Tiene azúcar y ácido que dañan el esmalte.', consejo: 'Cámbiala por agua o usa sorbete para proteger tus dientes.' },
+  { emoji: '🍫', nombre: 'Chocolate', sano: false, porque: 'Mejor poquito y luego cepillarse.', consejo: 'Cómelo después del almuerzo y luego lávate los dientes.' },
+  { emoji: '🍪', nombre: 'Galleta', sano: false, porque: 'Se queda entre los dientes.', consejo: 'Usa hilo dental para sacar los restitos.' },
+  { emoji: '🍩', nombre: 'Rosquilla', sano: false, porque: 'Mucho azúcar para tus dientes.', consejo: 'Prefiere una fruta, y si la comes, cepíllate después.' },
 ]
 
 const POR_RONDA = 8
@@ -92,7 +99,7 @@ function responder(dijoSano) {
       terminado.value = true
       sonido.final(estrellas.value)
     } else indice.value++
-  }, 1700)
+  }, actual.value.consejo ? 3200 : 1700)
 }
 
 function nuevaRonda() {
@@ -171,6 +178,27 @@ onUnmounted(() => clearTimeout(espera))
 
 .sn__feedback { margin: 0; min-height: 3em; color: #33557f; font-size: var(--text-small); line-height: 1.45; max-width: 300px; }
 .sn__feedback strong { color: #134e86; }
+
+.sn__consejo-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  max-width: 330px;
+  text-align: left;
+  background: #FFF6CC;
+  border: 2px solid #FFE68A;
+  border-radius: 18px;
+  padding: 0.7rem 0.9rem;
+  box-shadow: 0 4px 0 #FFD95A;
+}
+
+.sn__consejo-tip p { margin: 0; color: #134e86; font-size: 0.9rem; line-height: 1.45; }
+.sn__consejo-icono { font-size: 1.3rem; line-height: 1; }
+
+.sn-tip-enter-active { transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.sn-tip-leave-active { transition: opacity 0.2s ease; }
+.sn-tip-enter-from { opacity: 0; transform: translateY(8px) scale(0.95); }
+.sn-tip-leave-to { opacity: 0; }
 
 .sn__final { display: flex; flex-direction: column; align-items: center; gap: 0.6rem; padding: 1rem 0; }
 

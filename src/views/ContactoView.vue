@@ -12,6 +12,15 @@
       </div>
     </section>
 
+    <!-- Divisor entre la portada y el formulario -->
+    <div class="ct-divisor" aria-hidden="true">
+      <span class="ct-divisor__linea"></span>
+      <span class="ct-divisor__centro">
+        <img :src="dienteOrbita" alt="" width="44" height="30" />
+      </span>
+      <span class="ct-divisor__linea ct-divisor__linea--der"></span>
+    </div>
+
     <!-- FORMULARIO -->
     <section class="formulario">
       <div class="container formulario__inner">
@@ -203,11 +212,50 @@ function enviarFormulario() {
 .hero-ct {
   background: transparent;
   overflow: hidden;
-  min-height: 50vh;
   display: flex;
   align-items: center;
   margin-top: calc(-1 * var(--navbar-height));
-  padding-top: var(--navbar-height);
+  padding: calc(var(--navbar-height) + 4.5rem) 0 2.5rem;
+}
+
+/* Divisor: dos líneas que se desvanecen y el diente al centro */
+.ct-divisor {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.ct-divisor__linea {
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, transparent, rgba(128, 232, 155, 0.8));
+}
+
+.ct-divisor__linea--der {
+  background: linear-gradient(90deg, rgba(128, 232, 155, 0.8), transparent);
+}
+
+.ct-divisor__centro {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1.5px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.04);
+  flex-shrink: 0;
+}
+
+.ct-divisor__centro img {
+  width: 44px;
+  height: auto;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.3));
 }
 
 .hero-ct__inner {
@@ -322,7 +370,7 @@ function enviarFormulario() {
 ============================================================ */
 .formulario {
   background: transparent;
-  padding: 1rem 0 5rem;
+  padding: 3rem 0 5rem;
 }
 
 .formulario__inner {
