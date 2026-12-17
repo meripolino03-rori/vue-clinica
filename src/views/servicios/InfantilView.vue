@@ -63,7 +63,7 @@
 
                     <!-- Botón de juegos -->
                     <button type="button" class="enf__juegos" @click="juegosAbiertos = true">
-                        <span class="enf__juegos-emoji" aria-hidden="true">🎮</span>
+                        <span class="enf__juegos-emoji" aria-hidden="true"><i class="bi bi-controller"></i></span>
                         <span class="enf__juegos-titulo">¡Juega y aprende!</span>
                         <span class="enf__juegos-sub">2 jueguitos para cuidar tus dientes</span>
                         <span class="enf__juegos-btn">Jugar <i class="bi bi-play-fill" aria-hidden="true"></i></span>
@@ -626,6 +626,7 @@ const tratamientos = [
 .enf__juegos-emoji {
     font-size: 3.4rem;
     line-height: 1;
+    color: #134e86;
     animation: kid-bob 2.6s ease-in-out infinite;
 }
 

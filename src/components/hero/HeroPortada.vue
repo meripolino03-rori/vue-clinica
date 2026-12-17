@@ -208,7 +208,8 @@ onUnmounted(() => {
   position: relative;
   overflow: hidden;
   /* Misma altura que la portada anterior: 90% de la pantalla (incluye el navbar) */
-  min-height: 90vh;
+  min-height: 100vh;
+  min-height: 100svh;
   margin-top: calc(-1 * var(--navbar-height));
   padding-top: var(--navbar-height);
   /* Tamaño de la mascota según el alto de la pantalla (todo el escenario escala con él) */
@@ -223,7 +224,8 @@ onUnmounted(() => {
   max-width: 1440px;
   margin: 0 auto;
   padding: clamp(1rem, 2.2vh, 2.5rem) 6rem clamp(1.25rem, 2.6vh, 3rem);
-  min-height: calc(90vh - var(--navbar-height));
+  min-height: calc(100vh - var(--navbar-height));
+  min-height: calc(100svh - var(--navbar-height));
   display: flex;
   flex-direction: column;
   align-items: center;

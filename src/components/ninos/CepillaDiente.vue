@@ -1,5 +1,11 @@
 <template>
   <div class="cd">
+    <div class="cd__nivel">
+      <span class="cd__nivel-txt">Nivel {{ nivel + 1 }} de {{ NIVELES.length }} · {{ NIVELES[nivel].nombre }}</span>
+      <span class="cd__nivel-dots" aria-hidden="true">
+        <span v-for="(n, i) in NIVELES" :key="n.nombre" :class="{ 'cd__nivel-dot--ok': i < nivel || (i === nivel && limpio), 'cd__nivel-dot--on': i === nivel }"></span>
+      </span>
+    </div>
     <div
       ref="zona"
       class="cd__zona"
@@ -53,20 +59,36 @@
       <span :style="{ width: porcentaje + '%' }"></span>
     </div>
     <p class="cd__estado" aria-live="polite">
-      <template v-if="limpio">¡Brillante! Así se cuida una sonrisa 😁</template>
+      <template v-if="limpio && esUltimo">🏆 ¡Campeón del cepillado! Lo lograste en {{ segundos }} s</template>
+      <template v-else-if="limpio">¡Brillante! Nivel superado en {{ segundos }} s 😁</template>
       <template v-else>Pasa el cepillo por el diente: {{ porcentaje }}% limpio</template>
     </p>
-    <button v-if="limpio" type="button" class="cd__btn" @click="jugarOtraVez">Jugar otra vez</button>
+    <div v-if="limpio" class="cd__botones">
+      <button v-if="!esUltimo" type="button" class="cd__btn" @click="siguienteNivel">Siguiente nivel <i class="bi bi-play-fill" aria-hidden="true"></i></button>
+      <button v-else type="button" class="cd__btn" @click="desdeCero">Jugar desde el nivel 1</button>
+      <button v-if="!esUltimo" type="button" class="cd__btn cd__btn--sec" @click="jugarOtraVez">Repetir</button>
+    </div>
   </div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useSonidos } from '@/composables/useSonidos.js'
 
 const sonido = useSonidos()
 
 const DIENTE = 'M60 20 C 30 20 15 45 15 75 C 15 110 30 135 38 170 C 44 200 50 212 64 212 C 80 212 80 160 100 160 C 120 160 120 212 136 212 C 150 212 156 200 162 170 C 170 135 185 110 185 75 C 185 45 170 20 140 20 C 120 20 112 30 100 30 C 88 30 80 20 60 20 Z'
+
+// Cada nivel tiene más suciedad, más bichitos y un cepillo más fino
+const NIVELES = [
+  { nombre: 'Fácil', manchas: 14, bichitos: 3, cepillo: 36, capa: 0.75 },
+  { nombre: 'Medio', manchas: 26, bichitos: 5, cepillo: 28, capa: 0.85 },
+  { nombre: 'Difícil', manchas: 40, bichitos: 8, cepillo: 21, capa: 0.92 },
+]
+const nivel = ref(0)
+const esUltimo = computed(() => nivel.value === NIVELES.length - 1)
+const segundos = ref(0)
+let inicioNivel = 0
 
 const zona = ref(null)
 const lienzo = ref(null)
@@ -95,12 +117,13 @@ function dibujarSuciedad() {
   ctx.globalCompositeOperation = 'source-over'
   ctx.clearRect(0, 0, 200, 220)
 
+  const cfg = NIVELES[nivel.value]
   // capa amarillenta
-  ctx.fillStyle = 'rgba(232, 200, 120, 0.85)'
+  ctx.fillStyle = `rgba(232, 200, 120, ${cfg.capa})`
   ctx.fillRect(0, 0, 200, 220)
   // manchas
   const colores = ['#c9a14a', '#b98b3c', '#d9b45a', '#a8c46a']
-  for (let i = 0; i < 26; i++) {
+  for (let i = 0; i < cfg.manchas; i++) {
     ctx.fillStyle = colores[i % colores.length]
     ctx.globalAlpha = 0.55 + Math.random() * 0.35
     ctx.beginPath()
@@ -109,7 +132,7 @@ function dibujarSuciedad() {
   }
   ctx.globalAlpha = 1
   // bichitos
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < cfg.bichitos; i++) {
     const x = 45 + Math.random() * 110
     const y = 50 + Math.random() * 120
     ctx.fillStyle = '#6fbf5a'
@@ -126,6 +149,7 @@ function dibujarSuciedad() {
 
   total = contar()
   porcentaje.value = 0
+  inicioNivel = 0
 }
 
 function contar() {
@@ -142,7 +166,8 @@ function actualizarPorcentaje() {
   porcentaje.value = Math.min(100, Math.max(0, p))
   if (p >= 88 && !limpio.value) {
     limpio.value = true
-    sonido.brillo()
+    segundos.value = Math.max(1, Math.round((performance.now() - inicioNivel) / 1000))
+    esUltimo.value ? sonido.final(3) : sonido.brillo()
     ctx.clearRect(0, 0, 200, 220)
     porcentaje.value = 100
   }
@@ -154,7 +179,7 @@ function punto(e) {
 }
 
 function borrar(a, b) {
-  ctx.lineWidth = 30
+  ctx.lineWidth = NIVELES[nivel.value].cepillo
   ctx.lineCap = 'round'
   ctx.beginPath()
   ctx.moveTo(a.x, a.y)
@@ -165,6 +190,7 @@ function borrar(a, b) {
 function empezar(e) {
   if (limpio.value) return
   cepillando = true
+  if (!inicioNivel) inicioNivel = performance.now()
   lienzo.value.setPointerCapture?.(e.pointerId)
   ultimo = punto(e)
   borrar(ultimo, ultimo)
@@ -186,6 +212,18 @@ function soltar() {
   if (!cepillando) return
   cepillando = false
   actualizarPorcentaje()
+}
+
+function siguienteNivel() {
+  sonido.clic()
+  nivel.value++
+  reiniciar()
+}
+
+function desdeCero() {
+  sonido.clic()
+  nivel.value = 0
+  reiniciar()
 }
 
 function jugarOtraVez() {
@@ -221,6 +259,29 @@ onUnmounted(() => {
 
 <style scoped>
 .cd { display: flex; flex-direction: column; align-items: center; gap: 0.8rem; }
+
+.cd__nivel {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 800;
+  color: #134e86;
+  font-size: 0.95rem;
+}
+
+.cd__nivel-dots { display: flex; gap: 6px; }
+.cd__nivel-dots span {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e6f2ff;
+  border: 2px solid #8ec5ff;
+  transition: background 0.3s, transform 0.3s;
+}
+.cd__nivel-dots .cd__nivel-dot--on { transform: scale(1.2); border-color: #134e86; }
+.cd__nivel-dots .cd__nivel-dot--ok { background: #80e89b; border-color: #4cc274; }
+
+.cd__botones { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
 
 .cd__zona {
   position: relative;
@@ -297,6 +358,9 @@ onUnmounted(() => {
   transition: transform 0.2s;
 }
 .cd__btn:hover { transform: translateY(-2px); }
+.cd__btn i { vertical-align: -1px; }
+.cd__btn--sec { background: #fff; border-color: #8ec5ff; box-shadow: 0 5px 0 #8ec5ff; }
+.cd__btn--sec:active { box-shadow: 0 2px 0 #8ec5ff; }
 .cd__btn:active { transform: translateY(3px); box-shadow: 0 2px 0 #4cc274; }
 
 @media (hover: none) { .cd__zona { cursor: auto; } .cd__cepillo { display: none; } }
