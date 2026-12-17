@@ -56,23 +56,27 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Botón de llamada a la acción principal (único en toda la web) */
+/* Botón de llamada a la acción principal (mismo estilo que el del inicio) */
 .btn-cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  background: #15803d;
-  color: #fff;
-  font-weight: 800;
+  background: #80e89b;
+  color: #134e86;
+  font-weight: 700;
   font-size: 1rem;
-  padding: 0.9rem 1.6rem;
+  padding: 0.85rem 1.75rem;
   border-radius: 999px;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(21, 128, 61, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.45),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.05),
+    0 6px 20px rgba(0, 0, 0, 0.10);
   transition: background 0.2s, transform 0.2s;
 }
-.btn-cta:hover { background: #116a32; transform: translateY(-2px); }
+.btn-cta:hover { background: #6add89; transform: translateY(-2px); }
 .btn-cta i { font-size: 1.15rem; }
 
 /* Campo trampa anti-spam: invisible para personas, visible para bots */
