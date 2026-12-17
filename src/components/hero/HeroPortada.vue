@@ -223,7 +223,7 @@ onUnmounted(() => {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: clamp(2.5rem, 6.5vh, 4.75rem) 6rem clamp(2.5rem, 6vh, 4.5rem);
+  padding: calc(clamp(2.5rem, 6.5vh, 4.75rem) - 10px) 6rem calc(clamp(2.5rem, 6vh, 4.5rem) + 10px);
   min-height: calc(90vh - var(--navbar-height));
   display: flex;
   flex-direction: column;
@@ -422,8 +422,8 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   gap: 14px;
-  padding: 14px 22px 14px 14px;
-  border-radius: 22px;
+  padding: 8px 20px 8px 10px;
+  border-radius: 20px;
   color: #0B2E5C;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(232, 243, 255, 0.9));
   border: 1px solid rgba(255, 255, 255, 0.95);
@@ -434,8 +434,8 @@ onUnmounted(() => {
 }
 
 .hp__check-icon {
-  width: 42px;
-  height: 42px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -443,7 +443,7 @@ onUnmounted(() => {
   flex-shrink: 0;
   background: #86EFAC;
   color: #0B2E5C;
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   box-shadow: 0 6px 14px rgba(76, 194, 116, 0.35);
 }
 
@@ -671,6 +671,8 @@ onUnmounted(() => {
   bottom: clamp(2rem, 5vh, 4rem);
   width: 130px;
   height: 130px;
+  scale: 0.86;
+  transform-origin: bottom right;
 }
 
 .hp__scroll-ring {
@@ -784,8 +786,8 @@ onUnmounted(() => {
 
   .hp__card-wrap { width: 100%; }
   .hp__checks { width: 100%; }
-  .hp__check { white-space: normal; padding: 10px 14px 10px 10px; }
-  .hp__check-icon { width: 36px; height: 36px; font-size: 1.15rem; }
+  .hp__check { white-space: normal; padding: 8px 14px 8px 8px; }
+  .hp__check-icon { width: 32px; height: 32px; font-size: 1.05rem; }
   .hp__check-text { font-size: 1rem; }
   .hp__info li { font-size: 0.85rem; }
   .hp__card { padding: 12px; gap: 12px; }
