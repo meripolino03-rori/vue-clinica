@@ -61,20 +61,6 @@
             :items="tratamientos"
         />
 
-        <!-- CTA FINAL -->
-        <section class="adults-cta">
-            <div class="adults-container adults-cta__inner">
-                <div class="adults-cta__icon">
-                    <i class="bi bi-emoji-smile"></i>
-                </div>
-                <h2>¿Listo para recuperar tu sonrisa?</h2>
-                <p>Agenda tu primera consulta hoy y recibe una evaluación completa con nuestro equipo.</p>
-                <a :href="whatsappUrl" target="_blank" rel="noopener" class="adults-cta__btn">
-                    <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
-                </a>
-            </div>
-        </section>
-
     </main>
 </template>
 
@@ -505,70 +491,6 @@ const tratamientos = [
 .adults-diseases__item:focus-visible {
     outline: 3px solid #f59e0b;
     outline-offset: 3px;
-}
-
-/* ============================================================
-   CTA FINAL
-============================================================ */
-.adults-cta {
-    background: linear-gradient(135deg, #134e86 0%, #4fa3d1 100%);
-    padding: 5rem 0;
-}
-
-.adults-cta__inner {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    max-width: 540px;
-    margin: 0 auto;
-}
-
-.adults-cta__icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: rgba(128, 232, 155, 0.15);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.8rem;
-    color: #80e89b;
-}
-
-.adults-cta__inner h2 {
-    font-weight: 900;
-    color: #fff;
-    font-size: var(--text-section-title, 2rem);
-    letter-spacing: -0.5px;
-}
-
-.adults-cta__inner p {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: var(--text-body-lg, 1.1rem);
-    line-height: 1.7;
-}
-
-.adults-cta__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #80e89b;
-    color: #134e86;
-    font-weight: 800;
-    padding: 0.9rem 2rem;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: all 0.2s;
-    font-size: var(--text-body, 1rem);
-    margin-top: 0.5rem;
-}
-
-.adults-cta__btn:hover {
-    background: #6add89;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4);
 }
 
 /* ============================================================

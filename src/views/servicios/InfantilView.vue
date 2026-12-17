@@ -3,10 +3,18 @@
 
         <!-- HERO -->
         <section class="hero-inf">
+            <!-- Decoración infantil -->
+            <span class="kid-deco kid-deco--cloud kid-deco--c1" aria-hidden="true"></span>
+            <span class="kid-deco kid-deco--cloud kid-deco--c2" aria-hidden="true"></span>
+            <svg v-for="n in 5" :key="'st' + n" class="kid-star" :class="'kid-star--' + n" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2.5l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 16.5l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z" />
+            </svg>
+            <span v-for="n in 6" :key="'dot' + n" class="kid-dot" :class="'kid-dot--' + n" aria-hidden="true"></span>
+
             <div class="hero-inf__inner">
                 <div class="hero-inf__content">
                     <span class="hero-ns__badge">
-                        <i class="bi bi-balloon-heart-fill"></i> Atención Infantil
+                        <i class="bi bi-balloon-heart-fill" aria-hidden="true"></i> Atención Infantil
                     </span>
                     <h1>Cuidamos la sonrisa de tus <em>pequeños</em></h1>
                     <p>Hacemos que cada visita sea una experiencia divertida y sin miedo. Especialistas en
@@ -17,6 +25,11 @@
                 </div>
                 <img src="@/assets/images/portada-nino.webp" alt="Niño feliz en su visita al dentista" fetchpriority="high" class="hero-icon" />
             </div>
+
+            <!-- Ola hacia la siguiente sección -->
+            <svg class="kid-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 50 C 160 10 320 10 480 45 S 800 90 960 50 S 1280 0 1440 40 V90 H0 Z" />
+            </svg>
         </section>
 
         <!-- 1. ENFERMEDADES -->
@@ -27,7 +40,7 @@
                         <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon" />
                         Prevención para Niños
                     </span>
-                    <h2>Enfermedades y problemas comunes</h2>
+                    <h2>Enfermedades y problemas <span class="kid-squiggle">comunes</span></h2>
                     <p>Conoce los problemas bucales más frecuentes en los niños y descubre cómo podemos detectarlos y
                         tratarlos a tiempo. Haz clic en cada uno para obtener más información.</p>
                 </div>
@@ -55,22 +68,11 @@
 
         <!-- 2. TRATAMIENTOS -->
         <TratamientosCarrusel
+            variante="ninos"
             titulo="Tratamientos para niños"
             subtitulo="Cómo solucionamos cada problema de forma segura y sin dolor."
             :items="tratamientos"
         />
-
-        <!-- CTA -->
-        <section class="cta-inf">
-            <div class="container cta-inf__inner">
-                <div class="cta-inf__emoji">🦷</div>
-                <h2>¿Tu hijo necesita atención dental?</h2>
-                <p>Agenda su primera cita hoy y recibe una evaluación completamente gratuita.</p>
-                <a :href="whatsappUrl" target="_blank" rel="noopener" class="cta-inf__btn">
-                    <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
-                </a>
-            </div>
-        </section>
 
     </main>
 </template>
@@ -194,44 +196,25 @@ const tratamientos = [
 
 <style scoped>
 /* ============================================================
-   HERO
+   HERO (estilo infantil)
 ============================================================ */
 .hero-inf {
-    background: linear-gradient(135deg, #4fa3d1 0%, #6db8e8 50%, #a8d8f0 100%);
+    background:
+        radial-gradient(circle at 85% 20%, rgba(255, 230, 138, 0.35), transparent 35%),
+        linear-gradient(160deg, #8ec5ff 0%, #6db8e8 50%, #4fa3d1 100%);
     min-height: 65vh;
     display: flex;
     align-items: center;
     margin-top: calc(-1 * var(--navbar-height));
     padding-top: var(--navbar-height);
+    padding-bottom: 60px;
     overflow: hidden;
     position: relative;
 }
 
-.hero-inf::before {
-    content: '';
-    position: absolute;
-    width: 400px;
-    height: 400px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.07);
-    top: -100px;
-    right: 10%;
-    pointer-events: none;
-}
-
-.hero-inf::after {
-    content: '';
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: rgba(128, 232, 155, 0.1);
-    bottom: -60px;
-    right: 25%;
-    pointer-events: none;
-}
-
 .hero-inf__inner {
+    position: relative;
+    z-index: 2;
     width: 100%;
     max-width: 1400px;
     margin: 0 auto;
@@ -254,57 +237,81 @@ const tratamientos = [
 .hero-ns__badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
+    width: fit-content;
+    background: #fff;
     color: #134e86;
     font-weight: 800;
     letter-spacing: 1.5px;
     text-transform: uppercase;
     font-size: var(--text-badge);
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    box-shadow: 0 4px 0 rgba(19, 78, 134, 0.18);
+    transform: rotate(-2deg);
 }
+
+.hero-ns__badge i { color: #f2b705; font-size: 1.1em; }
 
 .hero-inf__content h1 {
     font-weight: 900;
     color: #fff;
-    line-height: 1.1;
+    line-height: 1.15;
     letter-spacing: -0.5px;
     font-size: var(--text-hero-title);
+    text-shadow: 0 3px 0 rgba(19, 78, 134, 0.25);
 }
 
 .hero-inf__content h1 em {
+    display: inline-block;
+    font-style: normal;
     color: #134e86;
-    font-style: italic;
+    background: #FFE68A;
+    padding: 0 0.35em 0.05em;
+    border-radius: 0.4em;
+    transform: rotate(-3deg);
+    text-shadow: none;
+    box-shadow: 0 5px 0 #FFD95A;
+    animation: kid-wiggle 3.5s ease-in-out infinite;
+}
+
+@keyframes kid-wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(2deg) scale(1.04); }
 }
 
 .hero-inf__content p {
-    color: rgba(255, 255, 255, 0.85);
+    color: #fff;
     line-height: 1.8;
     font-size: var(--text-body-lg);
+    text-shadow: 0 1px 2px rgba(19, 78, 134, 0.25);
 }
 
 .hero__btn--primary {
-    padding: 0.7rem 2rem;
+    padding: 0.85rem 2.1rem;
     border-radius: 999px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    transition: all 0.2s;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s;
     width: fit-content;
-    font-size: var(--text-small);
+    font-size: var(--text-body);
     background: #80e89b;
     color: #134e86;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    box-shadow:
-        inset 0 2px 4px rgba(255, 255, 255, 0.45),
-        inset 0 -2px 4px rgba(0, 0, 0, 0.05),
-        0 6px 20px rgba(0, 0, 0, 0.10);
+    border: 2px solid #fff;
+    box-shadow: 0 6px 0 #4cc274, 0 12px 24px rgba(19, 78, 134, 0.2);
 }
 
 .hero__btn--primary:hover {
-    background: #6add89;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 9px 0 #4cc274, 0 16px 28px rgba(19, 78, 134, 0.25);
+}
+
+.hero__btn--primary:active {
+    transform: translateY(3px);
+    box-shadow: 0 3px 0 #4cc274, 0 8px 16px rgba(19, 78, 134, 0.2);
 }
 
 .hero-icon {
@@ -313,6 +320,94 @@ const tratamientos = [
     height: auto;
     object-fit: contain;
     flex-shrink: 1;
+    filter: drop-shadow(0 18px 24px rgba(19, 78, 134, 0.25));
+    animation: kid-float 5s ease-in-out infinite;
+}
+
+@keyframes kid-float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50%      { transform: translateY(-14px) rotate(1.5deg); }
+}
+
+/* Decoración: nubes, estrellas y puntitos */
+.kid-deco--cloud {
+    position: absolute;
+    z-index: 1;
+    background: rgba(255, 255, 255, 0.55);
+    border-radius: 999px;
+    animation: kid-cloud 40s linear infinite;
+}
+
+.kid-deco--cloud::before,
+.kid-deco--cloud::after {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+
+.kid-deco--c1 { width: 150px; height: 44px; top: 22%; left: -160px; }
+.kid-deco--c1::before { width: 64px; height: 64px; top: -30px; left: 26px; }
+.kid-deco--c1::after  { width: 46px; height: 46px; top: -20px; left: 80px; }
+
+.kid-deco--c2 { width: 110px; height: 34px; top: 62%; left: -120px; animation-duration: 55s; animation-delay: -25s; opacity: 0.8; }
+.kid-deco--c2::before { width: 48px; height: 48px; top: -22px; left: 18px; }
+.kid-deco--c2::after  { width: 34px; height: 34px; top: -14px; left: 58px; }
+
+@keyframes kid-cloud {
+    from { transform: translateX(0); }
+    to   { transform: translateX(calc(100vw + 320px)); }
+}
+
+.kid-star {
+    position: absolute;
+    z-index: 1;
+    fill: #FFE68A;
+    stroke: #FFD95A;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    filter: drop-shadow(0 3px 0 rgba(19, 78, 134, 0.15));
+    animation: kid-twinkle 3s ease-in-out infinite;
+}
+
+.kid-star--1 { width: 34px; top: 18%; left: 48%; }
+.kid-star--2 { width: 22px; top: 70%; left: 44%; animation-delay: -1s; }
+.kid-star--3 { width: 28px; top: 14%; right: 6%; animation-delay: -2s; }
+.kid-star--4 { width: 18px; top: 78%; right: 10%; animation-delay: -0.5s; fill: #fff; stroke: #fff; }
+.kid-star--5 { width: 20px; top: 40%; left: 3%; animation-delay: -1.5s; fill: #80e89b; stroke: #4cc274; }
+
+@keyframes kid-twinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50%      { transform: scale(1.25) rotate(18deg); }
+}
+
+.kid-dot {
+    position: absolute;
+    z-index: 1;
+    border-radius: 50%;
+    animation: kid-bob 4s ease-in-out infinite;
+}
+
+.kid-dot--1 { width: 14px; height: 14px; background: #80e89b; top: 30%; left: 40%; }
+.kid-dot--2 { width: 10px; height: 10px; background: #fff;    top: 58%; left: 52%; animation-delay: -1s; }
+.kid-dot--3 { width: 18px; height: 18px; background: #FFE68A; top: 84%; left: 30%; animation-delay: -2s; }
+.kid-dot--4 { width: 12px; height: 12px; background: #134e86; top: 26%; right: 18%; animation-delay: -3s; opacity: 0.5; }
+.kid-dot--5 { width: 16px; height: 16px; background: #80e89b; top: 66%; right: 4%; animation-delay: -1.5s; }
+.kid-dot--6 { width: 8px;  height: 8px;  background: #FFE68A; top: 12%; left: 22%; animation-delay: -2.5s; }
+
+@keyframes kid-bob {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+}
+
+.kid-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 70px;
+    z-index: 2;
+    fill: #f0f9ff;
 }
 
 /* ============================================================
@@ -322,9 +417,11 @@ const tratamientos = [
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    background: #eae6e3;
+    background: #FFE68A;
     color: #134e86;
-    font-weight: 700;
+    font-weight: 800;
+    box-shadow: 0 3px 0 #FFD95A;
+    transform: rotate(-1.5deg);
     padding: 0.3rem 0.9rem;
     border-radius: 999px;
     margin-bottom: 1rem;
@@ -346,8 +443,25 @@ const tratamientos = [
    1. ENFERMEDADES
 ============================================================ */
 .enfermedades {
-    background: #f0f9ff;
-    padding: 5rem 0;
+    background-color: #f0f9ff;
+    background-image: radial-gradient(rgba(142, 197, 255, 0.45) 1.5px, transparent 1.5px);
+    background-size: 26px 26px;
+    padding: 4rem 0 5rem;
+}
+
+.kid-squiggle {
+    position: relative;
+    white-space: nowrap;
+}
+
+.kid-squiggle::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -0.28em;
+    height: 0.35em;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M2 8 Q 12 1 22 7 T 42 7 T 62 7 T 82 7 T 102 7 T 118 6' fill='none' stroke='%2380e89b' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
 
 .enf__head {
@@ -379,16 +493,24 @@ const tratamientos = [
 }
 
 .enf__item {
-    border-radius: 22px;
+    --kid: #8ec5ff;
+    --kid-dark: #5aa8f5;
+    border-radius: 28px;
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(19, 78, 134, 0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
+    border: 5px solid var(--kid);
+    box-shadow: 0 7px 0 var(--kid-dark), 0 14px 28px rgba(19, 78, 134, 0.12);
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
     cursor: pointer;
 }
 
+.enf__item:nth-child(3n + 2) { --kid: #80e89b; --kid-dark: #4cc274; }
+.enf__item:nth-child(3n + 3) { --kid: #FFE68A; --kid-dark: #FFD95A; }
+
+.enf__item:nth-child(odd):hover  { transform: translateY(-8px) rotate(-1.5deg); }
+.enf__item:nth-child(even):hover { transform: translateY(-8px) rotate(1.5deg); }
+
 .enf__item:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 16px 36px rgba(19, 78, 134, 0.16);
+    box-shadow: 0 10px 0 var(--kid-dark), 0 22px 36px rgba(19, 78, 134, 0.18);
 }
 
 .enf__item-media {
@@ -457,8 +579,9 @@ const tratamientos = [
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #80e89b;
+    background: var(--kid);
     color: #134e86;
+    border: 2px solid #fff;
     font-size: 1rem;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease;
@@ -471,7 +594,7 @@ const tratamientos = [
 
 .enf__item--open .enf__item-plus {
     transform: rotate(45deg);
-    background: #80e89b;
+    background: var(--kid);
 }
 
 .enf__item:focus-visible {
@@ -491,60 +614,9 @@ const tratamientos = [
     }
 }
 
-/* ============================================================
-   CTA FINAL
-============================================================ */
-.cta-inf {
-    background: linear-gradient(135deg, #4fa3d1 0%, #6db8e8 100%);
-    padding: 5rem 0;
-}
-
-.cta-inf__inner {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 1rem;
-    max-width: 540px;
-    margin: 0 auto;
-}
-
-.cta-inf__emoji {
-    font-size: 3rem;
-}
-
-.cta-inf__inner h2 {
-    font-weight: 900;
-    color: #fff;
-    font-size: var(--text-section-title);
-    letter-spacing: -0.5px;
-}
-
-.cta-inf__inner p {
-    color: rgba(255, 255, 255, 0.85);
-    font-size: var(--text-body-lg);
-    line-height: 1.7;
-}
-
-.cta-inf__btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: #80e89b;
-    color: #134e86;
-    font-weight: 800;
-    padding: 0.9rem 2rem;
-    border-radius: 999px;
-    text-decoration: none;
-    transition: all 0.2s;
-    font-size: var(--text-body);
-    margin-top: 0.5rem;
-}
-
-.cta-inf__btn:hover {
-    background: #6add89;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4);
+@media (prefers-reduced-motion: reduce) {
+    .hero-inf__content h1 em, .hero-icon, .kid-deco--cloud, .kid-star, .kid-dot { animation: none; }
+    .kid-deco--cloud { display: none; }
 }
 
 /* ============================================================
@@ -572,11 +644,17 @@ const tratamientos = [
 
     .hero__btn--primary {
         margin: 0 auto;
+        white-space: nowrap;
+        padding: 0.8rem 1.5rem;
+        font-size: var(--text-small);
     }
 
     .hero-icon {
         max-width: 320px;
     }
+
+    .kid-star--1, .kid-star--2, .kid-dot--2, .kid-dot--3 { display: none; }
+    .kid-wave { height: 40px; }
 }
 
 @media (max-width: 640px) {

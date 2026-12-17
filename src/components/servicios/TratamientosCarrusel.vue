@@ -1,5 +1,10 @@
 <template>
-  <section :id="seccionId" class="tc">
+  <section :id="seccionId" class="tc" :class="{ 'tc--ninos': variante === 'ninos' }">
+    <!-- Ola de entrada (solo niños) -->
+    <svg v-if="variante === 'ninos'" class="tc__wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0 H1440 V30 C 1280 70 1120 70 960 40 S 640 0 480 35 S 160 80 0 40 Z" />
+    </svg>
+
     <!-- Dientes de fondo -->
     <svg v-for="n in 6" :key="'d' + n" class="tc__tooth" :class="'tc__tooth--' + n" viewBox="0 0 24 24" aria-hidden="true">
       <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
@@ -83,6 +88,7 @@ defineProps({
   subtitulo: { type: String, default: '' },
   items: { type: Array, required: true },
   seccionId: { type: String, default: undefined },
+  variante: { type: String, default: 'adultos' },
 })
 
 const track = ref(null)
@@ -498,9 +504,69 @@ onUnmounted(() => {
   50%      { transform: translateY(-14px); }
 }
 
+/* ── Variante niños: más color y rebote ── */
+.tc--ninos { padding-top: 7rem; }
+
+.tc__wave-top {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 70px;
+  fill: #f0f9ff;
+  z-index: 1;
+}
+
+.tc--ninos .tc__tooth--1, .tc--ninos .tc__tooth--5 { fill: rgba(255, 230, 138, 0.25); stroke: #FFE68A; }
+.tc--ninos .tc__tooth--2, .tc--ninos .tc__tooth--6 { fill: rgba(128, 232, 155, 0.22); stroke: #80e89b; }
+.tc--ninos .tc__tooth--3, .tc--ninos .tc__tooth--4 { fill: rgba(142, 197, 255, 0.25); stroke: #8ec5ff; }
+.tc--ninos .tc__tooth { stroke-width: 1.2; }
+.tc--ninos .tc__tooth--1, .tc--ninos .tc__tooth--2,
+.tc--ninos .tc__tooth--3, .tc--ninos .tc__tooth--4 { margin-top: 56px; }
+
+.tc--ninos .tc__tag {
+  background: #FFE68A;
+  border-color: #FFD95A;
+  color: #134e86;
+  box-shadow: 0 3px 0 #FFD95A;
+  transform: rotate(-1.5deg);
+}
+
+.tc--ninos .tc__card {
+  --kid: #8ec5ff;
+  --kid-dark: #5aa8f5;
+  border: 5px solid var(--kid);
+  box-shadow: 0 7px 0 var(--kid-dark), 0 16px 30px rgba(0, 0, 0, 0.18);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+}
+
+.tc--ninos .tc__card:nth-child(3n + 2) { --kid: #80e89b; --kid-dark: #4cc274; }
+.tc--ninos .tc__card:nth-child(3n + 3) { --kid: #FFE68A; --kid-dark: #FFD95A; }
+
+.tc--ninos .tc__card:nth-child(odd):hover  { transform: translateY(-8px) rotate(-1.5deg); }
+.tc--ninos .tc__card:nth-child(even):hover { transform: translateY(-8px) rotate(1.5deg); }
+.tc--ninos .tc__card:hover { box-shadow: 0 10px 0 var(--kid-dark), 0 24px 40px rgba(0, 0, 0, 0.22); }
+
+.tc--ninos .tc__num { color: var(--kid-dark); }
+.tc--ninos .tc__card:hover .tc__num { color: var(--kid-dark); transform: scale(1.15) rotate(-6deg); }
+
+.tc--ninos .tc__badge {
+  background: var(--kid);
+  color: #134e86;
+}
+
+.tc--ninos .tc__more i { background: var(--kid); }
+
+.tc--ninos .tc__arrow:hover:not(:disabled) {
+  background: #FFE68A;
+  border-color: #FFE68A;
+}
+
 /* ── Responsive ── */
 @media (max-width: 768px) {
   .tc { padding: 4rem 0; }
+  .tc--ninos { padding-top: 5rem; }
+  .tc__wave-top { height: 40px; }
   .tc__tooth--2, .tc__tooth--4, .tc__tooth--5 { display: none; }
   .tc__tooth--3 { width: 56px; height: 56px; }
   .tc__header { flex-direction: column; align-items: flex-start; }
