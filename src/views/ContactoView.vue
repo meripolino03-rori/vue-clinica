@@ -1,5 +1,6 @@
 <template>
   <main>
+   <div class="contacto-top">
     <!-- HERO -->
     <section class="hero-ct">
       <div class="hero-ct__inner">
@@ -101,6 +102,7 @@
 
       </div>
     </section>
+   </div>
 
     <!-- CTA FINAL: REDES -->
     <section class="cta-final">
@@ -196,10 +198,16 @@ function enviarFormulario() {
 /* ============================================================
    HERO
 ============================================================ */
+.contacto-top {
+  background:
+    radial-gradient(ellipse 60% 45% at 95% 5%, rgba(142, 197, 255, 0.45), transparent 70%),
+    linear-gradient(170deg, #0d3560 0%, #134e86 38%, #134e86 100%);
+}
+
 .hero-ct {
-  background: linear-gradient(135deg, #0d3560 0%, #134e86 50%, #8ec5ff 100%);
+  background: transparent;
   overflow: hidden;
-  min-height: 70vh;
+  min-height: 60vh;
   display: flex;
   align-items: center;
   margin-top: calc(-1 * var(--navbar-height));
@@ -300,7 +308,7 @@ function enviarFormulario() {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #134e86;
+  color: #3ccf6e;
   font-size: 1.3rem;
   flex-shrink: 0;
 }
@@ -330,8 +338,8 @@ function enviarFormulario() {
    FORMULARIO
 ============================================================ */
 .formulario {
-  background: #134e86;
-  padding: 4rem 0;
+  background: transparent;
+  padding: 1rem 0 5rem;
 }
 
 .formulario__inner {
@@ -601,8 +609,7 @@ function enviarFormulario() {
 
 .cta-final__inner h2 {
   font-weight: 900;
-  color: #80e89b;
-  text-shadow: 0 2px 0 #134e86, 0 0 1px #134e86;
+  color: #134e86;
   margin-bottom: 0.5rem;
   letter-spacing: -0.3px;
   font-size: var(--text-section-title);
