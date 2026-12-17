@@ -7,10 +7,7 @@
         <div class="hero-ct__content">
           <span class="hero-ct__badge"><i class="bi bi-geo-alt-fill"></i> Encuéntranos</span>
           <h1>Estamos aquí para cuidar tu sonrisa</h1>
-          <p>Visítanos en el corazón de Huánuco. Agenda tu cita fácilmente por WhatsApp o llámanos directamente.</p>
-          <a :href="whatsappUrl" target="_blank" rel="noopener" class="hero-ct__btn">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
-          </a>
+          <p>Visítanos en el corazón de Huánuco. Escríbenos, llámanos o ven directamente: te atendemos con gusto.</p>
         </div>
       </div>
     </section>
@@ -126,13 +123,12 @@
 </template>
 
 <script setup>
-import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
+import { SITE, waLink } from '@/config/site.js'
 import dienteOrbita from '@/assets/images/diente-orbita.webp'
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { trackEvent } from '@/composables/useConsent.js'
 
-const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Jr. 28 de Julio 844, Huánuco, Perú')
 
 const infoItems = [
@@ -207,7 +203,7 @@ function enviarFormulario() {
 .hero-ct {
   background: transparent;
   overflow: hidden;
-  min-height: 60vh;
+  min-height: 50vh;
   display: flex;
   align-items: center;
   margin-top: calc(-1 * var(--navbar-height));
@@ -222,9 +218,12 @@ function enviarFormulario() {
 }
 
 .hero-ct__content {
-  max-width: 580px;
+  max-width: 760px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
   gap: 1.1rem;
 }
 
@@ -251,27 +250,6 @@ function enviarFormulario() {
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.8;
   font-size: var(--text-body-lg);
-}
-
-.hero-ct__btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: #80e89b;
-  color: #134e86;
-  font-weight: 800;
-  padding: 0.85rem 1.75rem;
-  border-radius: 999px;
-  text-decoration: none;
-  transition: all 0.2s;
-  width: fit-content;
-  font-size: var(--text-body);
-}
-
-.hero-ct__btn:hover {
-  background: #6add89;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4);
 }
 
 /* ============================================================

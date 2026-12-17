@@ -54,47 +54,12 @@
         </section>
 
         <!-- 2. TRATAMIENTOS -->
-        <section id="tratamientos" class="adults-treatments">
-            <div class="adults-container">
-                <div class="adults-treatments__header">
-                    <div>
-                        <span class="adults-tag adults-tag--light">
-                            <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="adults-tag__icon" />
-                            Soluciones
-                        </span>
-                        <h2>Tratamientos para adultos</h2>
-                        <p>Procedimientos modernos, seguros y con resultados duraderos.</p>
-                    </div>
-                    <div class="adults-treatments__arrows">
-                        <button class="adults-treatments__arrow" @click="scrollTrat(-1)">‹</button>
-                        <button class="adults-treatments__arrow" @click="scrollTrat(1)">›</button>
-                    </div>
-                </div>
-
-                <div class="adults-treatments__track" ref="tratTrack">
-                    <div class="adults-treatments__card" v-for="(t, i) in tratamientos" :key="t.titulo"
-                        :class="{ 'adults-treatments__card--open': tratActivo === i }">
-                        <div class="adults-treatments__body">
-                            <span class="adults-treatments__badge" @click="toggleTrat(i)">
-                                {{ t.categoria || 'Tratamiento' }}
-                            </span>
-                            <h3>{{ t.titulo }}</h3>
-                            <p class="adults-treatments__desc">{{ t.desc }}</p>
-                        </div>
-
-                        <transition name="adults-cover">
-                            <div class="adults-treatments__img-wrap" v-if="tratActivo === i" @click="toggleTrat(i)">
-                                <img :src="t.imagen" :alt="t.titulo" loading="lazy" />
-                                <div class="adults-treatments__img-overlay">
-                                    <span class="adults-treatments__img-titulo">{{ t.titulo }}</span>
-                                    <span class="adults-treatments__img-close">✕ Cerrar</span>
-                                </div>
-                            </div>
-                        </transition>
-                    </div>
-                </div>
-            </div>
-        </section>
+        <TratamientosCarrusel
+            seccion-id="tratamientos"
+            titulo="Tratamientos para adultos"
+            subtitulo="Procedimientos modernos, seguros y con resultados duraderos."
+            :items="tratamientos"
+        />
 
         <!-- CTA FINAL -->
         <section class="adults-cta">
@@ -116,11 +81,10 @@
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
+import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para adultos.')
-const tratTrack = ref(null)
 const enfActivo = ref(null)
-const tratActivo = ref(null)
 
 // Fotos de Pexels (licencia libre, uso comercial permitido, sin atribución obligatoria).
 // Todas muestran pacientes adultos o modelos dentales de adultos.
@@ -130,9 +94,6 @@ const pexels = (id, w = 700) =>
 
 const portadaAdulto = pexels(6627574, 900)
 
-function scrollTrat(dir) {
-    tratTrack.value?.scrollBy({ left: dir * 300, behavior: 'smooth' })
-}
 
 // Tarjetas ya abiertas: su "+" pasa de verde a blanco
 const vistos = ref(new Set())
@@ -142,9 +103,6 @@ function toggleEnf(i) {
     enfActivo.value = enfActivo.value === i ? null : i
 }
 
-function toggleTrat(i) {
-    tratActivo.value = tratActivo.value === i ? null : i
-}
 
 const enfermedades = [
     {
@@ -542,211 +500,6 @@ const tratamientos = [
 }
 
 /* ============================================================
-   2. TRATAMIENTOS
-============================================================ */
-.adults-treatments {
-    background: linear-gradient(135deg, #134e86 0%, #1c5f9e 100%);
-    padding: 5rem 0;
-    overflow: hidden;
-}
-
-.adults-treatments__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 2rem;
-}
-
-.adults-treatments__header h2 {
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: -0.5px;
-    font-size: var(--text-section-title, 2rem);
-    margin-bottom: 0.25rem;
-}
-
-.adults-treatments__header p {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: var(--text-body, 1rem);
-}
-
-.adults-treatments__arrows {
-    display: flex;
-    gap: 0.5rem;
-    flex-shrink: 0;
-}
-
-.adults-treatments__arrow {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    background: transparent;
-    color: #fff;
-    font-size: 1.3rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    line-height: 1;
-}
-
-.adults-treatments__arrow:hover {
-    background: #80e89b;
-    border-color: #80e89b;
-    color: #134e86;
-}
-
-.adults-treatments__track {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-bottom: 0.5rem;
-    align-items: flex-start;
-}
-
-.adults-treatments__track::-webkit-scrollbar {
-    display: none;
-}
-
-.adults-treatments__card {
-    flex: 0 0 280px;
-    scroll-snap-align: start;
-    background: #fff;
-    border-radius: 20px;
-    overflow: hidden;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-    display: flex;
-    flex-direction: column;
-    position: relative;
-    height: 320px;
-    transition: box-shadow 0.3s ease;
-}
-
-.adults-treatments__card--open {
-    box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
-}
-
-.adults-treatments__img-wrap {
-    position: absolute;
-    inset: 0;
-    z-index: 10;
-    cursor: pointer;
-}
-
-.adults-treatments__img-wrap img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.adults-treatments__img-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top,
-            rgba(19, 78, 134, 0.92) 0%,
-            rgba(19, 78, 134, 0.3) 50%,
-            transparent 100%);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
-    padding: 1.25rem;
-    gap: 0.5rem;
-}
-
-.adults-treatments__img-titulo {
-    font-weight: 900;
-    color: #fff;
-    font-size: var(--text-card-title, 1.2rem);
-    line-height: 1.2;
-}
-
-.adults-treatments__img-close {
-    display: inline-flex;
-    align-items: center;
-    background: rgba(255, 255, 255, 0.2);
-    backdrop-filter: blur(6px);
-    color: #fff;
-    font-size: var(--text-small, 0.85rem);
-    font-weight: 700;
-    padding: 0.35rem 0.85rem;
-    border-radius: 999px;
-    width: fit-content;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    transition: background 0.2s;
-}
-
-.adults-treatments__img-close:hover {
-    background: rgba(255, 255, 255, 0.35);
-}
-
-.adults-treatments__badge {
-    display: inline-flex;
-    width: fit-content;
-    background: #d5f2dd;
-    color: #1a8a4a;
-    font-weight: 700;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    font-size: var(--text-badge, 0.85rem);
-    cursor: pointer;
-    transition: all 0.2s;
-    user-select: none;
-}
-
-.adults-treatments__badge:hover {
-    background: #80e89b;
-    color: #134e86;
-    transform: scale(1.05);
-}
-
-.adults-cover-enter-active,
-.adults-cover-leave-active {
-    transition: all 0.35s ease;
-}
-
-.adults-cover-enter-from,
-.adults-cover-leave-to {
-    opacity: 0;
-    transform: scale(0.95);
-}
-
-.adults-cover-enter-to,
-.adults-cover-leave-from {
-    opacity: 1;
-    transform: scale(1);
-}
-
-.adults-treatments__body {
-    width: 100%;
-    padding: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.6rem;
-    flex: 1;
-    overflow: hidden;
-}
-
-.adults-treatments__body h3 {
-    font-weight: 900;
-    color: #134e86;
-    font-size: var(--text-card-title, 1.2rem);
-    line-height: 1.25;
-}
-
-.adults-treatments__desc {
-    color: #6B7280;
-    font-size: var(--text-body, 1rem);
-    line-height: 1.65;
-    display: -webkit-box;
-    overflow: hidden;
-}
-
-/* ============================================================
    CTA FINAL
 ============================================================ */
 .adults-cta {
@@ -842,18 +595,6 @@ const tratamientos = [
     }
 }
 
-@media (max-width: 768px) {
-    .adults-treatments__header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-
-    .adults-treatments__card {
-        flex: 0 0 260px;
-    }
-}
-
 @media (max-width: 640px) {
     .adults-diseases__accordion {
         grid-template-columns: 1fr;
@@ -863,8 +604,5 @@ const tratamientos = [
         aspect-ratio: 16/10;
     }
 
-    .adults-treatments__body {
-        padding: 1.25rem;
-    }
 }
 </style>

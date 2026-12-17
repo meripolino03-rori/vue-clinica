@@ -54,53 +54,11 @@
         </section>
 
         <!-- 2. TRATAMIENTOS -->
-        <section class="tratamientos">
-            <div class="container">
-                <div class="trat__header">
-                    <div>
-                        <span class="quienes__tag quienes__tag--light">
-                            <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon" />
-                            Soluciones
-                        </span>
-                        <h2>Tratamientos para niños</h2>
-                        <p>Cómo solucionamos cada problema de forma segura y sin dolor.</p>
-                    </div>
-                    <div class="trat__arrows">
-                        <button class="trat__arrow" @click="scrollTrat(-1)">‹</button>
-                        <button class="trat__arrow" @click="scrollTrat(1)">›</button>
-                    </div>
-                </div>
-
-                <div class="trat__track" ref="tratTrack">
-                    <div class="trat__card" v-for="(t, i) in tratamientos" :key="t.titulo"
-                        :class="{ 'trat__card--open': tratActivo === i }">
-                        <!-- Texto: siempre visible -->
-                        <div class="trat__body">
-
-                            <!-- Badge dispara el toggle -->
-                            <span class="trat__badge" @click="toggleTrat(i)">
-                                {{ t.categoria || 'Tratamiento' }}
-                            </span>
-
-                            <h3>{{ t.titulo }}</h3>
-                            <p class="trat__desc">{{ t.desc }}</p>
-                        </div>
-
-                        <!-- Imagen: flota POR ENCIMA del texto con position absolute -->
-                        <transition name="img-cover">
-                            <div class="trat__img-wrap" v-if="tratActivo === i" @click="toggleTrat(i)">
-                                <img :src="t.imagen" :alt="t.titulo" loading="lazy" />
-                                <div class="trat__img-overlay">
-                                    <span class="trat__img-titulo">{{ t.titulo }}</span>
-                                    <span class="trat__img-close">✕ Cerrar</span>
-                                </div>
-                            </div>
-                        </transition>
-
-                    </div>
-                </div>
-            </div>
-        </section>
+        <TratamientosCarrusel
+            titulo="Tratamientos para niños"
+            subtitulo="Cómo solucionamos cada problema de forma segura y sin dolor."
+            :items="tratamientos"
+        />
 
         <!-- CTA -->
         <section class="cta-inf">
@@ -120,15 +78,11 @@
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
+import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para mi hijo/a.')
-const tratTrack = ref(null)
 const enfActivo = ref(null)
-const tratActivo = ref(null)
 
-function scrollTrat(dir) {
-    tratTrack.value?.scrollBy({ left: dir * 300, behavior: 'smooth' })
-}
 
 // Tarjetas ya abiertas: su "+" pasa de verde a blanco
 const vistos = ref(new Set())
@@ -138,14 +92,7 @@ function toggleEnf(i) {
     enfActivo.value = enfActivo.value === i ? null : i
 }
 
-function toggleTrat(i) {
-    tratActivo.value = tratActivo.value === i ? null : i
-}
 
-function abrirWA(titulo) {
-    const msg = `Hola, me interesa el tratamiento: ${titulo} para mi hijo.`
-    window.open(`${waLink(msg)}`, '_blank')
-}
 
 const enfermedades = [
     {
@@ -532,227 +479,6 @@ const tratamientos = [
     outline-offset: 3px;
 }
 
-/* ============================================================
-   2. TRATAMIENTOS
-============================================================ */
-.tratamientos {
-    background: linear-gradient(135deg, #134e86 0%, #1c5f9e 100%);
-    padding: 5rem 0;
-    overflow: hidden;
-}
-
-.trat__header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-bottom: 2rem;
-}
-
-.trat__header h2 {
-    font-weight: 900;
-    color: #fff;
-    letter-spacing: -0.5px;
-    font-size: var(--text-section-title);
-    margin-bottom: 0.25rem;
-}
-
-.trat__header p {
-    color: rgba(255, 255, 255, 0.75);
-    font-size: var(--text-body);
-}
-
-.trat__arrows {
-    display: flex;
-    gap: 0.5rem;
-    flex-shrink: 0;
-}
-
-.trat__arrow {
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    border: 1.5px solid rgba(255, 255, 255, 0.35);
-    background: transparent;
-    color: #fff;
-    font-size: 1.3rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
-    line-height: 1;
-}
-
-.trat__arrow:hover {
-    background: #80e89b;
-    border-color: #80e89b;
-    color: #134e86;
-}
-
-/* ── Track ── */
-.trat__track {
-    display: flex;
-    gap: 1.5rem;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
-    padding-bottom: 0.5rem;
-    align-items: flex-start;
-}
-
-.trat__track::-webkit-scrollbar {
-    display: none;
-}
-
-.trat__card {
-  flex: 0 0 280px;
-  scroll-snap-align: start;
-  background: #fff;
-  border-radius: 20px;
-  overflow: hidden;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  height: 320px;             /* ← altura fija igual para todas */
-  transition: box-shadow 0.3s ease;
-}
-
-.trat__card--open {
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.22);
-}
-
-.trat__img-wrap {
-  position: absolute;
-  inset: 0;
-  z-index: 10;
-  cursor: pointer;
-}
-
-.trat__img-wrap img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.trat__img-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(19, 78, 134, 0.92) 0%,
-    rgba(19, 78, 134, 0.3) 50%,
-    transparent 100%
-  );
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  padding: 1.25rem;
-  gap: 0.5rem;
-}
-
-.trat__img-titulo {
-  font-weight: 900;
-  color: #fff;
-  font-size: var(--text-card-title);
-  line-height: 1.2;
-}
-
-.trat__img-close {
-  display: inline-flex;
-  align-items: center;
-  background: rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(6px);
-  color: #fff;
-  font-size: var(--text-small);
-  font-weight: 700;
-  padding: 0.35rem 0.85rem;
-  border-radius: 999px;
-  width: fit-content;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  transition: background 0.2s;
-}
-
-.trat__img-close:hover {
-  background: rgba(255, 255, 255, 0.35);
-}
-
-/* ── Badge: ahora es clickeable ── */
-.trat__badge {
-  display: inline-flex;
-  width: fit-content;
-  background: #d5f2dd;
-  color: #1a8a4a;
-  font-weight: 700;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
-  font-size: var(--text-badge);
-  cursor: pointer;           /* ← indica que es clickeable */
-  transition: all 0.2s;
-  user-select: none;
-}
-
-.trat__badge:hover {
-  background: #80e89b;
-  color: #134e86;
-  transform: scale(1.05);
-}
-
-/* ── Transición: la imagen aparece con fade+scale ── */
-.img-cover-enter-active,
-.img-cover-leave-active {
-  transition: all 0.35s ease;
-}
-
-.img-cover-enter-from,
-.img-cover-leave-to {
-  opacity: 0;
-  transform: scale(0.95);
-}
-
-.img-cover-enter-to,
-.img-cover-leave-from {
-  opacity: 1;
-  transform: scale(1);
-}
-
-/* ── Texto body sin cambios ── */
-.trat__body {
-  width: 100%;
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  flex: 1;
-  overflow: hidden;          /* ← evita que texto largo rompa el tamaño */
-}
-
-.trat__body h3 {
-  font-weight: 900;
-  color: #134e86;
-  font-size: var(--text-card-title);
-  line-height: 1.25;
-}
-
-.trat__desc {
-  color: #6B7280;
-  font-size: var(--text-body);
-  line-height: 1.65;
-  display: -webkit-box;
-  overflow: hidden;
-}
-
-/* ── Detalle expandible ── */
-.trat__detalle {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    padding-top: 0.85rem;
-    border-top: 1.5px solid #EEF6FF;
-    animation: fadeInUp 0.3s ease;
-}
-
 @keyframes fadeInUp {
     from {
         opacity: 0;
@@ -763,76 +489,6 @@ const tratamientos = [
         opacity: 1;
         transform: translateY(0);
     }
-}
-
-.trat__detalle-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 0.4rem;
-}
-
-.trat__detalle-list li {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    font-size: var(--text-body);
-    color: #374151;
-    font-weight: 500;
-}
-
-.trat__detalle-list li i {
-    color: #80e89b;
-    font-size: 0.9rem;
-    flex-shrink: 0;
-}
-
-.trat__btn-wa {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    background: #15803d;
-    color: #fff;
-    font-weight: 800;
-    padding: 0.6rem 1.25rem;
-    border-radius: 999px;
-    border: none;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: var(--text-small);
-    transition: all 0.2s;
-    width: fit-content;
-}
-
-.trat__btn-wa:hover {
-    background: #116a32;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
-}
-
-/* ── Botón toggle ── */
-.trat__btn-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    background: transparent;
-    border: 1.5px solid #BFE9FF;
-    color: #134e86;
-    font-weight: 700;
-    padding: 0.45rem 1rem;
-    border-radius: 999px;
-    cursor: pointer;
-    font-family: inherit;
-    font-size: var(--text-small);
-    transition: all 0.2s;
-    width: fit-content;
-    margin-top: 0.25rem;
-}
-
-.trat__btn-toggle:hover {
-    background: #134e86;
-    border-color: #134e86;
-    color: #fff;
 }
 
 /* ============================================================
@@ -923,18 +579,6 @@ const tratamientos = [
     }
 }
 
-@media (max-width: 768px) {
-    .trat__header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 1rem;
-    }
-
-    .trat__card {
-        flex: 0 0 260px;
-    }
-}
-
 @media (max-width: 640px) {
     .enf__accordion {
         grid-template-columns: 1fr;
@@ -944,8 +588,5 @@ const tratamientos = [
         aspect-ratio: 16/10;
     }
 
-    .trat__body {
-        padding: 1.25rem;
-    }
 }
 </style>
