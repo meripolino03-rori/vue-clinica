@@ -57,11 +57,6 @@
             </div>
           </div>
 
-          <div class="hp__bubble-wrap hp-depth" style="--depth: 46">
-            <a :href="whatsappUrl" target="_blank" rel="noopener" class="hp__bubble hp__float2">
-              ¡Hola!<br /><span>¿Agendamos tu cita?</span>
-            </a>
-          </div>
 
           <svg class="hp__spark hp__spark--1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#86EFAC" /></svg>
           <svg class="hp__spark hp__spark--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFE68A" /></svg>
@@ -116,12 +111,6 @@
         <p class="hp__counter-label">sonrisas cuidadas<br />en Huánuco</p>
       </div>
 
-      <nav class="hp__tags hp-in" style="--d: 0.85s" aria-label="Especialidades">
-        <template v-for="(t, i) in especialidades" :key="t.texto">
-          <span v-if="i" class="hp__tags-sep" aria-hidden="true">/</span>
-          <RouterLink :to="t.to">{{ t.texto }}</RouterLink>
-        </template>
-      </nav>
 
       <!-- Indicador de scroll -->
       <div class="hp__scroll hp-in" style="--d: 0.95s">
@@ -148,12 +137,6 @@ const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 // Posiciones de los dientes de fondo (ver CSS .hp__tooth--N)
 const dientesFondo = [1, 2, 3, 4, 5].map(n => ({ cls: `hp__tooth--${n}` }))
 
-const especialidades = [
-  { texto: 'NIÑOS', to: '/servicios/infantil' },
-  { texto: 'ADULTOS', to: '/servicios/adultos' },
-  { texto: 'ORTODONCIA', to: '/servicios/adultos#tratamientos' },
-  { texto: 'IMPLANTES', to: '/servicios/adultos#tratamientos' },
-]
 
 // ⚠️ Pon aquí el número real de pacientes atendidos
 const SONRISAS = 1500
@@ -237,7 +220,7 @@ onUnmounted(() => {
   margin-top: calc(-1 * var(--navbar-height));
   padding-top: var(--navbar-height);
   /* Tamaño de la mascota según el alto de la pantalla (todo el escenario escala con él) */
-  --m: clamp(170px, calc(36vh - 40px), 380px);
+  --m: clamp(200px, calc(43vh - 40px), 450px);
   color: #fff;
   background: radial-gradient(120% 90% at 50% 12%, #2C6CB5 0%, #19538F 45%, #0D3563 100%);
   isolation: isolate;
@@ -414,31 +397,6 @@ onUnmounted(() => {
 .hp-depth {
   translate: calc(var(--x) * var(--depth) * 1px) calc(var(--y) * var(--depth) * 0.75px);
 }
-
-.hp__bubble-wrap {
-  position: absolute;
-  /* el globo termina justo antes de la cabeza de la mascota */
-  left: calc(var(--m) * 0.2 - 175px);
-  top: 0;
-}
-
-.hp__bubble {
-  display: block;
-  padding: 14px 20px;
-  border-radius: 22px 22px 6px 22px;
-  background: #fff;
-  color: #0B2E5C;
-  font-size: 1.06rem;
-  font-weight: 800;
-  line-height: 1.3;
-  text-align: left;
-  text-decoration: none;
-  box-shadow: 0 14px 30px rgba(8, 40, 90, 0.25);
-  transition: box-shadow 0.25s ease;
-}
-
-.hp__bubble span { font-weight: 600; font-size: 0.94rem; color: #33557F; }
-.hp__bubble:hover { box-shadow: 0 18px 36px rgba(8, 40, 90, 0.35); color: #0B2E5C; }
 
 .hp__spark {
   position: absolute;
@@ -654,30 +612,6 @@ onUnmounted(() => {
   color: #D6E8FF;
 }
 
-.hp__tags {
-  margin: 0;
-  padding-top: 2.2vh;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 0.35rem 0.75rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #D6E8FF;
-}
-
-.hp__tags a {
-  color: #D6E8FF;
-  text-decoration: none;
-  padding: 0.25rem 0.1rem;
-  border-bottom: 1.5px solid transparent;
-  transition: color 0.2s ease, border-color 0.2s ease;
-}
-
-.hp__tags a:hover { color: #86EFAC; border-color: currentColor; }
-.hp__tags-sep { opacity: 0.6; }
 
 .hp__scroll {
   position: absolute;
@@ -754,7 +688,7 @@ onUnmounted(() => {
 
 /* Tablet: las tarjetas pasan debajo de la mascota */
 @media (max-width: 1100px) {
-  .hp { min-height: auto; --m: 300px; }
+  .hp { min-height: auto; --m: 340px; }
   .hp__inner { min-height: auto; padding-top: 2.25rem; padding-bottom: 2.5rem; }
   .hp__stage {
     height: auto;
@@ -785,12 +719,9 @@ onUnmounted(() => {
   .hp__eyebrow { font-size: 0.72rem; letter-spacing: 0.1em; }
   .hp__lead { font-size: 1.05rem; }
 
-  .hp { --m: 200px; }
+  .hp { --m: 250px; }
   .hp__stage { margin-top: 1.75rem; }
   .hp__card-text { white-space: normal; }
-  .hp__bubble-wrap { left: -6px; top: 0; }
-  .hp__bubble { font-size: 0.9rem; padding: 10px 14px; }
-  .hp__bubble span { font-size: 0.8rem; }
   .hp__spark--1 { width: 24px; height: 24px; }
 
   .hp__card-wrap { width: 100%; }
@@ -805,6 +736,5 @@ onUnmounted(() => {
 
   .hp__team { font-size: 1.05rem; margin-top: 1.25rem; }
   .hp__counter-num { font-size: 2.75rem; }
-  .hp__tags { font-size: 0.7rem; letter-spacing: 0.08em; gap: 0.25rem 0.5rem; }
 }
 </style>
