@@ -218,7 +218,7 @@ function enviarFormulario() {
 }
 
 .hero-ct__content {
-  max-width: 760px;
+  max-width: 1200px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -246,7 +246,12 @@ function enviarFormulario() {
   font-size: var(--text-hero-title);
 }
 
+@media (min-width: 1100px) {
+  .hero-ct__content h1 { white-space: nowrap; }
+}
+
 .hero-ct__content p {
+  max-width: 700px;
   color: rgba(255, 255, 255, 0.78);
   line-height: 1.8;
   font-size: var(--text-body-lg);
@@ -356,7 +361,7 @@ function enviarFormulario() {
 
 .formulario__content h2 {
   font-weight: 900;
-  color: #fff;
+  color: #80e89b;
   line-height: 1.15;
   margin-bottom: 0.6rem;
   letter-spacing: -0.5px;

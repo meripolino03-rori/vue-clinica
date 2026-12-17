@@ -1,7 +1,9 @@
 <template>
   <section :id="seccionId" class="tc">
-    <!-- Burbujas que suben -->
-    <span v-for="n in 7" :key="'b' + n" class="tc__bubble" :class="'tc__bubble--' + n" aria-hidden="true"></span>
+    <!-- Dientes de fondo -->
+    <svg v-for="n in 6" :key="'d' + n" class="tc__tooth" :class="'tc__tooth--' + n" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
+    </svg>
 
     <div class="container tc__container">
       <div class="tc__header">
@@ -68,18 +70,8 @@
         </article>
       </div>
 
-      <div class="tc__progress" aria-hidden="true">
-        <span class="tc__progress-bar" :style="{ width: progreso + '%' }"></span>
-      </div>
     </div>
 
-    <!-- Olas al pie de la sección -->
-    <svg class="tc__sea tc__sea--back" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 60 C 240 10 480 110 720 60 S 1200 10 1440 60 S 1920 110 2160 60 S 2640 10 2880 60 V120 H0 Z" />
-    </svg>
-    <svg class="tc__sea tc__sea--front" viewBox="0 0 2880 120" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 70 C 240 110 480 30 720 70 S 1200 110 1440 70 S 1920 30 2160 70 S 2640 110 2880 70 V120 H0 Z" />
-    </svg>
   </section>
 </template>
 
@@ -95,7 +87,6 @@ defineProps({
 
 const track = ref(null)
 const abierto = ref(null)
-const progreso = ref(0)
 const alInicio = ref(true)
 const alFinal = ref(false)
 const arrastrando = ref(false)
@@ -118,8 +109,6 @@ function actualizar() {
   const x = el.scrollLeft
   alInicio.value = x <= 4
   alFinal.value = x >= max - 4
-  const visible = el.clientWidth / el.scrollWidth
-  progreso.value = max <= 0 ? 100 : Math.round((visible + (1 - visible) * (x / max)) * 100)
 }
 
 function mover(dir) {
@@ -170,10 +159,8 @@ onUnmounted(() => {
 .tc {
   position: relative;
   overflow: hidden;
-  padding: 5rem 0 7.5rem;
-  background:
-    radial-gradient(ellipse 50% 60% at 10% 0%, rgba(142, 197, 255, 0.25), transparent 70%),
-    linear-gradient(160deg, #0f4275 0%, #134e86 45%, #1c64a8 100%);
+  padding: 5rem 0;
+  background: #134e86;
 }
 
 .tc__container { position: relative; z-index: 2; }
@@ -209,7 +196,7 @@ onUnmounted(() => {
 
 .tc__header h2 {
   font-weight: 900;
-  color: #fff;
+  color: #80e89b;
   letter-spacing: -0.5px;
   font-size: var(--text-section-title);
   margin-bottom: 0.3rem;
@@ -326,11 +313,11 @@ onUnmounted(() => {
   font-size: 2.1rem;
   font-weight: 900;
   line-height: 1;
-  color: #e6f2ff;
-  transition: color 0.3s;
+  color: #8ec5ff;
+  transition: color 0.3s, transform 0.3s;
 }
 
-.tc__card:hover .tc__num { color: #8ec5ff; }
+.tc__card:hover .tc__num { color: #5aa8f5; transform: scale(1.08); }
 
 .tc__body h3 {
   font-weight: 900;
@@ -429,7 +416,7 @@ onUnmounted(() => {
 .tc__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(13, 53, 96, 0.95) 0%, rgba(19, 78, 134, 0.55) 55%, rgba(19, 78, 134, 0.1) 100%);
+  background: linear-gradient(to top, rgba(10, 42, 77, 0.97) 0%, rgba(13, 53, 96, 0.9) 45%, rgba(19, 78, 134, 0.55) 75%, rgba(19, 78, 134, 0.25) 100%);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
@@ -441,6 +428,9 @@ onUnmounted(() => {
 }
 
 .tc__card--open .tc__overlay { opacity: 1; transform: translateY(0); }
+
+.tc__overlay-titulo,
+.tc__detalles li { text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); }
 
 .tc__overlay-titulo {
   font-weight: 900;
@@ -462,7 +452,7 @@ onUnmounted(() => {
   display: flex;
   gap: 0.45rem;
   align-items: flex-start;
-  color: rgba(255, 255, 255, 0.92);
+  color: #fff;
   font-size: 0.85rem;
   line-height: 1.4;
 }
@@ -483,73 +473,36 @@ onUnmounted(() => {
   border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-/* ── Barra de avance ── */
-.tc__progress {
-  height: 4px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.15);
-  margin-top: 1.25rem;
-  overflow: hidden;
-}
-
-.tc__progress-bar {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: #80e89b;
-  transition: width 0.3s ease;
-}
-
-/* ── Mar al pie ── */
-.tc__sea {
+/* ── Dientes de fondo ── */
+.tc__tooth {
   position: absolute;
-  left: 0;
-  bottom: -1px;
-  width: 200%;
-  height: 90px;
   z-index: 1;
-  animation: tc-mar 18s linear infinite;
-}
-
-.tc__sea--back { fill: rgba(142, 197, 255, 0.18); height: 110px; animation-duration: 26s; animation-direction: reverse; }
-.tc__sea--front { fill: rgba(128, 232, 155, 0.16); }
-
-@keyframes tc-mar {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* ── Burbujas ── */
-.tc__bubble {
-  position: absolute;
-  bottom: -40px;
-  z-index: 1;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
-  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0.05) 60%);
-  animation: tc-burbuja linear infinite;
+  fill: rgba(142, 197, 255, 0.06);
+  stroke: rgba(170, 215, 255, 0.35);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(142, 197, 255, 0.35));
+  animation: tc-diente var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
   pointer-events: none;
 }
 
-.tc__bubble--1 { left: 6%;  width: 14px; height: 14px; animation-duration: 11s; }
-.tc__bubble--2 { left: 18%; width: 22px; height: 22px; animation-duration: 15s; animation-delay: -4s; }
-.tc__bubble--3 { left: 34%; width: 10px; height: 10px; animation-duration: 9s;  animation-delay: -2s; }
-.tc__bubble--4 { left: 52%; width: 18px; height: 18px; animation-duration: 13s; animation-delay: -7s; }
-.tc__bubble--5 { left: 68%; width: 12px; height: 12px; animation-duration: 10s; animation-delay: -5s; }
-.tc__bubble--6 { left: 82%; width: 24px; height: 24px; animation-duration: 16s; animation-delay: -9s; }
-.tc__bubble--7 { left: 94%; width: 9px;  height: 9px;  animation-duration: 8s;  animation-delay: -3s; }
+.tc__tooth--1 { left: 26%;  top: 5%;  width: 64px;  height: 64px;  rotate: -12deg; --dur: 9s; }
+.tc__tooth--2 { right: 30%; top: 6%;  width: 40px;  height: 40px;  rotate: 14deg;  --dur: 11s; --delay: -3s; opacity: 0.7; }
+.tc__tooth--3 { right: 4%;  top: 4%;  width: 96px;  height: 96px;  rotate: 10deg;  --dur: 12s; --delay: -5s; }
+.tc__tooth--4 { left: 42%;  top: 12%; width: 30px;  height: 30px;  rotate: -18deg; --dur: 8s;  --delay: -2s; opacity: 0.6; }
+.tc__tooth--5 { left: 1.5%; bottom: 6%; width: 46px; height: 46px; rotate: 16deg;  --dur: 10s; --delay: -6s; opacity: 0.8; }
+.tc__tooth--6 { right: 2%;  bottom: 5%; width: 58px; height: 58px; rotate: -8deg;  --dur: 13s; --delay: -4s; }
 
-@keyframes tc-burbuja {
-  0%   { transform: translate(0, 0); opacity: 0; }
-  10%  { opacity: 1; }
-  50%  { transform: translate(14px, -50vh); }
-  90%  { opacity: 0.8; }
-  100% { transform: translate(-8px, -105vh); opacity: 0; }
+@keyframes tc-diente {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-14px); }
 }
 
 /* ── Responsive ── */
 @media (max-width: 768px) {
-  .tc { padding: 4rem 0 6rem; }
+  .tc { padding: 4rem 0; }
+  .tc__tooth--2, .tc__tooth--4, .tc__tooth--5 { display: none; }
+  .tc__tooth--3 { width: 56px; height: 56px; }
   .tc__header { flex-direction: column; align-items: flex-start; }
   .tc__arrows { display: none; }
   .tc__card { flex-basis: 82%; }
@@ -557,8 +510,7 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tc__sea, .tc__wave, .tc__bubble { animation: none; }
-  .tc__bubble { display: none; }
+  .tc__wave, .tc__tooth { animation: none; }
   .tc__liquid, .tc__liquid img, .tc__overlay, .tc__card { transition: none; }
 }
 </style>
