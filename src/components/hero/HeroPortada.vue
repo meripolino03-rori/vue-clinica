@@ -12,11 +12,19 @@
     <div class="hp__blob hp__blob--green" aria-hidden="true"></div>
     <div class="hp__blob hp__blob--blue" aria-hidden="true"></div>
 
+    <!-- Dientecitos de fondo -->
+    <div class="hp__teeth" aria-hidden="true">
+      <svg v-for="d in dientesFondo" :key="d.cls" :class="['hp__tooth', d.cls]" viewBox="0 0 24 24">
+        <path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" />
+      </svg>
+    </div>
+
     <div class="hp__inner">
       <p class="hp__eyebrow hp-in" style="--d: 0.05s">ODONTOLOGÍA PARA NIÑOS Y ADULTOS • HUÁNUCO</p>
 
       <h1 id="hp-title" class="hp__title hp-in" style="--d: 0.15s">
-        Tu sonrisa lo dice todo.<br />Nosotros la cuidamos.
+        Tu sonrisa lo dice todo.<br />Nosotros la
+        <span class="hp__mark">cuidamos<svg class="hp__mark-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16C70 6 170 4 296 14" /></svg></span>.
       </h1>
 
       <p class="hp__lead hp-in" style="--d: 0.3s">
@@ -61,27 +69,37 @@
 
         <!-- Tarjeta niños -->
         <div class="hp__card-wrap hp__card-wrap--kids hp-depth" style="--depth: 46">
-          <RouterLink to="/servicios/infantil" class="hp__card hp__card--light hp__float">
+          <svg class="hp__rays hp__rays--kids" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#FFD95A" stroke-width="3.2" stroke-linecap="round"><path d="M20 4v9" /><path d="M6 12l6 6" /><path d="M34 12l-6 6" /></g></svg>
+          <RouterLink to="/servicios/infantil" class="hp__card hp__float">
             <span class="hp__card-icon hp__card-icon--yellow" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M8 14c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2" /><circle cx="9" cy="10" r=".8" fill="#0B2E5C" /><circle cx="15" cy="10" r=".8" fill="#0B2E5C" /></svg>
+              <svg width="42" height="42" viewBox="0 0 32 32" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="16" cy="17" r="10" fill="#FFE9A8" />
+                <path d="M6.5 15c1-6 6-8.5 10.5-8 3.5.3 6.7 2.6 8 6.5-2.6-1.6-5.4-2-8-1.4-2.6.6-4.6.4-6-1.2-1 1.9-2.4 3.2-4.5 4.1z" fill="#6B3E1E" stroke="#0B2E5C" />
+                <circle cx="12.4" cy="17.4" r="1.1" fill="#0B2E5C" stroke="none" />
+                <circle cx="19.6" cy="17.4" r="1.1" fill="#0B2E5C" stroke="none" />
+                <path d="M11.8 21c1.1 1.6 2.6 2.3 4.2 2.3s3.1-.7 4.2-2.3" />
+              </svg>
             </span>
             <span class="hp__card-text">
               <strong>Para los peques</strong>
               <span>Odontopediatría sin miedo</span>
             </span>
+            <span class="hp__card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
           </RouterLink>
         </div>
 
         <!-- Tarjeta adultos -->
         <div class="hp__card-wrap hp__card-wrap--adults hp-depth" style="--depth: 38">
-          <RouterLink to="/servicios/adultos" class="hp__card hp__card--dark hp__float2">
-            <span class="hp__card-icon hp__card-icon--light" aria-hidden="true">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M7.8 10.2c.5-.9 1.9-.9 2.4 0M13.8 10.2c.5-.9 1.9-.9 2.4 0" /><path d="M7.5 13.2h9c0 2.6-2 4.3-4.5 4.3s-4.5-1.7-4.5-4.3z" fill="#0B2E5C" /></svg>
+          <svg class="hp__rays hp__rays--adults" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#5EE1F5" stroke-width="3.2" stroke-linecap="round"><path d="M20 4v9" /><path d="M6 12l6 6" /><path d="M34 12l-6 6" /></g></svg>
+          <RouterLink to="/servicios/adultos" class="hp__card hp__float2">
+            <span class="hp__card-icon hp__card-icon--blue" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" /></svg>
             </span>
             <span class="hp__card-text">
               <strong>Para adultos</strong>
-              <span>Estética, ortodoncia e implantes</span>
+              <span>Estética, ortodoncia<br />e implantes</span>
             </span>
+            <span class="hp__card-go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg></span>
           </RouterLink>
         </div>
 
@@ -126,6 +144,9 @@ import { waLink } from '@/config/site.js'
 import { trackEvent } from '@/composables/useConsent.js'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
+
+// Posiciones de los dientes de fondo (ver CSS .hp__tooth--N)
+const dientesFondo = [1, 2, 3, 4, 5].map(n => ({ cls: `hp__tooth--${n}` }))
 
 const especialidades = [
   { texto: 'NIÑOS', to: '/servicios/infantil' },
@@ -433,55 +454,146 @@ onUnmounted(() => {
 .hp__card-wrap--adults { left: calc(50% + var(--m) * 0.55); }
 
 .hp__card {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 16px;
-  padding: 18px 26px 18px 18px;
-  border-radius: 22px;
+  padding: 16px 16px 16px 16px;
+  border-radius: 26px;
   text-align: left;
   text-decoration: none;
+  color: #0B2E5C;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(232, 243, 255, 0.9));
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow:
+    0 20px 40px rgba(8, 40, 90, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: box-shadow 0.3s ease, background 0.3s ease;
 }
 
-.hp__card--light {
-  background: rgba(255, 255, 255, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow: 0 20px 40px rgba(8, 40, 90, 0.25);
+.hp__card:hover {
   color: #0B2E5C;
+  background: #fff;
+  box-shadow: 0 26px 52px rgba(8, 40, 90, 0.36), 0 0 0 4px rgba(134, 239, 172, 0.35);
 }
-
-.hp__card--dark {
-  background: rgba(11, 46, 92, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 20px 40px rgba(8, 40, 90, 0.3);
-  color: #fff;
-}
-
-.hp__card--light:hover { background: rgba(255, 255, 255, 0.95); box-shadow: 0 26px 48px rgba(8, 40, 90, 0.32); color: #0B2E5C; }
-.hp__card--dark:hover { background: rgba(11, 46, 92, 0.72); box-shadow: 0 26px 48px rgba(8, 40, 90, 0.4); color: #fff; }
 
 .hp__card-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 52px;
-  height: 52px;
+  width: 56px;
+  height: 56px;
   border-radius: 50%;
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
 
 .hp__card:hover .hp__card-icon { transform: rotate(-8deg) scale(1.06); }
-.hp__card-icon--yellow { background: #FFD95A; }
-.hp__card-icon--light { background: #E9F3FF; }
+.hp__card-icon--yellow { background: #FFD95A; box-shadow: 0 6px 14px rgba(255, 196, 0, 0.35); }
+.hp__card-icon--blue { background: linear-gradient(145deg, #2F7FD8, #134e86); box-shadow: 0 6px 14px rgba(19, 78, 134, 0.35); }
 
 .hp__card-text { display: flex; flex-direction: column; gap: 2px; white-space: nowrap; }
-.hp__card-text strong { font-size: 1.25rem; font-weight: 800; }
-.hp__card-text span { font-size: 0.94rem; }
-.hp__card--light .hp__card-text span { color: #33557F; }
-.hp__card--dark .hp__card-text span { color: #D6E8FF; }
+.hp__card-text strong { font-size: 1.25rem; font-weight: 900; color: #0B2E5C; }
+.hp__card-text span { font-size: 0.94rem; color: #33557F; line-height: 1.3; }
+
+/* Botón de flecha */
+.hp__card-go {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-left: 6px;
+  border-radius: 50%;
+  background: #134e86;
+  flex-shrink: 0;
+  box-shadow: 0 6px 14px rgba(19, 78, 134, 0.35);
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.hp__card:hover .hp__card-go { background: #0B2E5C; transform: translateX(4px); }
+
+/* Destellos junto a las tarjetas */
+.hp__rays {
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  top: -30px;
+  animation: hp-rayos 2.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.hp__rays--kids { left: -14px; transform: rotate(-30deg); }
+.hp__rays--adults { right: -14px; transform: rotate(30deg); animation-delay: 1.4s; }
+
+@keyframes hp-rayos {
+  0%, 100% { opacity: 0.55; scale: 0.9; }
+  50% { opacity: 1; scale: 1.08; }
+}
+
+/* Subrayado verde en "cuidamos" */
+.hp__mark {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.hp__mark-line {
+  position: absolute;
+  left: -2%;
+  right: -4%;
+  width: 106%;
+  bottom: -0.16em;
+  height: 0.28em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.hp__mark-line path {
+  fill: none;
+  stroke: #4ADE80;
+  stroke-width: 6;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.55));
+  stroke-dasharray: 320;
+  stroke-dashoffset: 320;
+  animation: hp-trazo 1.1s cubic-bezier(0.65, 0, 0.35, 1) 1s forwards;
+}
+
+@keyframes hp-trazo { to { stroke-dashoffset: 0; } }
+
+/* Dientecitos de fondo */
+.hp__teeth {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.hp__tooth {
+  position: absolute;
+  fill: rgba(142, 197, 255, 0.06);
+  stroke: rgba(170, 215, 255, 0.4);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 8px rgba(142, 197, 255, 0.45));
+  translate: calc(var(--x) * var(--dz) * 1px) calc(var(--y) * var(--dz) * 1px);
+  animation: hp-diente var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.hp__tooth--1 { --dz: -20; --dur: 9s;  left: 15%;  top: 16%; width: 78px;  height: 78px; rotate: -12deg; }
+.hp__tooth--2 { --dz: -34; --dur: 11s; right: 9%;  top: 19%; width: 112px; height: 112px; rotate: 10deg; --delay: -3s; }
+.hp__tooth--3 { --dz: -14; --dur: 8s;  right: 16%; top: 37%; width: 50px;  height: 50px; rotate: -6deg; --delay: -5s; opacity: 0.8; }
+.hp__tooth--4 { --dz: -26; --dur: 10s; left: 8%;   top: 58%; width: 44px;  height: 44px; rotate: 14deg; --delay: -2s; opacity: 0.7; }
+.hp__tooth--5 { --dz: -18; --dur: 12s; right: 24%; top: 8%;  width: 36px;  height: 36px; rotate: -18deg; --delay: -6s; opacity: 0.6; }
+
+@keyframes hp-diente {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-14px); }
+}
 
 /* ============================================================
    CTA, CONTADOR, ETIQUETAS, SCROLL
@@ -625,7 +737,9 @@ onUnmounted(() => {
 @media (prefers-reduced-motion: reduce) {
   .hp-in { animation: none; opacity: 1; translate: none; }
   .hp__float, .hp__float2, .hp__orbit, .hp__scroll-ring, .hp__dot,
-  .hp__spark, .hp__scroll-btn svg { animation: none; }
+  .hp__spark, .hp__scroll-btn svg, .hp__rays, .hp__tooth { animation: none; }
+  .hp__mark-line path { animation: none; stroke-dashoffset: 0; }
+  .hp__tooth { translate: none; }
   .hp__tilt, .hp__title, .hp-depth, .hp__blob { transform: none; translate: none; }
 }
 
@@ -680,7 +794,13 @@ onUnmounted(() => {
   .hp__spark--1 { width: 24px; height: 24px; }
 
   .hp__card-wrap { width: 100%; }
-  .hp__card { padding: 14px 18px 14px 14px; }
+  .hp__card { padding: 12px; gap: 12px; }
+  .hp__card-icon { width: 48px; height: 48px; }
+  .hp__card-go { width: 36px; height: 36px; margin-left: auto; }
+  .hp__rays { display: none; }
+  .hp__tooth--3, .hp__tooth--4, .hp__tooth--5 { display: none; }
+  .hp__tooth--1 { left: 3%; top: 44%; width: 42px; height: 42px; }
+  .hp__tooth--2 { right: 3%; top: 38%; width: 52px; height: 52px; }
   .hp__card-text strong { font-size: 1.1rem; }
 
   .hp__team { font-size: 1.05rem; margin-top: 1.25rem; }
