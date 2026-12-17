@@ -1,5 +1,11 @@
 <template>
-  <header class="navbar" :class="{ 'navbar--scrolled': isScrolled }">
+  <header
+    class="navbar"
+    :class="{
+      'navbar--scrolled': isScrolled,
+      'navbar--transparent': route.path === '/' && !isScrolled && !menuOpen,
+    }"
+  >
     <div class="container navbar__inner">
 
       <RouterLink to="/" class="navbar__logo">
@@ -242,6 +248,12 @@ onUnmounted(() => {
 .navbar__link { transition: color 0.25s ease, transform 0.25s ease; }
 .navbar__link:hover { transform: translateY(-1px); }
 
+/* En el Inicio, sobre la portada: transparente con una línea sutil */
+.navbar--transparent {
+  background: transparent;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
+}
+
 /* Navbar al hacer scroll: un poco más sólido y con sombra */
 .navbar { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
 .navbar--scrolled { background: rgba(19, 78, 134, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -356,6 +368,12 @@ onUnmounted(() => {
 .navbar__burger span.open:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 /* ── RESPONSIVE ── */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .navbar__inner { gap: 1rem; }
+  .navbar__links { gap: 1.1rem; }
+  .navbar__wa { padding: 0.45rem 0.9rem; }
+}
+
 @media (max-width: 768px) {
 
   .navbar__cta    { display: none; }
