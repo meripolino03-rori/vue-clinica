@@ -19,16 +19,25 @@
       <div class="container formulario__inner">
 
         <div class="formulario__content">
-          <span class="formulario__tag">Escríbenos</span>
+          <div class="formulario__top">
+            <span class="formulario__tag">Escríbenos</span>
+            <img :src="dienteOrbita" alt="" class="formulario__diente" width="150" height="100" aria-hidden="true" />
+          </div>
           <h2>¿Tienes alguna consulta?</h2>
           <p>Completa el formulario y te responderemos a la brevedad.</p>
-          <div class="formulario__whatsapp">
-            <i class="bi bi-whatsapp"></i>
-            <div>
-              <h4>Respuesta inmediata</h4>
-              <p>Escríbenos por WhatsApp y te atendemos al instante</p>
+          <div class="formulario__rapido">
+            <div class="rapido__texto">
+              <h4>¿Prefieres otra forma?</h4>
+              <p>Llámanos directamente o abre la ruta para llegar a la clínica.</p>
             </div>
-            <a :href="whatsappUrl" target="_blank" rel="noopener" class="formulario__wa-btn">{{ CTA_TEXTO }}</a>
+            <div class="rapido__btns">
+              <a :href="`tel:${SITE.telefono}`" class="rapido__btn rapido__btn--llamar">
+                <i class="bi bi-telephone-fill" aria-hidden="true"></i> Llamar ahora
+              </a>
+              <a :href="mapsUrl" target="_blank" rel="noopener" class="rapido__btn rapido__btn--ruta">
+                <i class="bi bi-signpost-split-fill" aria-hidden="true"></i> Cómo llegar
+              </a>
+            </div>
           </div>
 
           <ul class="info__items">
@@ -93,19 +102,19 @@
       </div>
     </section>
 
-    <!-- CTA FINAL -->
+    <!-- CTA FINAL: REDES -->
     <section class="cta-final">
       <div class="container cta-final__inner">
         <div>
-          <h2>¿Prefieres hablar directamente?</h2>
-          <p>Llámanos o escríbenos por WhatsApp y te atendemos de inmediato.</p>
+          <h2>Síguenos en redes</h2>
+          <p>Consejos de salud bucal, novedades y sonrisas de nuestros pacientes.</p>
         </div>
         <div class="cta-final__btns">
-          <a :href="`tel:${SITE.telefono}`" class="cta-final__btn cta-final__btn--phone">
-            <i class="bi bi-telephone-fill"></i> Llamar ahora
+          <a :href="SITE.redes.facebook" target="_blank" rel="noopener noreferrer" class="cta-final__btn cta-final__btn--fb">
+            <i class="bi bi-facebook" aria-hidden="true"></i> Facebook
           </a>
-          <a :href="whatsappUrl" target="_blank" rel="noopener" class="cta-final__btn cta-final__btn--wa">
-            <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
+          <a :href="SITE.redes.instagram" target="_blank" rel="noopener noreferrer" class="cta-final__btn cta-final__btn--ig">
+            <i class="bi bi-instagram" aria-hidden="true"></i> Instagram
           </a>
         </div>
       </div>
@@ -116,11 +125,13 @@
 
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
+import dienteOrbita from '@/assets/images/diente-orbita.webp'
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { trackEvent } from '@/composables/useConsent.js'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
+const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Jr. 28 de Julio 844, Huánuco, Perú')
 
 const infoItems = [
   { icono: 'bi bi-geo-alt-fill',   titulo: 'Dirección', lineas: ['Jr. 28 de Julio 844', 'Huánuco, Perú'] },
@@ -274,13 +285,28 @@ function enviarFormulario() {
   flex-direction: column;
   justify-content: center;
   padding: 0.8rem 1.1rem;
-  background: #8ec5ff;
-  border: 1px solid rgba(255, 255, 255, 0.6);
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.15);
   transition: transform 0.25s, box-shadow 0.25s;
   min-width: 0;
 }
+
+.info__item::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 4px;
+  background: #80e89b;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+.info__item:hover::before { transform: scaleY(1); }
 
 .info__item:hover {
   transform: translateY(-4px);
@@ -312,7 +338,7 @@ function enviarFormulario() {
 }
 
 .info__text p {
-  color: #134e86;
+  color: #3d6a96;
   line-height: 1.5;
   font-size: 0.9rem;
   margin: 0;
@@ -379,59 +405,101 @@ function enviarFormulario() {
   font-size: var(--text-body);
 }
 
-.formulario__whatsapp {
+.formulario__top {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem 1rem;
-  background: rgba(255, 255, 255, 0.1);
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+
+.formulario__top .formulario__tag { margin-bottom: 0; }
+
+.formulario__diente {
+  width: 128px;
+  height: auto;
+  margin: -1.25rem 0 -0.75rem;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
+  animation: diente-flota 5s ease-in-out infinite;
+}
+
+@keyframes diente-flota {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .formulario__diente { animation: none; }
+}
+
+.formulario__rapido {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  background: rgba(255, 255, 255, 0.08);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 16px;
   padding: 1.1rem 1.25rem;
-  color: #fff;
 }
 
-.formulario__whatsapp i {
-  font-size: 1.6rem;
-  color: #80e89b;
-  flex-shrink: 0;
-}
-
-.formulario__whatsapp > div { flex: 1 1 200px; }
-
-.formulario__whatsapp h4 {
+.rapido__texto h4 {
   font-weight: 700;
   margin-bottom: 0.15rem;
   color: #fff;
   font-size: var(--text-card-title);
 }
 
-.formulario__whatsapp p {
+.rapido__texto p {
   color: rgba(255, 255, 255, 0.85);
-  line-height: 1.4;
+  line-height: 1.45;
   font-size: var(--text-small);
+  margin: 0;
 }
 
-.formulario__wa-btn {
-  display: block;
-  flex: 1 1 100%;
-  text-align: center;
-  background: #80e89b;
-  color: #134e86;
+.rapido__btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.rapido__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   font-weight: 800;
-  padding: 0.7rem 1.1rem;
+  padding: 0.7rem 1rem;
   border-radius: 999px;
   text-decoration: none;
   white-space: nowrap;
-  flex-shrink: 0;
-  transition: all 0.2s;
+  transition: background 0.2s, color 0.2s, transform 0.2s, box-shadow 0.2s;
   font-size: var(--text-small);
 }
 
-.formulario__wa-btn:hover {
-  background: #6add89;
+.rapido__btn--llamar {
+  background: #fff;
+  color: #134e86;
+}
+
+.rapido__btn--llamar:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
+}
+
+.rapido__btn--ruta {
+  background: transparent;
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.rapido__btn--ruta:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #fff;
   transform: translateY(-2px);
 }
+
+.rapido__btn i { color: #80e89b; }
+.rapido__btn--llamar i { color: #134e86; }
 
 .formulario__form {
   background: rgba(255, 255, 255, 0.08);
@@ -600,26 +668,26 @@ function enviarFormulario() {
   font-size: var(--text-body);
 }
 
-.cta-final__btn--phone {
-  background: rgba(255, 255, 255, 0.4);
-  color: #134e86;
-  border: 2px solid rgba(255, 255, 255, 0.6);
+.cta-final__btn--fb {
+  background: #134e86;
+  color: #fff;
 }
 
-.cta-final__btn--phone:hover {
-  background: rgba(255, 255, 255, 0.6);
+.cta-final__btn--fb:hover {
+  background: #0d3560;
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(19, 78, 134, 0.35);
 }
 
-.cta-final__btn--wa {
-  background: #80e89b;
+.cta-final__btn--ig {
+  background: rgba(255, 255, 255, 0.55);
   color: #134e86;
+  border: 2px solid rgba(255, 255, 255, 0.8);
 }
 
-.cta-final__btn--wa:hover {
-  background: #6add89;
+.cta-final__btn--ig:hover {
+  background: #fff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(128, 232, 155, 0.35);
 }
 
 /* ============================================================
@@ -640,6 +708,6 @@ function enviarFormulario() {
   .form__row             { grid-template-columns: 1fr; }
   .info__items           { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
   .formulario__form      { padding: 1.5rem; }
-  .formulario__whatsapp  { flex-wrap: wrap; }
+  .formulario__diente    { width: 104px; margin: -0.5rem 0 -0.5rem; }
 }
 </style>
