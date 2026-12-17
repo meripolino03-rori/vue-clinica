@@ -270,10 +270,8 @@ function enviarFormulario() {
    DATOS DE CONTACTO (debajo de «Respuesta inmediata»)
 ============================================================ */
 .info__items {
-  flex: 1;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  grid-auto-rows: 1fr;
   gap: 0.85rem;
   margin-top: 1rem;
   list-style: none;
@@ -284,7 +282,7 @@ function enviarFormulario() {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0.8rem 1.1rem;
+  padding: 0.85rem 1.1rem;
   background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
@@ -307,7 +305,7 @@ function enviarFormulario() {
   flex-shrink: 0;
 }
 
-.info__head { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.45rem; }
+.info__head { display: flex; align-items: center; gap: 0.55rem; margin-bottom: 0.3rem; }
 
 .info__text { min-width: 0; }
 
@@ -590,7 +588,7 @@ function enviarFormulario() {
    CTA FINAL
 ============================================================ */
 .cta-final {
-  background: #80e89b;
+  background: #8ec5ff;
   padding: 4rem 0;
 }
 
@@ -603,7 +601,8 @@ function enviarFormulario() {
 
 .cta-final__inner h2 {
   font-weight: 900;
-  color: #134e86;
+  color: #80e89b;
+  text-shadow: 0 2px 0 #134e86, 0 0 1px #134e86;
   margin-bottom: 0.5rem;
   letter-spacing: -0.3px;
   font-size: var(--text-section-title);
@@ -644,12 +643,13 @@ function enviarFormulario() {
 }
 
 .cta-final__btn--ig {
-  background: #fff;
+  background: rgba(255, 255, 255, 0.55);
   color: #134e86;
-  border: 2px solid #fff;
+  border: 2px solid rgba(255, 255, 255, 0.8);
 }
 
 .cta-final__btn--ig:hover {
+  background: #fff;
   transform: translateY(-2px);
   box-shadow: 0 8px 24px rgba(19, 78, 134, 0.2);
 }
