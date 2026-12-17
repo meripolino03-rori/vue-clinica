@@ -11,11 +11,11 @@
                     <h1>Recupera tu sonrisa con <em>confianza</em></h1>
                     <p>Diagnóstico preciso y tratamientos personalizados para cuidar tu salud bucal en cada etapa
                         de tu vida.</p>
-                    <a :href="whatsappUrl" target="_blank" class="adults-hero__btn-primary">
-                        <i class="bi bi-whatsapp"></i> Agendar cita
+                    <a :href="whatsappUrl" target="_blank" rel="noopener" class="adults-hero__btn-primary">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                     </a>
                 </div>
-                <img :src="portadaAdulto" alt="Paciente sonriendo" class="adults-hero__image" />
+                <img :src="portadaAdulto" alt="Primer plano de encías inflamadas, uno de los problemas que tratamos en adultos" fetchpriority="high" class="adults-hero__image" />
             </div>
         </section>
 
@@ -24,7 +24,7 @@
             <div class="adults-container">
                 <div class="adults-diseases__head">
                     <span class="adults-tag">
-                        <img src="@/assets/images/diente-icono.png" alt="Diente" class="adults-tag__icon" />
+                        <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="adults-tag__icon" />
                         Salud Bucal Adulta
                     </span>
                     <h2>Enfermedades y problemas comunes</h2>
@@ -56,7 +56,7 @@
                 <div class="adults-treatments__header">
                     <div>
                         <span class="adults-tag adults-tag--light">
-                            <img src="@/assets/images/diente-icono.png" alt="Diente" class="adults-tag__icon" />
+                            <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="adults-tag__icon" />
                             Soluciones
                         </span>
                         <h2>Tratamientos para adultos</h2>
@@ -101,8 +101,8 @@
                 </div>
                 <h2>¿Listo para recuperar tu sonrisa?</h2>
                 <p>Agenda tu primera consulta hoy y recibe una evaluación completa con nuestro equipo.</p>
-                <a :href="whatsappUrl" target="_blank" class="adults-cta__btn">
-                    <i class="bi bi-whatsapp"></i> Reservar cita ahora
+                <a :href="whatsappUrl" target="_blank" rel="noopener" class="adults-cta__btn">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                 </a>
             </div>
         </section>
@@ -111,14 +111,26 @@
 </template>
 
 <script setup>
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 
-const whatsappUrl = 'https://wa.me/51934423066'
+const whatsappUrl = waLink('Hola, quisiera agendar una cita para adultos.')
 const tratTrack = ref(null)
 const enfActivo = ref(null)
 const tratActivo = ref(null)
 
-const portadaAdulto = new URL('@/assets/images/portada-adulto.png', import.meta.url).href
+// Fotos de enfermedades: coloca tus fotos en src/assets/images/adultos/
+// con estos nombres (caries-adulto, periodontal, sensibilidad, bruxismo-adulto,
+// manchas, perdida-adulto, halitosis) en .jpg/.png/.webp. Mientras falten,
+// se muestra una imagen genérica en vez de una imagen rota.
+const fotosAdultos = import.meta.glob('@/assets/images/adultos/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' })
+const fallbackAdulto = new URL('@/assets/images/consulta-odontologica.webp', import.meta.url).href
+function imgAdulto(nombre) {
+    const hit = Object.entries(fotosAdultos).find(([ruta]) => ruta.split('/').pop().startsWith(nombre + '.'))
+    return hit ? hit[1] : fallbackAdulto
+}
+
+const portadaAdulto = new URL('@/assets/images/portada-adulto.webp', import.meta.url).href
 
 function scrollTrat(dir) {
     tratTrack.value?.scrollBy({ left: dir * 300, behavior: 'smooth' })
@@ -136,37 +148,37 @@ const enfermedades = [
     {
         titulo: 'Caries Dental',
         desc: 'Destrucción progresiva del esmalte por ácidos bacterianos. Si no se trata a tiempo, puede afectar la pulpa dental y causar dolor intenso.',
-        imagen: new URL('@/assets/images/adultos/caries-adulto.jpg', import.meta.url).href,
+        imagen: imgAdulto('caries-adulto'),
     },
     {
         titulo: 'Enfermedad Periodontal',
         desc: 'Inflamación e infección de las encías y el hueso que sostiene los dientes. Es la principal causa de pérdida dental en adultos.',
-        imagen: new URL('@/assets/images/adultos/periodontal.jpg', import.meta.url).href,
+        imagen: imgAdulto('periodontal'),
     },
     {
         titulo: 'Sensibilidad Dental',
         desc: 'Dolor agudo ante estímulos fríos, calientes o dulces, causado por desgaste del esmalte o retracción de encías.',
-        imagen: new URL('@/assets/images/adultos/sensibilidad.jpg', import.meta.url).href,
+        imagen: imgAdulto('sensibilidad'),
     },
     {
         titulo: 'Bruxismo',
         desc: 'Hábito de apretar o rechinar los dientes, frecuentemente relacionado al estrés, que desgasta el esmalte y afecta la mandíbula.',
-        imagen: new URL('@/assets/images/adultos/bruxismo-adulto.jpg', import.meta.url).href,
+        imagen: imgAdulto('bruxismo-adulto'),
     },
     {
         titulo: 'Manchas y Decoloración',
         desc: 'Cambios en el color natural del diente por café, tabaco, vino o el paso del tiempo, afectando la estética de la sonrisa.',
-        imagen: new URL('@/assets/images/adultos/manchas.jpg', import.meta.url).href,
+        imagen: imgAdulto('manchas'),
     },
     {
         titulo: 'Pérdida Dental',
         desc: 'Ausencia de una o más piezas dentales por caries avanzada, trauma o enfermedad periodontal, que afecta masticación y estética.',
-        imagen: new URL('@/assets/images/adultos/perdida-adulto.jpg', import.meta.url).href,
+        imagen: imgAdulto('perdida-adulto'),
     },
     {
         titulo: 'Mal Aliento (Halitosis)',
         desc: 'Olor bucal persistente causado por bacterias, mala higiene, enfermedad de encías o problemas digestivos.',
-        imagen: new URL('@/assets/images/adultos/halitosis.jpg', import.meta.url).href,
+        imagen: imgAdulto('halitosis'),
     },
 ]
 

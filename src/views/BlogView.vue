@@ -353,7 +353,7 @@ function resetFiltros() {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #9CA3AF;
+  color: #6B7280;
 }
 
 .bcard__meta i { font-size: 0.85rem; }

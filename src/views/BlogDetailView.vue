@@ -4,7 +4,7 @@
     <!-- HERO -->
     <section class="detail-hero">
       <div class="detail-hero__img">
-        <img :src="articulo.imagen" :alt="articulo.titulo" />
+        <img loading="lazy" decoding="async" :src="articulo.imagen" :alt="articulo.titulo" />
         <div class="detail-hero__overlay"></div>
       </div>
       <div class="detail-hero__content">
@@ -35,8 +35,8 @@
           <!-- CTA -->
           <div class="detail-cta">
             <p>¿Tienes dudas sobre este tema? Consúltanos sin compromiso.</p>
-            <a :href="whatsappUrl" target="_blank" class="detail-cta__btn">
-              <i class="bi bi-whatsapp"></i> Hablemos por WhatsApp
+            <a :href="whatsappUrl" target="_blank" rel="noopener" class="detail-cta__btn">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
             </a>
           </div>
         </article>
@@ -44,7 +44,7 @@
         <!-- SIDEBAR -->
         <aside class="detail-sidebar">
           <div class="sidebar-autor">
-            <img :src="autorFoto" :alt="articulo.autor" />
+            <img loading="lazy" decoding="async" :src="autorFoto" :alt="articulo.autor" />
             <div>
               <h4>{{ articulo.autor }}</h4>
               <span>Especialista en Clínica San Martín</span>
@@ -74,7 +74,7 @@
                 :to="'/blog/' + r.slug"
                 class="sidebar-rel__item"
               >
-                <img :src="r.imagen" :alt="r.titulo" />
+                <img loading="lazy" decoding="async" :src="r.imagen" :alt="r.titulo" />
                 <div>
                   <p>{{ r.titulo }}</p>
                   <span><i class="bi bi-clock"></i> {{ r.tiempo_lectura }}</span>
@@ -101,11 +101,12 @@
 </template>
 
 <script setup>
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { computed } from 'vue'
 import { useRoute, RouterLink } from 'vue-router'
 import { articulos } from '../data/blog.js'
 
-const whatsappUrl = 'https://wa.me/51934423066'
+const whatsappUrl = waLink('Hola, leí su blog y quisiera agendar una cita.')
 const route = useRoute()
 
 const articulo = computed(() =>
@@ -265,7 +266,7 @@ const relacionados = computed(() => {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: #25D366;
+  background: #15803d;
   color: #fff;
   font-weight: 800;
   padding: 0.85rem 1.75rem;
@@ -275,7 +276,7 @@ const relacionados = computed(() => {
 }
 
 .detail-cta__btn:hover {
-  background: #1da851;
+  background: #116a32;
   transform: translateY(-2px);
 }
 
@@ -398,7 +399,7 @@ const relacionados = computed(() => {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #9CA3AF;
+  color: #6B7280;
 }
 
 /* ===== 404 ===== */

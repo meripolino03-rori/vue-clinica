@@ -21,7 +21,7 @@
           <!-- POLAROID COMPLETA CON IMAGEN Y UBICACIÓN -->
           <div class="photobooth">
             <div class="photobooth__frame photobooth__frame--main">
-              <img src="@/assets/images/clinica.png" alt="Clínica San Martín" />
+              <img src="@/assets/images/clinica.webp" alt="Fachada e interior de la Clínica Dental San Martín de Porres en Huánuco" fetchpriority="high" />
             </div>
 
             <!-- UBICACIÓN DENTRO DEL MARCO POLAROID -->
@@ -41,7 +41,7 @@
 
         <div class="quienes__content">
           <span class="quienes__tag">
-            <img src="@/assets/images/diente-icono.png" alt="Diente" class="custom-icon" />
+            <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon" />
             San Martín de Porres
           </span>
 
@@ -71,7 +71,7 @@
 
       <!-- UNA SOLA IMAGEN CENTRADA QUE UNE AMBAS SECCIONES -->
       <div class="frase__connector">
-        <img src="@/assets/images/dental-care.png" alt="" />
+        <img loading="lazy" decoding="async" src="@/assets/images/dental-care.webp" alt="" />
       </div>
     </section>
 
@@ -79,7 +79,7 @@
     <section class="mv">
       <div class="container">
         <div class="mv__header">
-          <span class="mv__tag"><img src="@/assets/images/diente-icono.png" alt="Diente" class="custom-icon">Cuidamos tu
+          <span class="mv__tag"><img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon">Cuidamos tu
             sonrisa</span>
           <h2>Nuestra Cultura Organizacional</h2>
         </div>
@@ -106,8 +106,8 @@
 
           <!-- Columna Izquierda: Texto institucional -->
           <div class="equipo__intro">
-            <span class="equipo__tag"><i class="bi bi-tooth"></i> <img src="@/assets/images/diente-icono.png"
-                alt="Diente" class="custom-icon" />
+            <span class="equipo__tag"><i class="bi bi-tooth"></i> <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp"
+                alt="" aria-hidden="true" class="custom-icon" />
               Nuestro equipo</span>
             <h2>Los especialistas detrás de tu sonrisa</h2>
             <p class="equipo__desc">
@@ -126,7 +126,7 @@
                 <p class="doctor__bio">{{ d.descripcion }}</p>
               </div>
               <div class="doctor__img">
-                <img :src="d.foto" :alt="d.nombre" />
+                <img loading="lazy" decoding="async" :src="d.foto" :alt="d.nombre" />
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@
     <section class="valores">
       <div class="container">
         <div class="valores__header">
-          <span class="valores__tag"><i class="bi bi-tooth"><img src="@/assets/images/diente-icono.png" alt="Diente"
+          <span class="valores__tag"><i class="bi bi-tooth"><img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true"
                 class="custom-icon" /></i> Los principios que guían cada sonrisa</span>
           <h2>Nuestros Valores</h2>
         </div>
@@ -159,7 +159,8 @@
 </template>
 
 <script setup>
-const whatsappUrl = 'https://wa.me/51934423066'
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
+const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
 const valores = [
   { titulo: 'Excelencia', desc: 'Nos esforzamos por superar las expectativas de nuestros pacientes con resultados de alta calidad en cada tratamiento.' },
@@ -171,8 +172,8 @@ const valores = [
 ]
 
 const doctores = [
-  { nombre: 'Dra. Deysi Guissela Solorzano Vigilio', cop: 'COP 27287', especialidad: 'Odontopediatra', descripcion: 'Cirujana dentista colegiada con amplia experiencia en atención clínica integral y salud bucal para niños y adultos.', foto: new URL('@/assets/images/doctora.jpg', import.meta.url).href },
-  { nombre: 'Dr. Lincol Daniel Poma Merino', cop: 'COP 28361', especialidad: 'Ortodoncista', descripcion: 'Cirujano dentista colegiado, con experiencia en odontología general, cirugía, rehabilitación oral y atención integral de pacientes.', foto: new URL('@/assets/images/doctor.jpg', import.meta.url).href },
+  { nombre: 'Dra. Deysi Guissela Solorzano Vigilio', cop: 'COP 27287', especialidad: 'Odontopediatra', descripcion: 'Cirujana dentista colegiada con amplia experiencia en atención clínica integral y salud bucal para niños y adultos.', foto: new URL('@/assets/images/doctora.webp', import.meta.url).href },
+  { nombre: 'Dr. Lincol Daniel Poma Merino', cop: 'COP 28361', especialidad: 'Ortodoncista', descripcion: 'Cirujano dentista colegiado, con experiencia en odontología general, cirugía, rehabilitación oral y atención integral de pacientes.', foto: new URL('@/assets/images/doctor.webp', import.meta.url).href },
 ]
 
 const razones = [

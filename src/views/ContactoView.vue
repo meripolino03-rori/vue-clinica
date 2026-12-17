@@ -7,8 +7,8 @@
           <span class="hero-ct__badge"><i class="bi bi-geo-alt-fill"></i> Encuéntranos</span>
           <h1>Estamos aquí para cuidar tu sonrisa</h1>
           <p>Visítanos en el corazón de Huánuco. Agenda tu cita fácilmente por WhatsApp o llámanos directamente.</p>
-          <a :href="whatsappUrl" target="_blank" class="hero-ct__btn">
-            <i class="bi bi-whatsapp"></i> Escribirnos por WhatsApp
+          <a :href="whatsappUrl" target="_blank" rel="noopener" class="hero-ct__btn">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
           </a>
         </div>
       </div>
@@ -61,39 +61,50 @@
               <h4>Respuesta inmediata</h4>
               <p>Escríbenos por WhatsApp y te atendemos al instante</p>
             </div>
-            <a :href="whatsappUrl" target="_blank" class="formulario__wa-btn">Abrir WhatsApp</a>
+            <a :href="whatsappUrl" target="_blank" rel="noopener" class="formulario__wa-btn">{{ CTA_TEXTO }}</a>
           </div>
         </div>
 
-        <form class="formulario__form" @submit.prevent="enviarFormulario">
+        <form class="formulario__form" @submit.prevent="enviarFormulario" novalidate>
+          <!-- Anti-spam: campo trampa (los bots lo rellenan, las personas no lo ven) -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="f-web">No rellenar este campo</label>
+            <input id="f-web" v-model="form.web" type="text" name="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <div class="form__row">
             <div class="form__group">
-              <label>Nombre completo</label>
-              <input v-model="form.nombre" type="text" placeholder="Tu nombre" required />
+              <label for="f-nombre">Nombre completo *</label>
+              <input id="f-nombre" v-model.trim="form.nombre" type="text" placeholder="Tu nombre" autocomplete="name" required maxlength="80" />
             </div>
             <div class="form__group">
-              <label>Teléfono</label>
-              <input v-model="form.telefono" type="tel" placeholder="Tu teléfono" />
+              <label for="f-tel">Teléfono</label>
+              <input id="f-tel" v-model.trim="form.telefono" type="tel" placeholder="Tu teléfono" autocomplete="tel" maxlength="20" />
             </div>
           </div>
           <div class="form__group">
-            <label>Correo electrónico</label>
-            <input v-model="form.email" type="email" placeholder="tu@correo.com" required />
+            <label for="f-email">Correo electrónico</label>
+            <input id="f-email" v-model.trim="form.email" type="email" placeholder="tu@correo.com" autocomplete="email" maxlength="120" />
           </div>
           <div class="form__group">
-            <label>Servicio de interés</label>
-            <select v-model="form.servicio">
+            <label for="f-servicio">Servicio de interés</label>
+            <select id="f-servicio" v-model="form.servicio">
               <option value="">Selecciona un servicio</option>
               <option v-for="s in servicios" :key="s" :value="s">{{ s }}</option>
             </select>
           </div>
           <div class="form__group">
-            <label>Mensaje</label>
-            <textarea v-model="form.mensaje" placeholder="¿En qué podemos ayudarte?" rows="3"></textarea>
+            <label for="f-mensaje">Mensaje</label>
+            <textarea id="f-mensaje" v-model.trim="form.mensaje" placeholder="¿En qué podemos ayudarte?" rows="3" maxlength="1000"></textarea>
           </div>
+          <label class="form__consent" for="f-consent">
+            <input id="f-consent" v-model="form.acepto" type="checkbox" required />
+            <span>He leído y acepto la <RouterLink to="/politica-de-privacidad">Política de privacidad</RouterLink>.</span>
+          </label>
+          <p v-if="error" class="form__error" role="alert">{{ error }}</p>
           <button type="submit" class="form__btn" :class="{ 'form__btn--enviado': enviado }">
-            <i class="bi" :class="enviado ? 'bi-check-lg' : 'bi-send'"></i>
-            {{ enviado ? '¡Mensaje enviado!' : 'Enviar mensaje' }}
+            <i class="bi" :class="enviado ? 'bi-check-lg' : 'bi-whatsapp'" aria-hidden="true"></i>
+            {{ enviado ? '¡Listo! Te abrimos WhatsApp' : 'Enviar por WhatsApp' }}
           </button>
         </form>
 
@@ -108,11 +119,11 @@
           <p>Llámanos o escríbenos por WhatsApp y te atendemos de inmediato.</p>
         </div>
         <div class="cta-final__btns">
-          <a href="tel:+51934423066" class="cta-final__btn cta-final__btn--phone">
+          <a :href="`tel:${SITE.telefono}`" class="cta-final__btn cta-final__btn--phone">
             <i class="bi bi-telephone-fill"></i> Llamar ahora
           </a>
-          <a :href="whatsappUrl" target="_blank" class="cta-final__btn cta-final__btn--wa">
-            <i class="bi bi-whatsapp"></i> WhatsApp
+          <a :href="whatsappUrl" target="_blank" rel="noopener" class="cta-final__btn cta-final__btn--wa">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
           </a>
         </div>
       </div>
@@ -122,15 +133,18 @@
 </template>
 
 <script setup>
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref, onMounted, onUnmounted } from 'vue'
+import { RouterLink } from 'vue-router'
+import { trackEvent } from '@/composables/useConsent.js'
 
-const whatsappUrl = 'https://wa.me/51934423066'
+const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
 const infoItems = [
   { icono: 'bi bi-geo-alt-fill',   titulo: 'Dirección', lineas: ['Jr. 28 de Julio 844', 'Huánuco, Perú'] },
-  { icono: 'bi bi-telephone-fill', titulo: 'Teléfono',  lineas: ['+51 934 423 066'] },
-  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: ['contacto@clinicasanmartin.pe'] },
-  { icono: 'bi bi-clock-fill',     titulo: 'Horarios',  lineas: ['Lunes – Viernes: 8am – 7pm', 'Sábados: 8am – 2pm'] },
+  { icono: 'bi bi-telephone-fill', titulo: 'Teléfono',  lineas: [SITE.telefonoVisible] },
+  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: [SITE.email] },
+  { icono: 'bi bi-clock-fill',     titulo: 'Horarios',  lineas: SITE.horarios.map(h => `${h.dias}: ${h.horas}`) },
 ]
 
 const servicios = [
@@ -138,8 +152,12 @@ const servicios = [
   'Implantes Dentales', 'Blanqueamiento', 'Limpieza Dental', 'Cirugía Oral', 'Otro',
 ]
 
-const form = ref({ nombre: '', telefono: '', email: '', servicio: '', mensaje: '' })
+const vacio = () => ({ nombre: '', telefono: '', email: '', servicio: '', mensaje: '', acepto: false, web: '' })
+const form = ref(vacio())
 const enviado = ref(false)
+const error = ref('')
+const cargadoEn = Date.now()
+let ultimoEnvio = 0
 let mapInstance = null
 
 onMounted(async () => {
@@ -220,12 +238,41 @@ onUnmounted(() => {
 })
 
 function enviarFormulario() {
-  const msg = `Hola, soy ${form.value.nombre}. Me interesa: ${form.value.servicio || 'consulta general'}. ${form.value.mensaje}`
-  window.open(`https://wa.me/51934423066?text=${encodeURIComponent(msg)}`, '_blank')
+  error.value = ''
+  const f = form.value
+
+  // ── Protección anti-spam ──
+  if (f.web) return                                  // bot: rellenó el campo trampa
+  if (Date.now() - cargadoEn < 3000) return          // bot: envió en menos de 3 segundos
+  if (Date.now() - ultimoEnvio < 30000) {             // evita envíos repetidos
+    error.value = 'Ya enviaste un mensaje. Espera unos segundos antes de volver a intentarlo.'
+    return
+  }
+  if (/https?:\/\/|www\./i.test(f.mensaje)) {
+    error.value = 'Por seguridad, no incluyas enlaces en el mensaje.'
+    return
+  }
+
+  // ── Validación ──
+  if (f.nombre.length < 2) { error.value = 'Escribe tu nombre.'; return }
+  if (f.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(f.email)) { error.value = 'Revisa tu correo electrónico.'; return }
+  if (!f.acepto) { error.value = 'Debes aceptar la Política de privacidad.'; return }
+
+  const partes = [
+    `Hola, soy ${f.nombre}.`,
+    `Me interesa: ${f.servicio || 'consulta general'}.`,
+    f.mensaje,
+    f.telefono && `Teléfono: ${f.telefono}`,
+    f.email && `Correo: ${f.email}`,
+  ].filter(Boolean)
+
+  ultimoEnvio = Date.now()
+  trackEvent('formulario_contacto', { servicio: f.servicio || 'general' })
+  window.open(waLink(partes.join(' ')), '_blank', 'noopener')
   enviado.value = true
   setTimeout(() => {
     enviado.value = false
-    form.value = { nombre: '', telefono: '', email: '', servicio: '', mensaje: '' }
+    form.value = vacio()
   }, 3000)
 }
 </script>
@@ -531,7 +578,7 @@ function enviarFormulario() {
 }
 
 .formulario__whatsapp p {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.4;
   font-size: var(--text-small);
 }
@@ -610,7 +657,7 @@ function enviarFormulario() {
 
 .form__group input::placeholder,
 .form__group textarea::placeholder {
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .form__group select option {
@@ -624,6 +671,27 @@ function enviarFormulario() {
   border-color: #80e89b;
   background: rgba(255, 255, 255, 0.18);
   box-shadow: 0 0 0 3px rgba(128, 232, 155, 0.15);
+}
+
+.form__consent {
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin: 0.25rem 0 0.25rem;
+  cursor: pointer;
+  color: rgba(255, 255, 255, 0.9);
+}
+.form__consent input { margin-top: 3px; width: 18px; height: 18px; flex-shrink: 0; }
+.form__consent a { font-weight: 700; text-decoration: underline; color: #80e89b; }
+.form__error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-radius: 8px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.75rem;
 }
 
 .form__btn {
@@ -651,7 +719,7 @@ function enviarFormulario() {
 }
 
 .form__btn--enviado {
-  background: #25D366;
+  background: #15803d;
   color: #fff;
 }
 

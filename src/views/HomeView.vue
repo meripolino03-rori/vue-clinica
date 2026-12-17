@@ -11,10 +11,10 @@
             Profesionales capacitados y tecnología moderna para que sonrías con confianza.
           </p>
           <div class="hero__actions">
-            <a :href="whatsappUrl" target="_blank" class="hero__btn--primary">
-              <i class="bi bi-whatsapp"></i> Agendar cita
+            <a :href="whatsappUrl" target="_blank" rel="noopener" class="hero__btn--primary">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
             </a>
-            <a href="/nosotros" class="hero__btn--secondary">Nuestra historia</a>
+            <RouterLink to="/nosotros" class="hero__link-secondary">Conoce a nuestro equipo <i class="bi bi-arrow-right" aria-hidden="true"></i></RouterLink>
           </div>
           <ul class="hero__benefits">
             <li><i class="bi bi-check-lg"></i> Diagnóstico Personalizado</li>
@@ -27,7 +27,7 @@
           </p>
         </div>
         <div class="hero__img-right">
-          <img src="@/assets/images/hero-clinica.jpg" alt="Clínica San Martín" />
+          <img src="@/assets/images/hero-clinica.webp" alt="Odontóloga atendiendo a una paciente en la Clínica Dental San Martín de Porres" fetchpriority="high" />
         </div>
       </div>
     </section>
@@ -40,7 +40,7 @@
         <div class="segmento__cards">
           <div class="scard scard--kids">
             <div class="scard__content">
-              <span class="scard__badge"><img src="@/assets/images/diente-icono.png" alt="Diente" class="custom-icon"> Para niños</span>
+              <span class="scard__badge"><img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon"> Para niños</span>
               <h3>Odontología para los más pequeños</h3>
               <p>Hacemos que cada visita sea tranquila y divertida, con atención especializada para los más pequeños.</p>
               <ul class="scard__list">
@@ -53,12 +53,12 @@
               </RouterLink>
             </div>
             <div class="scard__img">
-              <img src="@/assets/images/nino.png" alt="Niño" class="niño-img" />
+              <img loading="lazy" decoding="async" src="@/assets/images/nino.webp" alt="Niño sonriendo con dientes sanos" class="niño-img" />
             </div>
           </div>
           <div class="scard scard--adult">
             <div class="scard__content">
-              <span class="scard__badge"><img src="@/assets/images/diente-icono.png" alt="Diente" class="custom-icon"> Para adultos</span>
+              <span class="scard__badge"><img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon"> Para adultos</span>
               <h3>Vuelve a sonreír con tranquilidad</h3>
               <p>Atención clara, profesional y personalizada para cuidar tu sonrisa con confianza.</p>
               <ul class="scard__list">
@@ -71,7 +71,7 @@
               </RouterLink>
             </div>
             <div class="scard__img">
-              <img src="@/assets/images/adulto.png" alt="Adulto" class="adulto-img" />
+              <img loading="lazy" decoding="async" src="@/assets/images/adulto.webp" alt="Adulto sonriendo tras su tratamiento dental" class="adulto-img" />
             </div>
           </div>
         </div>
@@ -89,7 +89,7 @@
           <div class="proceso__card" v-for="(s, i) in pasos" :key="s.titulo">
             <div class="proceso__num">0{{ i + 1 }}</div>
             <div class="step-icon-wrapper">
-              <img :src="s.imagen" :alt="s.titulo" class="step-icon" />
+              <img loading="lazy" decoding="async" :src="s.imagen" :alt="s.titulo" class="step-icon" />
             </div>
             <h3>{{ s.titulo }}</h3>
             <p>{{ s.desc }}</p>
@@ -100,8 +100,8 @@
             <h3>¿Listo para cuidar tu sonrisa?</h3>
             <p class="cta-proceso__text">Tu nueva sonrisa puede comenzar hoy. Estamos listos para encontrar el tratamiento ideal para ti.</p>
           </div>
-          <a :href="whatsappUrl" target="_blank" class="cta-proceso__btn">
-            <i class="bi bi-whatsapp"></i> Solicitar información
+          <a :href="whatsappUrl" target="_blank" rel="noopener" class="cta-proceso__btn">
+            <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
           </a>
         </div>
       </div>
@@ -111,7 +111,7 @@
     <section class="faq">
       <div class="container faq__inner">
         <div class="faq__image">
-          <img src="@/assets/images/consulta-odontologica.png" alt="Clínica Dental San Martín" />
+          <img loading="lazy" decoding="async" src="@/assets/images/consulta-odontologica.webp" alt="Consulta odontológica en la Clínica Dental San Martín de Porres" />
         </div>
         <div class="faq__content">
           <span class="faq__tag">Preguntas Frecuentes</span>
@@ -133,13 +133,14 @@
 </template>
 
 <script setup>
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import agendaIcon   from '@/assets/images/diente-agenda.png'
-import escuchaIcon  from '@/assets/images/diente-escuchando.png'
-import sonrisaIcon  from '@/assets/images/diente-sonrisa.png'
+import agendaIcon   from '@/assets/images/diente-agenda.webp'
+import escuchaIcon  from '@/assets/images/diente-escuchando.webp'
+import sonrisaIcon  from '@/assets/images/diente-sonrisa.webp'
 
-const whatsappUrl = 'https://wa.me/51934423066'
+const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
 const pasos = [
   { imagen: agendaIcon,  titulo: 'Agenda tu cita',             desc: 'Contáctanos por WhatsApp o teléfono y elige el horario que mejor se adapte a ti.' },
@@ -237,15 +238,18 @@ const faqs = ref([
   transform: translateY(-2px);
 }
 
-.hero__btn--secondary {
-  background: transparent;
+.hero__link-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #fff;
-  border: 2px solid #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  padding: 0.7rem 0.5rem;
 }
 
-.hero__btn--secondary:hover {
-  background: rgba(255,255,255,0.1);
-}
+.hero__link-secondary:hover { color: #80e89b; }
 
 .hero__benefits {
   display: grid;

@@ -11,11 +11,11 @@
                     <h1>Cuidamos la sonrisa de tus <em>pequeños</em></h1>
                     <p>Hacemos que cada visita sea una experiencia divertida y sin miedo. Especialistas en
                         odontopediatría con amor y paciencia.</p>
-                    <a :href="whatsappUrl" target="_blank" class="hero__btn--primary">
-                        <i class="bi bi-whatsapp"></i> Agendar cita infantil
+                    <a :href="whatsappUrl" target="_blank" rel="noopener" class="hero__btn--primary">
+                        <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                     </a>
                 </div>
-                <img src="@/assets/images/portada-niño.png" alt="Niño feliz" class="hero-icon" />
+                <img src="@/assets/images/portada-nino.webp" alt="Niño feliz en su visita al dentista" fetchpriority="high" class="hero-icon" />
             </div>
         </section>
 
@@ -24,7 +24,7 @@
             <div class="container">
                 <div class="enf__head">
                     <span class="quienes__tag">
-                        <img src="@/assets/images/diente-icono.png" alt="Diente" class="custom-icon" />
+                        <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon" />
                         Prevención para Niños
                     </span>
                     <h2>Enfermedades y problemas comunes</h2>
@@ -56,7 +56,7 @@
                 <div class="trat__header">
                     <div>
                         <span class="quienes__tag quienes__tag--light">
-                            <img src="@/assets/images/diente-icono.png" alt="Diente" class="custom-icon" />
+                            <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon" />
                             Soluciones
                         </span>
                         <h2>Tratamientos para niños</h2>
@@ -105,8 +105,8 @@
                 <div class="cta-inf__emoji">🦷</div>
                 <h2>¿Tu hijo necesita atención dental?</h2>
                 <p>Agenda su primera cita hoy y recibe una evaluación completamente gratuita.</p>
-                <a :href="whatsappUrl" target="_blank" class="cta-inf__btn">
-                    <i class="bi bi-whatsapp"></i> Reservar cita ahora
+                <a :href="whatsappUrl" target="_blank" rel="noopener" class="cta-inf__btn">
+                    <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                 </a>
             </div>
         </section>
@@ -115,9 +115,10 @@
 </template>
 
 <script setup>
+import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 
-const whatsappUrl = 'https://wa.me/51934423066'
+const whatsappUrl = waLink('Hola, quisiera agendar una cita para mi hijo/a.')
 const tratTrack = ref(null)
 const enfActivo = ref(null)
 const tratActivo = ref(null)
@@ -136,44 +137,44 @@ function toggleTrat(i) {
 
 function abrirWA(titulo) {
     const msg = `Hola, me interesa el tratamiento: ${titulo} para mi hijo.`
-    window.open(`https://wa.me/51934423066?text=${encodeURIComponent(msg)}`, '_blank')
+    window.open(`${waLink(msg)}`, '_blank')
 }
 
 const enfermedades = [
     {
         titulo: 'Caries Dental',
         desc: 'La enfermedad más común en niños. Bacterias que producen ácidos que dañan el esmalte dental.',
-        imagen: new URL('@/assets/images/caries-infantil.jpg', import.meta.url).href,
+        imagen: new URL('@/assets/images/caries-infantil.webp', import.meta.url).href,
     },
     {
         titulo: 'Gingivitis',
         desc: 'Inflamación de las encías por acumulación de placa bacteriana. Frecuente en niños con higiene irregular.',
-        imagen: new URL('@/assets/images/gingivitis.png', import.meta.url).href,
+        imagen: new URL('@/assets/images/gingivitis.webp', import.meta.url).href,
     },
     {
         titulo: 'Maloclusión',
         desc: 'Desalineación de dientes o mordida incorrecta. Puede ser causada por hábitos como chuparse el dedo.',
-        imagen: new URL('@/assets/images/maloclusion.jpeg', import.meta.url).href,
+        imagen: new URL('@/assets/images/maloclusion.webp', import.meta.url).href,
     },
     {
         titulo: 'Bruxismo',
         desc: 'Hábito de rechinar o apretar los dientes durante el sueño. Afecta hasta el 30% de los niños.',
-        imagen: new URL('@/assets/images/bruxismo.jpeg', import.meta.url).href,
+        imagen: new URL('@/assets/images/bruxismo.webp', import.meta.url).href,
     },
     {
         titulo: 'Hipoplasia del Esmalte',
         desc: 'Desarrollo incompleto del esmalte que deja los dientes más vulnerables a caries y sensibilidad.',
-        imagen: new URL('@/assets/images/hipoplasia.jpeg', import.meta.url).href,
+        imagen: new URL('@/assets/images/hipoplasia.webp', import.meta.url).href,
     },
     {
         titulo: 'Absceso Dental',
         desc: 'Infección bacteriana que forma pus. Generalmente consecuencia de una caries no tratada a tiempo.',
-        imagen: new URL('@/assets/images/abceso.jpeg', import.meta.url).href,
+        imagen: new URL('@/assets/images/abceso.webp', import.meta.url).href,
     },
     {
         titulo: 'Pérdida Dental Temprana',
         desc: 'Pérdida prematura de dientes de leche que puede afectar el desarrollo de los dientes permanentes.',
-        imagen: new URL('@/assets/images/perdida.jpg', import.meta.url).href,
+        imagen: new URL('@/assets/images/perdida.webp', import.meta.url).href,
     },
 ]
 
@@ -770,7 +771,7 @@ const tratamientos = [
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    background: #25D366;
+    background: #15803d;
     color: #fff;
     font-weight: 800;
     padding: 0.6rem 1.25rem;
@@ -784,7 +785,7 @@ const tratamientos = [
 }
 
 .trat__btn-wa:hover {
-    background: #1da851;
+    background: #116a32;
     transform: translateY(-2px);
     box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
 }

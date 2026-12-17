@@ -15,6 +15,8 @@
         <div class="navbar__dropdown" @mouseenter="openDropdown" @mouseleave="closeDropdown">
           <button
             class="navbar__link navbar__dropdown-trigger"
+            :aria-expanded="dropdownOpen"
+            aria-haspopup="true"
             @click="toggleDropdown"
           >
             Atención
@@ -38,13 +40,14 @@
       </nav>
 
       <div class="navbar__cta">
-        <a :href="whatsappUrl" target="_blank" class="navbar__wa">
-          <i class="bi bi-whatsapp"></i> WhatsApp
+        <a :href="waLink()" target="_blank" rel="noopener" class="navbar__wa"
+          @click="trackEvent('whatsapp_click', { ubicacion: 'navbar' })">
+          <i class="bi bi-whatsapp" aria-hidden="true"></i> Agendar cita
         </a>
       </div>
 
-      <!-- ← Burger: estaba en el CSS pero faltaba en el HTML -->
-      <button class="navbar__burger" @click="menuOpen = !menuOpen" aria-label="Menú">
+      
+      <button class="navbar__burger" @click="menuOpen = !menuOpen" aria-label="Abrir menú" :aria-expanded="menuOpen">
         <span :class="{ open: menuOpen }"></span>
         <span :class="{ open: menuOpen }"></span>
         <span :class="{ open: menuOpen }"></span>
@@ -57,8 +60,9 @@
 <script setup>
 import { ref, onMounted, onUnmounted } from 'vue'
 import { RouterLink } from 'vue-router'
+import { waLink } from '@/config/site.js'
+import { trackEvent } from '@/composables/useConsent.js'
 
-const whatsappUrl   = 'https://wa.me/51999999999'
 const isScrolled    = ref(false)
 const menuOpen      = ref(false)
 const dropdownOpen  = ref(false)
@@ -234,7 +238,7 @@ onUnmounted(() => window.removeEventListener('scroll', handleScroll))
 
 .navbar__wa:hover {
   background: #80e89b;
-  color: #fff;
+  color: #0f3a6a;
 }
 
 /* ── Burger ── */

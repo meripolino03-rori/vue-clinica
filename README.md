@@ -1,38 +1,44 @@
-# vue-clinica
+# Clínica Dental San Martín de Porres — web (Vue 3 + Vite)
 
-This template should help get you started developing with Vue 3 in Vite.
+Web publicada en GitHub Pages: https://meripolino03-rori.github.io/vue-clinica/
 
-## Recommended IDE Setup
-
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Comandos
 
 ```sh
-npm install
+npm install        # instalar dependencias
+npm run dev        # servidor local con recarga (http://localhost:5173/vue-clinica/)
+npm run build      # compila a /dist + genera páginas por ruta, 404.html, sitemap y robots
+npm run preview    # ver la versión compilada
 ```
 
-### Compile and Hot-Reload for Development
+Cada `git push` a `main` publica automáticamente (`.github/workflows/deploy.yml`).
 
-```sh
-npm run dev
-```
+## Datos de la clínica
 
-### Compile and Minify for Production
+Teléfono, WhatsApp, horarios, dirección, redes, RUC, ID de Google Analytics, etc. se editan en
+**un solo archivo**: `src/config/site.js`.
 
-```sh
-npm run build
-```
+## Checklist antes de lanzar (20 puntos)
+
+| # | Punto | Estado / dónde |
+|---|-------|----------------|
+| 1 | Aviso legal | `/aviso-legal` — completar razón social y RUC en `site.js` |
+| 2 | Política de privacidad | `/politica-de-privacidad` (Ley 29733 y DS 016-2024-JUS) |
+| 3 | Aviso de cookies | Banner `CookieBanner.vue` + `/politica-de-cookies` |
+| 4 | Forzar HTTPS | GitHub → Settings → Pages → marcar **Enforce HTTPS** |
+| 5 | Meta títulos y descripciones | Por ruta en `router/index.js` + HTML estático por página (`scripts/postbuild.mjs`) |
+| 6 | Datos estructurados | JSON-LD `Dentist` inyectado en todas las páginas |
+| 7 | Sitemap y robots.txt | Generados en el build. Enviar sitemap en Google Search Console |
+| 8 | Ficha de Google | **Manual**: crear/verificar Perfil de Empresa en Google y enlazar la web |
+| 9 | Favicon | `public/favicon.ico`, `apple-touch-icon.png`, iconos 192/512 |
+| 10 | Texto alternativo | Alts descriptivos; iconos decorativos con `alt=""` |
+| 11 | Imágenes comprimidas | Todas en WebP (de 18,6 MB a 0,75 MB) |
+| 12 | Velocidad | Rutas con carga diferida, `loading="lazy"`, hero con `fetchpriority` |
+| 13 | Contraste | Botones WhatsApp `#15803d`, textos del footer y grises corregidos |
+| 14 | Móvil | Revisado a 390 px |
+| 15 | Página 404 | `NotFoundView.vue` + `404.html` |
+| 16 | Enlaces rotos | Arreglado "Nuestra historia", recarga de rutas y fotos de adultos |
+| 17 | Formularios anti-spam | Campo trampa, tiempo mínimo, límite de envíos, bloqueo de enlaces |
+| 18 | WhatsApp visible | Botón flotante fijo en todas las páginas |
+| 19 | Analítica | GA4 tras consentimiento: pegar ID en `site.js` → `gaId` |
+| 20 | Una sola llamada a la acción | "Agendar cita por WhatsApp" en toda la web |
