@@ -36,33 +36,9 @@
             Atención
             <i class="bi bi-chevron-down arrow" :class="{ 'arrow--up': dropdownOpen }"></i>
           </button>
-          <div class="dropdown__menu" :class="{ 'dropdown__menu--open': dropdownOpen }" role="menu">
-            <p class="dropdown__label">Atención especializada</p>
-
-            <RouterLink to="/servicios/infantil" class="dropdown__item" role="menuitem" @click="closeAll">
-              <span class="dropdown__icon dropdown__icon--kids" aria-hidden="true"><i class="bi bi-emoji-smile"></i></span>
-              <span class="dropdown__text">
-                <strong>Atención Infantil</strong>
-                <small>Odontopediatría, prevención y primera visita</small>
-              </span>
-              <i class="bi bi-arrow-right dropdown__go" aria-hidden="true"></i>
-            </RouterLink>
-
-            <RouterLink to="/servicios/adultos" class="dropdown__item" role="menuitem" @click="closeAll">
-              <span class="dropdown__icon dropdown__icon--adult" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-2.5 0-4 2-4 4.5 0 3 1.2 5 1.8 8 .5 3 .8 5.5 2.2 5.5 1.6 0 1.5-5 3.2-5h1.6c1.7 0 1.6 5 3.2 5 1.4 0 1.7-2.5 2.2-5.5.6-3 1.8-5 1.8-8C21 5 19.5 3 17 3c-2 0-3 1.2-5 1.2S9 3 7 3z" /></svg>
-              </span>
-              <span class="dropdown__text">
-                <strong>Atención para Adultos</strong>
-                <small>Ortodoncia, implantes, estética y limpieza</small>
-              </span>
-              <i class="bi bi-arrow-right dropdown__go" aria-hidden="true"></i>
-            </RouterLink>
-
-            <a :href="waLink('Hola, quisiera orientación para saber qué atención necesito.')" target="_blank" rel="noopener" class="dropdown__foot" @click="closeAll">
-              <i class="bi bi-whatsapp" aria-hidden="true"></i>
-              <span>¿No sabes cuál elegir? <strong>Te orientamos</strong></span>
-            </a>
+          <div class="dropdown__menu" :class="{ 'dropdown__menu--open': dropdownOpen }">
+            <RouterLink to="/servicios/infantil" class="dropdown__item" @click="closeAll">Atención Infantil</RouterLink>
+            <RouterLink to="/servicios/adultos" class="dropdown__item" @click="closeAll">Atención para Adultos</RouterLink>
           </div>
         </div>
 
@@ -284,43 +260,27 @@ onUnmounted(() => {
 
 .dropdown__menu {
   position: absolute;
-  top: calc(100% + 18px);
+  top: calc(100% + 14px);
   left: 50%;
-  transform: translateX(-50%) translateY(-8px);
-  width: 340px;
+  transform: translateX(-50%) translateY(-6px);
+  min-width: 210px;
   background: #fff;
-  border-radius: 18px;
-  border: 1px solid #e6eef8;
-  box-shadow: 0 24px 48px rgba(13, 53, 96, 0.22), 0 4px 12px rgba(13, 53, 96, 0.08);
-  padding: 0.6rem;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(13, 53, 96, 0.18);
+  padding: 0.4rem;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
-/* puente invisible para que el menú no se cierre al bajar el cursor */
+/* puente invisible para que no se cierre al bajar el cursor */
 .dropdown__menu::before {
   content: '';
   position: absolute;
   left: 0;
   right: 0;
-  top: -18px;
-  height: 18px;
-}
-
-/* flecha superior */
-.dropdown__menu::after {
-  content: '';
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 14px;
+  top: -14px;
   height: 14px;
-  background: #fff;
-  border-left: 1px solid #e6eef8;
-  border-top: 1px solid #e6eef8;
-  transform: translateX(-50%) rotate(45deg);
-  border-radius: 3px 0 0 0;
 }
 
 .dropdown__menu--open {
@@ -329,77 +289,21 @@ onUnmounted(() => {
   transform: translateX(-50%) translateY(0);
 }
 
-.dropdown__label {
-  margin: 0.35rem 0.75rem 0.4rem;
-  font-size: 0.7rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #6b7a90;
-}
-
 .dropdown__item {
-  display: flex;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.75rem;
-  border-radius: 12px;
+  display: block;
+  padding: 0.65rem 1rem;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #1A1A2E;
   text-decoration: none;
-  transition: background 0.2s ease;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .dropdown__item:hover,
-.dropdown__item:focus-visible,
-.dropdown__item.router-link-active { background: #f1f6fc; }
-
-.dropdown__icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  font-size: 1.25rem;
-  transition: transform 0.25s ease;
-}
-
-.dropdown__icon--kids { background: #FFF3C4; color: #b7791f; }
-.dropdown__icon--adult { background: #E3EEFB; color: #134e86; }
-.dropdown__item:hover .dropdown__icon { transform: scale(1.06); }
-
-.dropdown__text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
-.dropdown__text strong { font-size: 0.95rem; font-weight: 800; color: #0f2a4a; }
-.dropdown__text small { font-size: 0.8rem; color: #5b6b80; line-height: 1.35; }
-
-.dropdown__go {
-  color: #134e86;
-  font-size: 1rem;
-  opacity: 0;
-  transform: translateX(-6px);
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.dropdown__item:hover .dropdown__go,
-.dropdown__item:focus-visible .dropdown__go { opacity: 1; transform: none; }
-
-.dropdown__foot {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-top: 0.4rem;
-  padding: 0.75rem 0.9rem;
-  border-top: 1px solid #edf2f8;
-  border-radius: 0 0 12px 12px;
-  font-size: 0.82rem;
-  color: #5b6b80;
-  text-decoration: none;
-  transition: color 0.2s ease, background 0.2s ease;
-}
-
-.dropdown__foot i { color: #15803d; font-size: 1.05rem; }
-.dropdown__foot strong { color: #134e86; font-weight: 800; }
-.dropdown__foot:hover { background: #f3fbf5; color: #134e86; }
+.dropdown__item:focus-visible { background: #eef4fb; color: #134e86; }
+.dropdown__item.router-link-active { color: #134e86; font-weight: 800; }
 
 /* ── CTA ── */
 .navbar__cta {
@@ -519,39 +423,35 @@ onUnmounted(() => {
     position: static;
     transform: none !important;
     width: 100%;
+    min-width: 0;
     box-shadow: none;
-    background: rgba(255, 255, 255, 0.08);
-    border-radius: 10px;
+    background: transparent;
+    border-radius: 0;
     opacity: 0;
     max-height: 0;
     overflow: hidden;
     padding: 0;
     pointer-events: none;
-    transition: max-height 0.3s ease, opacity 0.2s ease, padding 0.2s ease;
+    transition: max-height 0.3s ease, opacity 0.2s ease;
   }
+
+  .dropdown__menu::before { display: none; }
 
   .dropdown__menu--open {
     opacity: 1;
-    max-height: 200px;
-    padding: 0.4rem;
+    max-height: 140px;
     pointer-events: all;
   }
 
-  .dropdown__menu::before,
-  .dropdown__menu::after { display: none; }
-  .dropdown__menu { border-color: rgba(255, 255, 255, 0.12); }
+  .dropdown__item {
+    padding: 0.7rem 0 0.7rem 1rem;
+    border-radius: 0;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+  }
 
-  .dropdown__menu--open { max-height: 420px; }
-
-  .dropdown__label { color: rgba(255, 255, 255, 0.6); }
   .dropdown__item:hover,
-  .dropdown__item.router-link-active { background: rgba(255, 255, 255, 0.12); }
-  .dropdown__text strong { color: #fff; }
-  .dropdown__text small { color: rgba(255, 255, 255, 0.75); }
-  .dropdown__go { display: none; }
-  .dropdown__foot { border-top-color: rgba(255, 255, 255, 0.12); color: rgba(255, 255, 255, 0.8); }
-  .dropdown__foot strong { color: #80e89b; }
-  .dropdown__foot i { color: #80e89b; }
-  .dropdown__foot:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+  .dropdown__item:focus-visible { background: transparent; color: #fff; }
+  .dropdown__item.router-link-active { color: #80e89b; }
 }
 </style>
