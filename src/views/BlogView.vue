@@ -18,28 +18,22 @@
     <section class="filtros">
       <div class="container filtros__inner">
 
-        <div class="filtros__top">
-          <div class="filtros__search">
-            <i class="bi bi-search" aria-hidden="true"></i>
-            <label for="buscar-blog" class="sr-only">Buscar artículos</label>
-            <input
-              id="buscar-blog"
-              v-model="busqueda"
-              type="text"
-              placeholder="Buscar artículos..."
-            />
-            <button v-if="busqueda" @click="busqueda = ''" class="filtros__clear" aria-label="Borrar búsqueda">
-              <i class="bi bi-x-lg" aria-hidden="true"></i>
-            </button>
-          </div>
-
-          <p class="filtros__count" aria-live="polite">
-            <strong>{{ articulosFiltrados.length }}</strong>
-            artículo{{ articulosFiltrados.length !== 1 ? 's' : '' }} encontrado{{ articulosFiltrados.length !== 1 ? 's' : '' }}
-          </p>
+        <div class="filtros__search">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <label for="buscar-blog" class="sr-only">Buscar artículos</label>
+          <input
+            id="buscar-blog"
+            v-model="busqueda"
+            type="text"
+            placeholder="Buscar artículos..."
+          />
+          <button v-if="busqueda" @click="busqueda = ''" class="filtros__clear" aria-label="Borrar búsqueda">
+            <i class="bi bi-x-lg" aria-hidden="true"></i>
+          </button>
+          <span v-else class="filtros__count" aria-live="polite">{{ articulosFiltrados.length }}</span>
         </div>
 
-        <div class="filtros__cats">
+        <div class="filtros__cats" role="group" aria-label="Filtrar por tema">
           <button
             class="filtros__cat"
             :class="{ 'filtros__cat--active': categoriaActiva === 'Todos' }"
@@ -227,7 +221,7 @@ function resetFiltros() {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(14px) saturate(1.3);
   -webkit-backdrop-filter: blur(14px) saturate(1.3);
-  padding: 1.75rem 0;
+  padding: 1rem 0;
   position: relative;
   z-index: 1;
   border-bottom: 1px solid rgba(128, 232, 155, 0.45);
@@ -236,29 +230,29 @@ function resetFiltros() {
 
 .filtros__inner {
   display: flex;
-  flex-direction: column;
-  gap: 1.1rem;
+  align-items: center;
+  gap: 1rem;
 }
 
 .sr-only {
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
 }
 
-.filtros__top {
+/* número de artículos dentro del buscador */
+.filtros__count {
+  flex-shrink: 0;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 0.5rem;
+  border-radius: 9px;
+  background: #eef4fb;
+  color: #134e86;
+  font-size: 0.85rem;
+  font-weight: 800;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
+  justify-content: center;
 }
-
-.filtros__count {
-  margin: 0;
-  color: #4b5563;
-  font-size: 0.95rem;
-}
-
-.filtros__count strong { color: #134e86; font-weight: 900; }
 
 .filtros__search {
   display: flex;
@@ -267,10 +261,9 @@ function resetFiltros() {
   background: rgba(255, 255, 255, 0.95);
   border: 1.5px solid #dbe7f3;
   border-radius: 16px;
-  padding: 0 0.6rem 0 1.2rem;
-  height: 54px;
-  width: 100%;
-  max-width: 400px;
+  padding: 0 0.5rem 0 1rem;
+  height: 48px;
+  flex: 0 0 250px;
   box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(19, 78, 134, 0.06);
   transition: border-color 0.2s, box-shadow 0.2s;
 }
@@ -309,16 +302,27 @@ function resetFiltros() {
   flex-shrink: 0;
 }
 
-.filtros__cats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.filtros__cats {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 2px;
+}
+.filtros__cats::-webkit-scrollbar { display: none; }
 
 .filtros__cat {
   background: rgba(255, 255, 255, 0.75);
   border: 1.5px solid #dbe7f3;
   color: #134e86;
   font-weight: 700;
-  padding: 0.4rem 1rem;
+  font-size: 0.86rem;
+  padding: 0.4rem 0.8rem;
   border-radius: 999px;
   cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
   transition: all 0.2s;
   font-family: inherit;
 }
@@ -375,10 +379,24 @@ function resetFiltros() {
 }
 
 .bcard__img {
+  position: relative;
   height: 180px;
   overflow: hidden;
   background: #e3eefb;
 }
+
+/* destello tipo espejo que cruza la foto al pasar el cursor */
+.bcard__img::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 35%, rgba(255, 255, 255, 0.5) 50%, transparent 65%);
+  transform: translateX(-120%);
+  transition: transform 0.8s ease;
+  pointer-events: none;
+}
+
+.bcard:hover .bcard__img::after { transform: translateX(120%); }
 
 .bcard__img img {
   width: 100%;
@@ -497,7 +515,19 @@ function resetFiltros() {
 
 @media (max-width: 768px) {
   .blog__grid { grid-template-columns: 1fr; }
-  .filtros__search { max-width: none; }
+  .filtros__inner { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+  /* en móvil los temas se deslizan en una sola línea */
+  .filtros__cats {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin-inline: -1rem;
+    padding: 2px 1rem;
+    mask-image: linear-gradient(to right, #000 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, #000 88%, transparent);
+  }
+  .filtros__cats::-webkit-scrollbar { display: none; }
+  .filtros__search { flex-basis: auto; }
 }
 
 /* ===== TIPOGRAFÍA ===== */
