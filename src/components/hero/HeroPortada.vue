@@ -76,7 +76,7 @@
         <div class="hp__card-wrap hp__card-wrap--adults hp-depth" style="--depth: 38">
           <RouterLink to="/servicios/adultos" class="hp__card hp__card--dark hp__float2">
             <span class="hp__card-icon hp__card-icon--light" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#0B2E5C" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9" /><path d="M7.6 8.4l2.4.7M16.4 8.4l-2.4.7" /><circle cx="9" cy="10.6" r=".8" fill="#0B2E5C" /><circle cx="15" cy="10.6" r=".8" fill="#0B2E5C" /><path d="M9 15.4h6" /></svg>
             </span>
             <span class="hp__card-text">
               <strong>Para adultos</strong>
@@ -213,9 +213,12 @@ onUnmounted(() => {
   --y: 0;
   position: relative;
   overflow: hidden;
-  min-height: max(100vh, 860px);
+  /* Misma altura que la portada anterior: 90% de la pantalla (incluye el navbar) */
+  min-height: 90vh;
   margin-top: calc(-1 * var(--navbar-height));
   padding-top: var(--navbar-height);
+  /* Tamaño de la mascota según el alto de la pantalla (todo el escenario escala con él) */
+  --m: clamp(170px, calc(36vh - 40px), 380px);
   color: #fff;
   background: radial-gradient(120% 90% at 50% 15%, #3F84D4 0%, #1F5FAE 45%, #0E3D7A 100%);
   isolation: isolate;
@@ -225,11 +228,12 @@ onUnmounted(() => {
   position: relative;
   max-width: 1440px;
   margin: 0 auto;
-  padding: 2.25rem 6rem 2rem;
-  min-height: calc(max(100vh, 860px) - var(--navbar-height));
+  padding: 2.5vh 6rem 2vh;
+  min-height: calc(90vh - var(--navbar-height));
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
 }
 
@@ -288,8 +292,8 @@ onUnmounted(() => {
 }
 
 .hp__title {
-  margin: 0.6rem 0 0;
-  font-size: clamp(2.4rem, 5.2vw, 4.25rem);
+  margin: 1vh 0 0;
+  font-size: clamp(2.2rem, min(5.2vw, 7vh), 4.25rem);
   line-height: 1.06;
   font-weight: 900;
   letter-spacing: -0.02em;
@@ -297,9 +301,9 @@ onUnmounted(() => {
 }
 
 .hp__lead {
-  margin: 1.1rem 0 0;
+  margin: 1.6vh 0 0;
   max-width: 720px;
-  font-size: 1.25rem;
+  font-size: clamp(1rem, 2.2vh, 1.25rem);
   line-height: 1.5;
   color: #E4F0FF;
 }
@@ -311,45 +315,45 @@ onUnmounted(() => {
   position: relative;
   width: 100%;
   max-width: 1100px;
-  height: 420px;
-  margin-top: 2rem;
+  height: calc(var(--m) * 1.105);
+  margin-top: 3vh;
 }
 
 .hp__mascot-area {
   position: absolute;
   left: 50%;
   top: 0;
-  width: 520px;
-  height: 420px;
-  margin-left: -260px;
+  width: calc(var(--m) * 1.368);
+  height: calc(var(--m) * 1.105);
+  margin-left: calc(var(--m) * -0.684);
   perspective: 900px;
 }
 
 .hp__halo {
   position: absolute;
-  left: 70px;
-  top: 30px;
-  width: 380px;
-  height: 380px;
+  left: calc(var(--m) * 0.184);
+  top: calc(var(--m) * 0.079);
+  width: var(--m);
+  height: var(--m);
   border-radius: 50%;
   background: radial-gradient(circle, rgba(220, 240, 255, 0.55) 0%, rgba(220, 240, 255, 0) 68%);
 }
 
 .hp__orbit {
   position: absolute;
-  left: 50px;
-  top: 10px;
-  width: 420px;
-  height: 420px;
+  left: calc(var(--m) * 0.13);
+  top: calc(var(--m) * 0.026);
+  width: calc(var(--m) * 1.105);
+  height: calc(var(--m) * 1.105);
   animation: hp-gira 18s linear infinite;
 }
 
 .hp__shadow {
   position: absolute;
-  left: 150px;
-  top: 392px;
-  width: 220px;
-  height: 22px;
+  left: calc(var(--m) * 0.395);
+  top: calc(var(--m) * 1.03);
+  width: calc(var(--m) * 0.58);
+  height: calc(var(--m) * 0.058);
   border-radius: 50%;
   background: rgba(5, 25, 60, 0.35);
   filter: blur(10px);
@@ -375,14 +379,14 @@ onUnmounted(() => {
 
 .hp__tilt .hp__float {
   position: absolute;
-  left: 70px;
-  top: 24px;
-  width: 380px;
+  left: calc(var(--m) * 0.184);
+  top: calc(var(--m) * 0.063);
+  width: var(--m);
 }
 
 .hp__mascot {
   display: block;
-  width: 380px;
+  width: var(--m);
   height: auto;
   filter: drop-shadow(0 18px 30px rgba(5, 30, 70, 0.35));
 }
@@ -394,7 +398,8 @@ onUnmounted(() => {
 
 .hp__bubble-wrap {
   position: absolute;
-  left: -40px;
+  /* el globo termina justo antes de la cabeza de la mascota */
+  left: calc(var(--m) * 0.2 - 175px);
   top: 0;
 }
 
@@ -421,13 +426,13 @@ onUnmounted(() => {
   animation: hp-brillo 2.4s ease-in-out infinite;
 }
 
-.hp__spark--1 { left: 30px; top: 190px; width: 34px; height: 34px; }
-.hp__spark--2 { right: 20px; top: 250px; width: 24px; height: 24px; animation-delay: 1.2s; }
+.hp__spark--1 { left: calc(var(--m) * 0.08); top: calc(var(--m) * 0.5); width: 34px; height: 34px; }
+.hp__spark--2 { right: calc(var(--m) * 0.05); top: calc(var(--m) * 0.66); width: 24px; height: 24px; animation-delay: 1.2s; }
 
 /* Tarjetas */
-.hp__card-wrap { position: absolute; top: 160px; }
-.hp__card-wrap--kids { right: calc(50% + 210px); }
-.hp__card-wrap--adults { left: calc(50% + 210px); }
+.hp__card-wrap { position: absolute; top: calc(var(--m) * 0.42); }
+.hp__card-wrap--kids { right: calc(50% + var(--m) * 0.55); }
+.hp__card-wrap--adults { left: calc(50% + var(--m) * 0.55); }
 
 .hp__card {
   display: flex;
@@ -483,8 +488,8 @@ onUnmounted(() => {
 /* Indicador */
 .hp__pill-wrap {
   position: absolute;
-  left: calc(50% + 180px);
-  top: 20px;
+  left: calc(50% + var(--m) * 0.47);
+  top: calc(var(--m) * 0.05);
 }
 
 .hp__pill {
@@ -516,11 +521,11 @@ onUnmounted(() => {
 .hp__cta {
   position: relative;
   z-index: 2;
-  margin-top: 1rem;
+  margin-top: 2vh;
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  height: 64px;
+  height: clamp(50px, 6.6vh, 64px);
   padding: 0 36px;
   border-radius: 999px;
   background: #4ADE80;
@@ -563,13 +568,13 @@ onUnmounted(() => {
 .hp__counter {
   position: absolute;
   left: 6rem;
-  bottom: 5.5rem;
+  bottom: 4vh;
   text-align: left;
 }
 
 .hp__counter-num {
   margin: 0;
-  font-size: 3.75rem;
+  font-size: clamp(2.5rem, 6vh, 3.75rem);
   font-weight: 900;
   line-height: 1;
   font-variant-numeric: tabular-nums;
@@ -583,8 +588,8 @@ onUnmounted(() => {
 }
 
 .hp__tags {
-  margin: auto 0 0;
-  padding-top: 1.5rem;
+  margin: 0;
+  padding-top: 2.2vh;
   font-size: 0.94rem;
   font-weight: 700;
   letter-spacing: 0.14em;
@@ -594,7 +599,7 @@ onUnmounted(() => {
 .hp__scroll {
   position: absolute;
   right: 6rem;
-  bottom: 4rem;
+  bottom: 3vh;
   width: 130px;
   height: 130px;
 }
@@ -666,8 +671,8 @@ onUnmounted(() => {
 
 /* Tablet: las tarjetas pasan debajo de la mascota */
 @media (max-width: 1100px) {
-  .hp { min-height: auto; }
-  .hp__inner { min-height: auto; padding-bottom: 2.5rem; }
+  .hp { min-height: auto; --m: 300px; }
+  .hp__inner { min-height: auto; padding-top: 2.25rem; padding-bottom: 2.5rem; }
   .hp__stage {
     height: auto;
     display: flex;
@@ -698,19 +703,13 @@ onUnmounted(() => {
   .hp__eyebrow { font-size: 0.72rem; letter-spacing: 0.1em; }
   .hp__lead { font-size: 1.05rem; }
 
+  .hp { --m: 200px; }
   .hp__stage { margin-top: 1.75rem; }
   .hp__card-text { white-space: normal; }
-  .hp__mascot-area { width: 300px; height: 280px; }
-  .hp__halo { left: 35px; top: 20px; width: 230px; height: 230px; }
-  .hp__orbit { left: 25px; top: 15px; width: 250px; height: 250px; }
-  .hp__shadow { left: 90px; top: 255px; width: 120px; height: 16px; }
-  .hp__tilt .hp__float { left: 50px; top: 30px; width: 200px; }
-  .hp__mascot { width: 200px; }
   .hp__bubble-wrap { left: -6px; top: 0; }
   .hp__bubble { font-size: 0.9rem; padding: 10px 14px; }
   .hp__bubble span { font-size: 0.8rem; }
-  .hp__spark--1 { left: 10px; top: 150px; width: 24px; height: 24px; }
-  .hp__spark--2 { right: 12px; top: 190px; }
+  .hp__spark--1 { width: 24px; height: 24px; }
   .hp__pill-wrap { right: -4px; top: 6px; }
   .hp__pill { font-size: 0.78rem; padding: 7px 12px; gap: 7px; }
 

@@ -1,11 +1,5 @@
 <template>
-  <header
-    class="navbar"
-    :class="{
-      'navbar--scrolled': isScrolled,
-      'navbar--transparent': route.path === '/' && !isScrolled && !menuOpen,
-    }"
-  >
+  <header class="navbar" :class="{ 'navbar--scrolled': isScrolled }">
     <div class="container navbar__inner">
 
       <RouterLink to="/" class="navbar__logo">
@@ -248,15 +242,9 @@ onUnmounted(() => {
 .navbar__link { transition: color 0.25s ease, transform 0.25s ease; }
 .navbar__link:hover { transform: translateY(-1px); }
 
-/* En el Inicio, sobre la portada: transparente con una línea sutil */
-.navbar--transparent {
-  background: transparent;
-  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.14);
-}
-
 /* Navbar al hacer scroll: un poco más sólido y con sombra */
 .navbar { transition: box-shadow 0.3s ease, background-color 0.3s ease; }
-.navbar--scrolled { background: rgba(19, 78, 134, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
 
 /* Botón del navbar */
 .navbar__wa { transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
