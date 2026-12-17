@@ -1,3 +1,4 @@
+// Imágenes: Pexels (licencia libre, sin atribución obligatoria). Verificadas una por una.
 export const articulos = [
   {
     slug: 'miedo-al-dentista',
@@ -14,7 +15,7 @@ export const articulos = [
 
       Recuerda que prevenir siempre es mejor que curar, y visitar al dentista regularmente evita tratamientos más complejos en el futuro.
     `,
-    imagen: 'https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/5355705/pexels-photo-5355705.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dra. Deysi Solorzano',
     autorId: 'deysi',
     fecha: '15 Marzo 2024',
@@ -36,7 +37,7 @@ export const articulos = [
 
       Celebra los logros con pequeñas recompensas no relacionadas con comida, como pegatinas o tiempo extra de juego.
     `,
-    imagen: 'https://images.unsplash.com/photo-1588776814546-1ffedfd5b0f4?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/4185330/pexels-photo-4185330.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dra. Deysi Solorzano',
     autorId: 'deysi',
     fecha: '28 Febrero 2024',
@@ -60,7 +61,7 @@ export const articulos = [
 
       Siempre consulta con un profesional antes de intentar cualquier tratamiento blanqueador.
     `,
-    imagen: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/5355891/pexels-photo-5355891.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dr. Lincol Poma',
     autorId: 'lincol',
     fecha: '10 Enero 2024',
@@ -82,7 +83,7 @@ export const articulos = [
 
       El tiempo de tratamiento puede variar, pero los resultados valen completamente la pena.
     `,
-    imagen: 'https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/28470229/pexels-photo-28470229.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dr. Lincol Poma',
     autorId: 'lincol',
     fecha: '5 Diciembre 2023',
@@ -104,7 +105,7 @@ export const articulos = [
 
       Con el cuidado adecuado, un implante puede durar toda la vida.
     `,
-    imagen: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/6502343/pexels-photo-6502343.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dr. Lincol Poma',
     autorId: 'lincol',
     fecha: '20 Noviembre 2023',
@@ -128,7 +129,7 @@ export const articulos = [
 
       El agua es la mejor bebida para tus dientes: hidrata, limpia y no contiene azúcar ni ácidos.
     `,
-    imagen: 'https://images.unsplash.com/photo-1505253304499-671c55fb57fe?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/6465183/pexels-photo-6465183.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dra. Deysi Solorzano',
     autorId: 'deysi',
     fecha: '8 Octubre 2023',
@@ -150,7 +151,7 @@ export const articulos = [
 
       La buena noticia es que detectada a tiempo, la enfermedad periodontal tiene tratamiento efectivo. Las visitas regulares al dentista son fundamentales para su prevención.
     `,
-    imagen: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/6627532/pexels-photo-6627532.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dr. Lincol Poma',
     autorId: 'lincol',
     fecha: '15 Septiembre 2023',
@@ -172,7 +173,7 @@ export const articulos = [
 
       Los dientes de leche son fundamentales para el habla, la alimentación y guían la erupción de los dientes definitivos.
     `,
-    imagen: 'https://images.unsplash.com/photo-1537368910025-700350fe46c7?w=800&q=80',
+    imagen: 'https://images.pexels.com/photos/12917374/pexels-photo-12917374.jpeg?auto=compress&cs=tinysrgb&w=800',
     autor: 'Dra. Deysi Solorzano',
     autorId: 'deysi',
     fecha: '1 Agosto 2023',

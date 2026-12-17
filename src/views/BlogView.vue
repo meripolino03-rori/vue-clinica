@@ -5,7 +5,11 @@
     <section class="hero-blog">
       <div class="hero-blog__inner">
         <span class="hero-blog__badge"><i class="bi bi-pencil-square"></i> Nuestro Blog</span>
-        <h1>Secretos de una sonrisa sana</h1>
+        <h1 class="hero-blog__title">
+          <svg class="hero-blog__spark hero-blog__spark--1" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" /></svg>
+          <span class="glass-text" data-text="Secretos de una sonrisa sana">Secretos de una sonrisa sana</span>
+          <svg class="hero-blog__spark hero-blog__spark--2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" /></svg>
+        </h1>
         <p>Cosas que tu dentista quiere que sepas... pero que a veces no te dicen.</p>
       </div>
     </section>
@@ -14,16 +18,25 @@
     <section class="filtros">
       <div class="container filtros__inner">
 
-        <div class="filtros__search">
-          <i class="bi bi-search"></i>
-          <input
-            v-model="busqueda"
-            type="text"
-            placeholder="Buscar artículos..."
-          />
-          <button v-if="busqueda" @click="busqueda = ''" class="filtros__clear">
-            <i class="bi bi-x"></i>
-          </button>
+        <div class="filtros__top">
+          <div class="filtros__search">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label for="buscar-blog" class="sr-only">Buscar artículos</label>
+            <input
+              id="buscar-blog"
+              v-model="busqueda"
+              type="text"
+              placeholder="Buscar artículos..."
+            />
+            <button v-if="busqueda" @click="busqueda = ''" class="filtros__clear" aria-label="Borrar búsqueda">
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+
+          <p class="filtros__count" aria-live="polite">
+            <strong>{{ articulosFiltrados.length }}</strong>
+            artículo{{ articulosFiltrados.length !== 1 ? 's' : '' }} encontrado{{ articulosFiltrados.length !== 1 ? 's' : '' }}
+          </p>
         </div>
 
         <div class="filtros__cats">
@@ -51,10 +64,6 @@
     <!-- RESULTADOS -->
     <section class="resultados">
       <div class="container">
-
-        <p class="resultados__count" v-if="articulosFiltrados.length > 0">
-          {{ articulosFiltrados.length }} artículo{{ articulosFiltrados.length !== 1 ? 's' : '' }} encontrado{{ articulosFiltrados.length !== 1 ? 's' : '' }}
-        </p>
 
         <div class="blog__grid" v-if="articulosFiltrados.length > 0">
           <RouterLink
@@ -135,8 +144,9 @@ function resetFiltros() {
 
 /* ===== HERO ===== */
 .hero-blog {
+  position: relative;
   background: #134e86;
-  padding: 5rem 0 4rem;
+  padding: 5rem 0 4.5rem;
   text-align: center;
 }
 
@@ -147,8 +157,9 @@ function resetFiltros() {
 }
 
 .hero-blog__badge {
-  display: inline-block;
-  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: #80e89b;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -157,55 +168,116 @@ function resetFiltros() {
 }
 
 .hero-blog h1 {
-  color: #fff;
+  position: relative;
+  display: inline-block;
   font-weight: 900;
   line-height: 1.1;
   margin-bottom: 1rem;
   letter-spacing: -0.5px;
 }
 
+/* Título con brillo de cristal: un destello recorre las letras */
+.glass-text {
+  color: transparent;
+  background: linear-gradient(
+    110deg,
+    #ffffff 0%, #ffffff 38%,
+    #d9f7e3 44%, #ffffff 48%, #bfe3ff 53%,
+    #ffffff 60%, #ffffff 100%
+  );
+  background-size: 260% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0 2px 0 rgba(13, 53, 96, 0.35)) drop-shadow(0 0 22px rgba(142, 197, 255, 0.35));
+  animation: brillo-cristal 5s ease-in-out 0.6s infinite;
+}
+
+@keyframes brillo-cristal {
+  0%   { background-position: 100% 0; }
+  45%  { background-position: 0% 0; }
+  100% { background-position: 0% 0; }
+}
+
+.hero-blog__spark {
+  position: absolute;
+  fill: #80e89b;
+  filter: drop-shadow(0 0 8px rgba(128, 232, 155, 0.8));
+  animation: destello 2.6s ease-in-out infinite;
+}
+.hero-blog__spark--1 { width: 22px; height: 22px; left: -30px; top: -6px; }
+.hero-blog__spark--2 { width: 16px; height: 16px; right: -24px; bottom: 2px; fill: #bfe3ff; animation-delay: 1.3s; }
+
+@keyframes destello {
+  0%, 100% { opacity: 0.4; transform: scale(0.75) rotate(0deg); }
+  50%      { opacity: 1; transform: scale(1.1) rotate(20deg); }
+}
+
 .hero-blog p {
-  color: rgba(255,255,255,0.7);
+  color: rgba(255, 255, 255, 0.85);
   line-height: 1.7;
 }
 
-/* ===== FILTROS ===== */
+/* ===== FILTROS (cristal) ===== */
 .filtros {
-  background: #fff;
-  padding: 2rem 0;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  padding: 1.75rem 0;
   position: sticky;
   top: var(--navbar-height);
   z-index: 100;
-  border-bottom: 1.5px solid #eae6e3;
+  border-bottom: 1px solid rgba(128, 232, 155, 0.45);
+  box-shadow: 0 8px 24px rgba(19, 78, 134, 0.06);
 }
 
 .filtros__inner {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.1rem;
 }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+.filtros__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.filtros__count {
+  margin: 0;
+  color: #4b5563;
+  font-size: 0.95rem;
+}
+
+.filtros__count strong { color: #134e86; font-weight: 900; }
 
 .filtros__search {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  background: #f8f9fa;
-  border: 1.5px solid #eae6e3;
-  border-radius: 999px;
-  padding: 0.75rem 1.25rem;
-  max-width: 500px;
-  transition: border-color 0.2s;
+  gap: 0.8rem;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1.5px solid #dbe7f3;
+  border-radius: 16px;
+  padding: 0 0.6rem 0 1.2rem;
+  height: 54px;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: inset 0 1px 0 #fff, 0 4px 14px rgba(19, 78, 134, 0.06);
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .filtros__search:focus-within {
-  border-color: #134e86;
+  border-color: #8ec5ff;
+  box-shadow: 0 0 0 4px rgba(142, 197, 255, 0.3);
 }
 
-.filtros__search i {
-  color: #6B7280;
-  font-size: 1rem;
-  flex-shrink: 0;
-}
+.filtros__search > i { color: #134e86; font-size: 1.1rem; flex-shrink: 0; }
 
 .filtros__search input {
   flex: 1;
@@ -214,30 +286,33 @@ function resetFiltros() {
   outline: none;
   color: #1A1A2E;
   font-family: inherit;
+  font-size: 1rem;
+  height: 100%;
+  min-width: 0;
 }
 
 .filtros__clear {
-  background: none;
+  background: #eef4fb;
   border: none;
-  color: #6B7280;
+  color: #134e86;
   cursor: pointer;
-  padding: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
   display: flex;
   align-items: center;
-  font-size: 1rem;
+  justify-content: center;
+  font-size: 0.85rem;
+  flex-shrink: 0;
 }
 
-.filtros__cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
+.filtros__cats { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 
 .filtros__cat {
-  background: #f8f9fa;
-  border: 1.5px solid #eae6e3;
-  color: #6B7280;
-  font-weight: 600;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1.5px solid #dbe7f3;
+  color: #134e86;
+  font-weight: 700;
   padding: 0.4rem 1rem;
   border-radius: 999px;
   cursor: pointer;
@@ -245,59 +320,68 @@ function resetFiltros() {
   font-family: inherit;
 }
 
-.filtros__cat:hover {
-  border-color: #134e86;
-  color: #134e86;
-}
+.filtros__cat:hover { border-color: #80e89b; background: #f1fbf4; }
 
-.filtros__cat--active {
-  background: #134e86;
-  border-color: #134e86;
-  color: #fff;
+.filtros__cat--active,
+.filtros__cat--active:hover {
+  background: #80e89b;
+  border-color: #80e89b;
+  color: #0f3a6a;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.45), 0 4px 12px rgba(128, 232, 155, 0.4);
 }
 
 /* ===== RESULTADOS ===== */
 .resultados {
-  background: #f8f9fa;
-  padding: 3rem 0 6rem;
-}
-
-.resultados__count {
-  color: #6B7280;
-  margin-bottom: 2rem;
+  position: relative;
+  background:
+    radial-gradient(40% 30% at 0% 10%, rgba(128, 232, 155, 0.16), transparent 70%),
+    radial-gradient(40% 30% at 100% 60%, rgba(142, 197, 255, 0.2), transparent 70%),
+    linear-gradient(180deg, #f3f8fd 0%, #f6fbf7 100%);
+  padding: 3.5rem 0 6rem;
 }
 
 .blog__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.75rem;
 }
 
+/* Tarjetas de cristal: al pasar el cursor se elevan como las tarjetas
+   "Agenda tu cita / Te escuchamos…" del inicio */
 .bcard {
-  background: #fff;
-  border-radius: 20px;
+  position: relative;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px) saturate(1.2);
+  -webkit-backdrop-filter: blur(12px) saturate(1.2);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 30px;
   overflow: hidden;
   text-decoration: none;
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.06),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1px 1px rgba(255, 255, 255, 0.4);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   display: flex;
   flex-direction: column;
 }
 
 .bcard:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 16px 40px rgba(0,0,0,0.1);
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(32, 95, 165, 0.12);
 }
 
 .bcard__img {
   height: 200px;
   overflow: hidden;
+  background: #e3eefb;
 }
 
 .bcard__img img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s;
+  transition: transform 0.3s ease;
   display: block;
 }
 
@@ -311,33 +395,33 @@ function resetFiltros() {
   flex: 1;
 }
 
-.bcard__cats {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
+.bcard__cats { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 
 .bcard__cat {
-  background: #eae6e3;
+  background: #e6f2ff;
   color: #134e86;
-  font-weight: 700;
-  padding: 0.2rem 0.7rem;
+  border: 1px solid #cfe4fb;
+  font-weight: 800;
+  padding: 0.2rem 0.75rem;
   border-radius: 999px;
   cursor: pointer;
-  transition: background 0.2s;
+  transition: background 0.2s, color 0.2s;
 }
 
-.bcard__cat:hover { background: #134e86; color: #fff; }
+.bcard__cat:hover { background: #134e86; border-color: #134e86; color: #fff; }
 
 .bcard__body h3 {
   font-weight: 800;
   color: #134e86;
   line-height: 1.3;
   flex: 1;
+  transition: color 0.2s;
 }
 
+.bcard:hover .bcard__body h3 { color: #0d3560; }
+
 .bcard__body p {
-  color: #6B7280;
+  color: #4b5563;
   line-height: 1.6;
 }
 
@@ -346,17 +430,17 @@ function resetFiltros() {
   flex-wrap: wrap;
   gap: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid #eae6e3;
+  border-top: 1px solid #e7eef6;
 }
 
 .bcard__meta span {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #6B7280;
+  color: #4b5563;
 }
 
-.bcard__meta i { font-size: 0.85rem; }
+.bcard__meta i { font-size: 0.85rem; color: #134e86; }
 
 /* ===== EMPTY ===== */
 .blog__empty {
@@ -366,7 +450,7 @@ function resetFiltros() {
 
 .blog__empty i {
   font-size: 3rem;
-  color: #d1d5db;
+  color: #80e89b;
   display: block;
   margin-bottom: 1rem;
 }
@@ -406,6 +490,7 @@ function resetFiltros() {
 
 @media (max-width: 768px) {
   .blog__grid { grid-template-columns: 1fr; }
+  .filtros__search { max-width: none; }
   .filtros { position: relative; top: 0; }
 }
 
@@ -415,7 +500,6 @@ function resetFiltros() {
 .hero-blog p      { font-size: var(--text-body-lg); }
 .filtros__search input { font-size: var(--text-body); }
 .filtros__cat     { font-size: var(--text-small); }
-.resultados__count { font-size: var(--text-small); }
 .bcard__cat       { font-size: var(--text-badge); }
 .bcard__body h3   { font-size: var(--text-card-title); }
 .bcard__body p    { font-size: var(--text-body); }
