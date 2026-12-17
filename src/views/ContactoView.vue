@@ -19,10 +19,10 @@
       <div class="container formulario__inner">
 
         <div class="formulario__content">
-          <div class="formulario__top">
-            <span class="formulario__tag">Escríbenos</span>
-            <img :src="dienteOrbita" alt="" class="formulario__diente" width="150" height="100" aria-hidden="true" />
-          </div>
+          <span class="formulario__tag">
+            <img :src="dienteOrbita" alt="" class="formulario__diente" width="36" height="24" aria-hidden="true" />
+            Escríbenos
+          </span>
           <h2>¿Tienes alguna consulta?</h2>
           <p>Completa el formulario y te responderemos a la brevedad.</p>
           <div class="formulario__rapido">
@@ -285,8 +285,6 @@ function enviarFormulario() {
   flex-direction: column;
   justify-content: center;
   padding: 0.8rem 1.1rem;
-  position: relative;
-  overflow: hidden;
   background: #fff;
   border: 1px solid rgba(255, 255, 255, 0.9);
   border-radius: 20px;
@@ -295,34 +293,17 @@ function enviarFormulario() {
   min-width: 0;
 }
 
-.info__item::before {
-  content: '';
-  position: absolute;
-  left: 0; top: 0; bottom: 0;
-  width: 4px;
-  background: #80e89b;
-  transform: scaleY(0);
-  transform-origin: bottom;
-  transition: transform 0.3s ease;
-}
-
-.info__item:hover::before { transform: scaleY(1); }
-
 .info__item:hover {
   transform: translateY(-4px);
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
 }
 
 .info__icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #134e86;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #80e89b;
-  font-size: 1rem;
+  color: #134e86;
+  font-size: 1.3rem;
   flex-shrink: 0;
 }
 
@@ -357,8 +338,8 @@ function enviarFormulario() {
 
 .formulario__inner {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 3.5rem;
+  grid-template-columns: 1fr minmax(0, 560px);
+  gap: 5rem;
   align-items: stretch;
 }
 
@@ -405,31 +386,11 @@ function enviarFormulario() {
   font-size: var(--text-body);
 }
 
-.formulario__top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 0.4rem;
-}
-
-.formulario__top .formulario__tag { margin-bottom: 0; }
-
 .formulario__diente {
-  width: 128px;
+  width: 34px;
   height: auto;
-  margin: -1.25rem 0 -0.75rem;
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.25));
-  animation: diente-flota 5s ease-in-out infinite;
-}
-
-@keyframes diente-flota {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50%      { transform: translateY(-8px) rotate(3deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .formulario__diente { animation: none; }
+  margin: -6px 0 -6px -6px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.25));
 }
 
 .formulario__rapido {
@@ -518,7 +479,7 @@ function enviarFormulario() {
 
 .form__row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.85rem;
 }
 
@@ -526,6 +487,7 @@ function enviarFormulario() {
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  min-width: 0;
 }
 
 .form__group label {
@@ -547,6 +509,8 @@ function enviarFormulario() {
   background: rgba(255, 255, 255, 0.1);
   font-size: var(--text-body);
   backdrop-filter: blur(4px);
+  width: 100%;
+  min-width: 0;
 }
 
 .form__group textarea {
@@ -626,7 +590,7 @@ function enviarFormulario() {
    CTA FINAL
 ============================================================ */
 .cta-final {
-  background: #8ec5ff;
+  background: #80e89b;
   padding: 4rem 0;
 }
 
@@ -680,14 +644,14 @@ function enviarFormulario() {
 }
 
 .cta-final__btn--ig {
-  background: rgba(255, 255, 255, 0.55);
+  background: #fff;
   color: #134e86;
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  border: 2px solid #fff;
 }
 
 .cta-final__btn--ig:hover {
-  background: #fff;
   transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(19, 78, 134, 0.2);
 }
 
 /* ============================================================
@@ -708,6 +672,5 @@ function enviarFormulario() {
   .form__row             { grid-template-columns: 1fr; }
   .info__items           { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
   .formulario__form      { padding: 1.5rem; }
-  .formulario__diente    { width: 104px; margin: -0.5rem 0 -0.5rem; }
 }
 </style>
