@@ -89,13 +89,21 @@
           <span class="faq__tag">Preguntas Frecuentes</span>
           <h2 class="faq__title">Resolvemos tus dudas antes de tu cita</h2>
           <div class="faq__item" v-for="(item, i) in faqs" :key="i">
-            <button class="faq__question" @click="item.open = !item.open">
+            <button
+              class="faq__question"
+              :aria-expanded="faqAbierta === i"
+              :aria-controls="'faq-r-' + i"
+              @click="faqAbierta = faqAbierta === i ? null : i"
+            >
               <span>{{ item.pregunta }}</span>
-              <i class="bi" :class="item.open ? 'bi-dash-circle' : 'bi-plus-circle'"></i>
+              <i class="bi" :class="faqAbierta === i ? 'bi-dash-circle' : 'bi-plus-circle'" aria-hidden="true"></i>
             </button>
-            <transition name="faq-slide">
-              <div v-if="item.open" class="faq__answer">{{ item.respuesta }}</div>
-            </transition>
+            <!-- Una sola respuesta abierta; se despliega suave sin saltos -->
+            <div :id="'faq-r-' + i" class="faq__panel" :class="{ 'faq__panel--open': faqAbierta === i }">
+              <div class="faq__panel-in">
+                <div class="faq__answer">{{ item.respuesta }}</div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -121,6 +129,7 @@ const pasos = [
   { imagen: sonrisaIcon, titulo: 'Transforma tu sonrisa',      desc: 'Iniciamos tu tratamiento para ayudarte a lograr los resultados que deseas.' },
 ]
 
+const faqAbierta = ref(null)
 const faqs = ref([
   { pregunta: '¿Cómo agendo mi cita?',            respuesta: 'Contáctanos por WhatsApp o teléfono y programa tu atención en el horario que mejor se adapte a ti.', open: false },
   { pregunta: '¿Qué sucede en la primera consulta?', respuesta: 'Realizamos una evaluación completa para conocer el estado de tu salud bucal.', open: false },
@@ -448,13 +457,12 @@ const faqs = ref([
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 3rem;
-  align-items: start;
+  align-items: center;
 }
 
-/* La imagen mantiene su tamaño y acompaña al bajar mientras se leen las respuestas */
+/* La imagen queda centrada respecto a las preguntas */
 .faq__image {
-  position: sticky;
-  top: calc(var(--navbar-height) + 1.5rem);
+  position: relative;
   aspect-ratio: 6 / 5;
   border-radius: 24px;
   overflow: hidden;
@@ -566,10 +574,23 @@ const faqs = ref([
   line-height: 1.7;
 }
 
-.faq-slide-enter-active,
-.faq-slide-leave-active { transition: all 0.25s ease; }
-.faq-slide-enter-from,
-.faq-slide-leave-to { opacity: 0; transform: translateY(-8px); }
+.faq__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.35s ease, opacity 0.3s ease;
+}
+
+.faq__panel--open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq__panel-in { overflow: hidden; min-height: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__panel { transition: none; }
+}
 
 /* ============================================================
    RESPONSIVE
