@@ -15,9 +15,6 @@
 
 
     <div class="hp__inner">
-      <p class="hp__eyebrow hp-in" style="--d: 0.05s">
-        <i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Cuidando la salud bucal de las familias huanuqueñas
-      </p>
 
       <h1 id="hp-title" class="hp__title hp-in" style="--d: 0.15s">
         Tu sonrisa lo dice todo<br />y nosotros la

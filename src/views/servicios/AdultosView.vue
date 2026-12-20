@@ -6,14 +6,26 @@
             <div class="adults-hero__inner">
                 <div class="adults-hero__content">
                     <span class="adults-hero__badge">
-                        <i class="bi bi-award-fill"></i> Atención Adultos
+                        <i class="bi bi-award-fill" aria-hidden="true"></i> Atención Adultos
                     </span>
                     <h1>Recupera tu sonrisa con <em>confianza</em></h1>
-                    <p>Diagnóstico preciso y tratamientos personalizados para cuidar tu salud bucal en cada etapa
-                        de tu vida.</p>
-                    <a :href="whatsappUrl" target="_blank" rel="noopener" class="adults-hero__btn-primary">
-                        <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
-                    </a>
+                    <p>Evaluamos tu caso con calma y te explicamos cada opción antes de empezar: limpieza,
+                        curaciones, endodoncia, carillas, ortodoncia y prótesis, en un solo lugar.</p>
+
+                    <ul class="adults-hero__puntos">
+                        <li><i class="bi bi-search-heart" aria-hidden="true"></i> Diagnóstico claro</li>
+                        <li><i class="bi bi-clipboard2-check" aria-hidden="true"></i> Plan a tu medida</li>
+                        <li><i class="bi bi-chat-heart" aria-hidden="true"></i> Te explicamos todo</li>
+                    </ul>
+
+                    <div class="adults-hero__acciones">
+                        <a :href="whatsappUrl" target="_blank" rel="noopener" class="adults-hero__btn-primary">
+                            <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
+                        </a>
+                        <a href="#tratamientos" class="adults-hero__btn-link">
+                            Ver tratamientos <i class="bi bi-arrow-down" aria-hidden="true"></i>
+                        </a>
+                    </div>
                 </div>
                 <img src="@/assets/images/portada-adulto.webp" alt="Dos pacientes adultas sonriendo y abrazadas" width="920" height="533" fetchpriority="high" class="adults-hero__image" />
             </div>
@@ -296,6 +308,61 @@ const tratamientos = [
     box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4);
 }
 
+.adults-hero__puntos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.4rem;
+}
+
+.adults-hero__puntos li {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #fff;
+    font-weight: 700;
+    font-size: var(--text-small, 0.95rem);
+}
+
+.adults-hero__puntos i {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(128, 232, 155, 0.16);
+    color: #80e89b;
+    font-size: 0.95rem;
+}
+
+.adults-hero__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 0.4rem;
+}
+
+.adults-hero__btn-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #fff;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: var(--text-small, 0.95rem);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+    padding-bottom: 2px;
+    transition: border-color 0.2s, color 0.2s;
+}
+
+.adults-hero__btn-link:hover { color: #80e89b; border-color: #80e89b; }
+.adults-hero__btn-link i { transition: transform 0.2s; }
+.adults-hero__btn-link:hover i { transform: translateY(3px); }
+
 /* Imagen recortada apoyada en el borde inferior de la portada */
 .adults-hero__image {
     width: 100%;
@@ -497,6 +564,9 @@ const tratamientos = [
     .adults-hero__btn-primary {
         margin: 0 auto;
     }
+
+    .adults-hero__puntos,
+    .adults-hero__acciones { justify-content: center; }
 
     .adults-hero__image {
         max-width: 360px;
