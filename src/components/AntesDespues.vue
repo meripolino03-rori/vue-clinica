@@ -236,14 +236,16 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   z-index: 5;
   padding: 1rem 1.15rem;
   border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #134e86;
   cursor: default;
 }
 
 .ad__info strong { display: block; font-weight: 800; font-size: 1rem; margin-bottom: 0.2rem; color: #134e86; }
-.ad__info p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #4b5563; }
+.ad__info p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #1f3f66; }
 
 .ad-info-enter-active, .ad-info-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
 .ad-info-enter-from, .ad-info-leave-to { opacity: 0; transform: translateY(10px); }

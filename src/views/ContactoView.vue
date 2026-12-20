@@ -196,20 +196,22 @@ function enviarFormulario() {
 /* ============================================================
    HERO
 ============================================================ */
-.contacto-top { background: #134e86; }
+/* Formulario en el azul más claro */
+.contacto-top {
+  background:
+    radial-gradient(ellipse 55% 40% at 90% 30%, rgba(142, 197, 255, 0.4), transparent 70%),
+    linear-gradient(160deg, #1c64a8 0%, #2C6CB5 55%, #3b7fc4 100%);
+}
 
-/* Portada en un azul más claro, separada del formulario con un borde recto */
+/* Portada en el azul oscuro de la marca */
 .hero-ct {
   position: relative;
-  background:
-    radial-gradient(ellipse 55% 60% at 90% 0%, rgba(142, 197, 255, 0.55), transparent 70%),
-    linear-gradient(160deg, #1c64a8 0%, #2C6CB5 55%, #3b7fc4 100%);
+  background: #134e86;
   overflow: hidden;
   display: flex;
   align-items: center;
   margin-top: calc(-1 * var(--navbar-height));
   padding: calc(var(--navbar-height) + 4.5rem) 0 4.5rem;
-  border-bottom: 3px solid rgba(128, 232, 155, 0.55);
 }
 
 
