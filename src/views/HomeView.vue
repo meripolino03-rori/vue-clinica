@@ -83,7 +83,7 @@
     <section class="faq">
       <div class="container faq__inner">
         <div class="faq__image">
-          <img loading="lazy" decoding="async" src="@/assets/images/consulta-odontologica.webp" alt="Consulta odontológica en la Clínica Dental San Martín de Porres" />
+          <img loading="lazy" decoding="async" src="@/assets/images/consulta-bebe.webp" width="1024" height="1024" alt="Odontopediatra revisando con cuidado la boca de un bebé en la clínica" />
         </div>
         <div class="faq__content">
           <span class="faq__tag">Preguntas Frecuentes</span>
@@ -448,15 +448,25 @@ const faqs = ref([
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 3rem;
-  align-items: start;
+  align-items: stretch;
+}
+
+/* La imagen acompaña a las preguntas: crece con ellas al abrirlas */
+.faq__image {
+  position: relative;
+  min-height: 420px;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
 }
 
 .faq__image img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  border-radius: 24px;
+  height: 100%;
   object-fit: cover;
-  object-position: top;
-  max-height: 410px;
+  object-position: center 35%;
   display: block;
 }
 
