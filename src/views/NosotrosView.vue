@@ -26,12 +26,10 @@
                 :despues="casoDespues"
                 alt-antes="Antes: mordida cruzada anterior (clase III) en paciente de 11 años"
                 alt-despues="Después de 4 meses de tratamiento interceptivo con brackets"
+                titulo="Antes y después"
+                descripcion="Tratamiento interceptivo de clase III en paciente de 11 años · 4 meses de evolución."
               />
             </div>
-            <figcaption class="caso__texto">
-              <strong><i class="bi bi-stars" aria-hidden="true"></i> Antes y después</strong>
-              <span>Tratamiento interceptivo de clase III en paciente de 11 años · 4 meses de evolución</span>
-            </figcaption>
           </figure>
         </div>
 
@@ -279,34 +277,12 @@ const razones = [
 /* Antes y después: mismo borde fino de las tarjetas del inicio */
 .caso { margin: 0; }
 
-/* Imagen limpia: sin borde, sin sombra y con esquinas rectas */
+/* Imagen limpia, sin borde ni sombra, con esquinas redondeadas */
 .caso__marco {
+  border-radius: 30px;
   overflow: hidden;
 }
 
-.caso__marco :deep(.ad) { border-radius: 0; }
-
-.caso__texto {
-  margin-top: 1rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.2rem;
-  text-align: center;
-}
-
-.caso__texto strong {
-  color: #134e86;
-  font-weight: 800;
-  font-size: 1.05rem;
-}
-
-.caso__texto strong i { color: #4cc274; }
-
-.caso__texto span {
-  color: #6B7280;
-  font-size: 0.92rem;
-}
 
 /* Palabras clave: solo negrita en azul */
 .clave {

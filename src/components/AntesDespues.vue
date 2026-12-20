@@ -2,7 +2,7 @@
   <div
     ref="caja"
     class="ad"
-    :class="{ 'ad--arrastrando': arrastrando }"
+    :class="{ 'ad--arrastrando': arrastrando, 'ad--info': infoAbierta }"
     :style="{ '--pos': pos + '%' }"
     @pointerdown="empezar"
   >
@@ -19,6 +19,25 @@
     <div class="ad__linea" aria-hidden="true">
       <span class="ad__mango"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span>
     </div>
+
+    <!-- Botón de información y descripción sobre cristal -->
+    <button
+      v-if="titulo || descripcion"
+      type="button"
+      class="ad__info-btn"
+      :aria-expanded="infoAbierta"
+      :aria-label="infoAbierta ? 'Ocultar descripción del caso' : 'Ver descripción del caso'"
+      @pointerdown.stop
+      @click.stop="infoAbierta = !infoAbierta"
+    >
+      <i :class="infoAbierta ? 'bi bi-x-lg' : 'bi bi-info-lg'" aria-hidden="true"></i>
+    </button>
+    <Transition name="ad-info">
+      <div v-if="infoAbierta" class="ad__info" @pointerdown.stop>
+        <strong v-if="titulo">{{ titulo }}</strong>
+        <p v-if="descripcion">{{ descripcion }}</p>
+      </div>
+    </Transition>
 
     <input
       v-model.number="pos"
@@ -40,7 +59,11 @@ defineProps({
   despues: { type: String, required: true },
   altAntes: { type: String, default: 'Antes del tratamiento' },
   altDespues: { type: String, default: 'Después del tratamiento' },
+  titulo: { type: String, default: '' },
+  descripcion: { type: String, default: '' },
 })
+
+const infoAbierta = ref(false)
 
 const caja = ref(null)
 const pos = ref(50)
@@ -73,7 +96,7 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   width: 100%;
   aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: 30px;
   cursor: ew-resize;
   user-select: none;
   touch-action: pan-y;
@@ -109,29 +132,27 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   position: absolute;
   bottom: 12px;
   z-index: 2;
-  padding: 0.3rem 0.85rem;
-  border-radius: 999px;
   font-weight: 800;
-  font-size: 0.8rem;
-  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  color: #fff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55);
   pointer-events: none;
 }
 
-.ad__etiqueta--antes { left: 12px; background: rgba(19, 78, 134, 0.85); color: #fff; }
-.ad__etiqueta--despues { right: 12px; background: rgba(128, 232, 155, 0.92); color: #134e86; }
+.ad__etiqueta { transition: opacity 0.2s; }
+.ad--info .ad__etiqueta { opacity: 0; }
+
+.ad__etiqueta--antes { left: 18px; }
+.ad__etiqueta--despues { right: 18px; }
 
 .ad__linea {
   position: absolute;
   top: 0;
   bottom: 0;
   left: var(--pos);
-  width: 3px;
-  margin-left: -1.5px;
-  background: #fff;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.35);
+  width: 0;
   z-index: 3;
   pointer-events: none;
 }
@@ -171,6 +192,52 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   pointer-events: none;
 }
 
-.ad__rango:focus-visible ~ .ad__linea .ad__mango,
-.ad:focus-within .ad__mango { outline: 3px solid #80e89b; outline-offset: 3px; }
+.ad__rango:focus-visible ~ .ad__linea .ad__mango { outline: 3px solid #80e89b; outline-offset: 3px; }
+
+/* Información del caso */
+.ad__info-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #fff;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+
+.ad__info-btn:hover { background: #fff; color: #134e86; transform: scale(1.06); }
+.ad__info-btn:focus-visible { outline: 3px solid #80e89b; outline-offset: 2px; }
+
+.ad__info {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  z-index: 5;
+  padding: 1rem 1.15rem;
+  border-radius: 20px;
+  background: rgba(13, 53, 96, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: #fff;
+  cursor: default;
+}
+
+.ad__info strong { display: block; font-weight: 800; font-size: 1rem; margin-bottom: 0.2rem; }
+.ad__info p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92); }
+
+.ad-info-enter-active, .ad-info-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
+.ad-info-enter-from, .ad-info-leave-to { opacity: 0; transform: translateY(10px); }
 </style>
