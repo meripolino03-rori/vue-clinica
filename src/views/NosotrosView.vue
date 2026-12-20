@@ -19,8 +19,8 @@
 
         <div class="quienes__img">
           <!-- ANTES Y DESPUÉS DE UN CASO REAL -->
-          <div class="photobooth">
-            <div class="photobooth__frame photobooth__frame--main">
+          <figure class="caso">
+            <div class="caso__marco">
               <AntesDespues
                 :antes="casoAntes"
                 :despues="casoDespues"
@@ -28,17 +28,11 @@
                 alt-despues="Después de 4 meses de tratamiento interceptivo con brackets"
               />
             </div>
-
-            <div class="location-card caso-card">
-              <div class="location-card__body">
-                <h4><i class="bi bi-stars" aria-hidden="true"></i> Antes y después</h4>
-                <p>
-                  Tratamiento interceptivo de clase III en paciente de 11 años<br />
-                  <small>4 meses de evolución · Desliza para comparar</small>
-                </p>
-              </div>
-            </div>
-          </div>
+            <figcaption class="caso__texto">
+              <strong><i class="bi bi-stars" aria-hidden="true"></i> Antes y después</strong>
+              <span>Tratamiento interceptivo de clase III en paciente de 11 años · 4 meses de evolución</span>
+            </figcaption>
+          </figure>
         </div>
 
         <div class="quienes__content">
@@ -282,7 +276,50 @@ const razones = [
   border-radius: 6px;
 }
 
-.caso-card { cursor: default; }
+/* Antes y después: mismo borde fino de las tarjetas del inicio */
+.caso { margin: 0; }
+
+.caso__marco {
+  border-radius: 30px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  overflow: hidden;
+  box-shadow: 0 15px 35px rgba(19, 78, 134, 0.18),
+              inset 0 1px 1px rgba(255, 255, 255, 0.9);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.caso__marco:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 44px rgba(19, 78, 134, 0.25);
+}
+
+.caso__marco :deep(.ad) { border-radius: 28px; }
+
+.caso__texto {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  text-align: center;
+}
+
+.caso__texto strong {
+  color: #134e86;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.caso__texto strong i { color: #4cc274; }
+
+.caso__texto span {
+  color: #6B7280;
+  font-size: 0.92rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caso__marco { transition: none; }
+}
 
 .photobooth__frame--main::after {
   content: '';
