@@ -81,7 +81,7 @@ import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
 // Foto real de un caso de la clínica (brackets)
-import fotoBrackets from '@/assets/images/caso-clase3-despues.webp'
+import fotoBrackets from '@/assets/images/ortodoncia-brackets.webp' // foto propia, recortada sin el texto
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para adultos.')
 const enfActivo = ref(null)
@@ -221,8 +221,9 @@ const tratamientos = [
 .adults-hero {
     display: flex;
     align-items: stretch;
-    min-height: 500px;
-    padding-top: 90px;
+    min-height: 65vh;
+    margin-top: calc(-1 * var(--navbar-height));
+    padding-top: var(--navbar-height);
     background: #134e86;
     overflow: hidden;
     position: relative;
@@ -248,7 +249,7 @@ const tratamientos = [
     display: flex;
     flex-direction: column;
     gap: 1.1rem;
-    padding: 3rem 0;
+    padding: 2.5rem 0;
     flex-shrink: 0;
 }
 

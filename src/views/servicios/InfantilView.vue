@@ -145,62 +145,66 @@ const enfermedades = [
     },
 ]
 
+// Fotos de Pexels (licencia libre), una por tratamiento, todas con niños
+const pexels = (id, w = 700) =>
+    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
+
 const tratamientos = [
     {
         titulo: 'Limpieza Dental',
         categoria: 'Preventivo',
         desc: 'Eliminación profesional de placa bacteriana y sarro acumulado con instrumentos suaves especialmente seleccionados para la boca de los más pequeños, dejando sus dientes limpios y saludables.',
         detalles: ['Duración: 30 minutos aprox.', 'Sin dolor, totalmente seguro', 'Recomendado cada 6 meses', 'Incluye pulido dental infantil'],
-        imagen: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&q=80',
+        imagen: pexels(7800568),
     },
     {
         titulo: 'Fluorización',
         categoria: 'Preventivo',
         desc: 'Aplicación tópica de flúor en alta concentración para fortalecer el esmalte dental y crear una barrera protectora natural contra la caries, ideal para niños en plena etapa de crecimiento.',
         detalles: ['Solo 10–15 minutos', 'Sin dolor ni incomodidad', 'Ideal desde los 3 años', 'Reduce el riesgo de caries hasta 40%'],
-        imagen: 'https://images.unsplash.com/photo-1607613009820-a29f7bb81c04?w=600&q=80',
+        imagen: pexels(7800577),
     },
     {
         titulo: 'Sellantes Dentales',
         categoria: 'Preventivo',
         desc: 'Finas capas de resina aplicadas en las fosas y fisuras de los molares infantiles para evitar la acumulación de bacterias en zonas de difícil acceso con el cepillo dental.',
         detalles: ['Sin anestesia ni taladro', 'Duración: 5 a 10 años', 'Ideal al brotar molares a los 6 y 12 años', 'Protección del 80% contra caries molar'],
-        imagen: 'https://images.unsplash.com/photo-1588776814546-1ffbb5e2294d?w=600&q=80',
+        imagen: pexels(7789705),
     },
     {
         titulo: 'Obturaciones (Resinas)',
         categoria: 'Restaurador',
         desc: 'Tratamiento de caries con resinas compuestas del mismo color del diente, diseñadas para restaurar función y estética de forma segura, sin mercurio y con resultado inmediato.',
         detalles: ['Material 100% seguro, sin mercurio', 'Del color exacto del diente', 'Anestesia tópica suave si es necesario', 'Resultado en una sola sesión'],
-        imagen: 'https://images.unsplash.com/photo-1629909613654-28e377c37b09?w=600&q=80',
+        imagen: pexels(19775904),
     },
     {
         titulo: 'Pulpotomía',
         categoria: 'Endodoncia',
         desc: 'Tratamiento del nervio en dientes de leche para eliminar la infección y preservar el diente hasta su caída natural, sin afectar el diente permanente que está formándose debajo.',
         detalles: ['Alternativa al nervio en leche', 'Evita la pérdida dental prematura', 'Con anestesia local para mayor comodidad', 'Protege el diente permanente en formación'],
-        imagen: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80',
+        imagen: pexels(7800657),
     },
     {
         titulo: 'Ortopedia Maxilar',
         categoria: 'Correctivo',
         desc: 'Corrección temprana de alteraciones en el desarrollo de los maxilares mediante aparatos removibles o fijos, previniendo tratamientos mucho más complejos y costosos en el futuro.',
         detalles: ['Diagnóstico digital con radiografías', 'Aparatos cómodos y fáciles de usar', 'Ideal entre los 5 y 10 años', 'Reduce la necesidad de ortodoncia futura'],
-        imagen: 'https://images.unsplash.com/photo-1598256989361-02f1e2e11a29?w=600&q=80',
+        imagen: pexels(35000862),
     },
     {
         titulo: 'Extracciones Infantiles',
         categoria: 'Cirugía Menor',
         desc: 'Extracción segura y sin dolor de dientes de leche que no caen naturalmente, que generan molestia o que interfieren con la correcta erupción de los dientes permanentes.',
         detalles: ['Anestesia local adaptada a niños', 'Procedimiento rápido y controlado', 'Post-operatorio sencillo', 'Indicaciones claras para los padres'],
-        imagen: 'https://images.unsplash.com/photo-1629909615957-be38d48fbbe4?w=600&q=80',
+        imagen: pexels(8224633),
     },
     {
         titulo: 'Mantenedores de Espacio',
         categoria: 'Preventivo',
         desc: 'Dispositivos fijos o removibles que preservan el espacio dejado por un diente de leche perdido prematuramente, guiando la correcta erupción y posición del diente permanente.',
         detalles: ['Evitan apiñamiento dental futuro', 'Materiales hipoalergénicos y seguros', 'Fácil adaptación para el niño', 'Control periódico cada 3 a 6 meses'],
-        imagen: 'https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600&q=80',
+        imagen: pexels(7800569),
     },
 ]
 </script>

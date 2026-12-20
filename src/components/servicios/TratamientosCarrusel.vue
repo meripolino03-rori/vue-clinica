@@ -1,5 +1,5 @@
 <template>
-  <section :id="seccionId" class="tc" :class="{ 'tc--ninos': variante === 'ninos' }">
+  <section :id="seccionId" class="tc" :class="variante === 'ninos' ? 'tc--ninos' : 'tc--adultos'">
     <!-- Ola de entrada (solo niños) -->
     <svg v-if="variante === 'ninos'" class="tc__wave-top" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 0 H1440 V30 C 1280 70 1120 70 960 40 S 640 0 480 35 S 160 80 0 40 Z" />
@@ -46,6 +46,13 @@
           @keydown.enter.prevent="alternar(i)"
           @keydown.space.prevent="alternar(i)"
         >
+          <!-- Foto de portada (solo adultos) -->
+          <div v-if="variante !== 'ninos'" class="tc__foto">
+            <img v-if="!rotas.has(i % items.length)" :src="t.imagen" alt="" loading="lazy" decoding="async" @error="marcarRota(i % items.length)" />
+            <span class="tc__foto-badge">{{ t.categoria || 'Tratamiento' }}</span>
+            <span class="tc__foto-num" aria-hidden="true">{{ String((i % items.length) + 1).padStart(2, '0') }}</span>
+          </div>
+
           <div class="tc__body">
             <div class="tc__top">
               <span class="tc__badge">{{ t.categoria || 'Tratamiento' }}</span>
@@ -500,6 +507,110 @@ onUnmounted(() => {
 
 
 /* ── Variante niños: más color y rebote ── */
+
+/* ============================================================
+   VARIANTE ADULTOS — foto arriba, borde blanco fino, cristal
+============================================================ */
+.tc--adultos .tc__card {
+  height: 440px;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+}
+
+.tc--adultos .tc__top { display: none; }
+
+.tc--adultos .tc__body {
+  height: auto;
+  flex: 1;
+  padding: 1.15rem 1.4rem 1.3rem;
+  gap: 0.55rem;
+}
+
+.tc--adultos .tc__desc { -webkit-line-clamp: 3; }
+
+.tc__foto {
+  position: relative;
+  flex-shrink: 0;
+  height: 200px;
+  margin: 8px 8px 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #8ec5ff 0%, #2C6CB5 100%);
+}
+
+.tc__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.tc__card:hover .tc__foto img { transform: scale(1.06); }
+
+/* Degradado suave para que las etiquetas se lean sobre cualquier foto */
+.tc__foto::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(19, 78, 134, 0.35) 0%, transparent 45%);
+  pointer-events: none;
+}
+
+/* Brillo tipo espejo al pasar el mouse */
+.tc__foto::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  z-index: 2;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.45) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.tc__card:hover .tc__foto::after { animation: tc-brillo 0.9s ease; }
+
+@keyframes tc-brillo { to { left: 130%; } }
+
+.tc__foto-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #134e86;
+  font-weight: 800;
+  font-size: var(--text-badge);
+}
+
+.tc__foto-num {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  z-index: 3;
+  color: #fff;
+  font-weight: 900;
+  font-size: 1.9rem;
+  line-height: 1;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tc__card:hover .tc__foto::after { animation: none; }
+  .tc__card:hover .tc__foto img { transform: none; }
+}
+
 .tc--ninos { padding-top: 7rem; }
 
 .tc__wave-top {
