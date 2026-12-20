@@ -1,58 +1,21 @@
-# Clínica Dental San Martín de Porres — web (Vue 3 + Vite)
+# Clínica Dental San Martín de Porres — Sitio web oficial
 
-Web publicada en GitHub Pages: https://meripolino03-rori.github.io/vue-clinica/
+Sitio web de la **Clínica Dental San Martín de Porres** (Huánuco, Perú).
 
-## Comandos
+**Proyecto privado.** Este repositorio contiene el sitio web de un negocio y no es una plantilla ni un proyecto de código abierto.
 
-```sh
-npm install        # instalar dependencias
-npm run dev        # servidor local con recarga (http://localhost:5173/vue-clinica/)
-npm run build      # compila a /dist + genera páginas por ruta, 404.html, sitemap y robots
-npm run preview    # ver la versión compilada
-```
+## Derechos
 
-Cada `git push` a `main` publica automáticamente (`.github/workflows/deploy.yml`).
+© 2026 Clínica Dental San Martín de Porres. Diseño y desarrollo: **Rori**. Todos los derechos reservados.
 
-## Datos de la clínica
+El código, el diseño, los textos, las ilustraciones, las fotografías de la clínica y los casos clínicos son propiedad de sus titulares. No está permitido copiarlos, reproducirlos, modificarlos, distribuirlos ni reutilizarlos, total o parcialmente, sin autorización escrita. Ver [`LICENSE`](LICENSE).
 
-Teléfono, WhatsApp, horarios, dirección, redes, RUC, ID de Google Analytics, etc. se editan en
-**un solo archivo**: `src/config/site.js`.
+Las fotografías de pacientes son confidenciales y solo pueden mostrarse en este sitio.
 
-## Checklist antes de lanzar (20 puntos)
+## Mantenimiento
 
-| # | Punto | Estado / dónde |
-|---|-------|----------------|
-| 1 | Aviso legal | `/aviso-legal` — completar razón social y RUC en `site.js` |
-| 2 | Política de privacidad | `/politica-de-privacidad` (Ley 29733 y DS 016-2024-JUS) |
-| 3 | Aviso de cookies | Banner `CookieBanner.vue` + `/politica-de-cookies` |
-| 4 | Forzar HTTPS | GitHub → Settings → Pages → marcar **Enforce HTTPS** |
-| 5 | Meta títulos y descripciones | Por ruta en `router/index.js` + HTML estático por página (`scripts/postbuild.mjs`) |
-| 6 | Datos estructurados | JSON-LD `Dentist` inyectado en todas las páginas |
-| 7 | Sitemap y robots.txt | Generados en el build. Enviar sitemap en Google Search Console |
-| 8 | Ficha de Google | **Manual**: crear/verificar Perfil de Empresa en Google y enlazar la web |
-| 9 | Favicon | `public/favicon.ico`, `apple-touch-icon.png`, iconos 192/512 |
-| 10 | Texto alternativo | Alts descriptivos; iconos decorativos con `alt=""` |
-| 11 | Imágenes comprimidas | Todas en WebP (de 18,6 MB a 0,75 MB) |
-| 12 | Velocidad | Rutas con carga diferida, `loading="lazy"`, hero con `fetchpriority` |
-| 13 | Contraste | Botones WhatsApp `#15803d`, textos del footer y grises corregidos |
-| 14 | Móvil | Revisado a 390 px |
-| 15 | Página 404 | `NotFoundView.vue` + `404.html` |
-| 16 | Enlaces rotos | Arreglado "Nuestra historia", recarga de rutas y fotos de adultos |
-| 17 | Formularios anti-spam | Campo trampa, tiempo mínimo, límite de envíos, bloqueo de enlaces |
-| 18 | WhatsApp visible | Botón flotante fijo en todas las páginas |
-| 19 | Analítica | GA4 tras consentimiento: pegar ID en `site.js` → `gaId` |
-| 20 | Una sola llamada a la acción | "Agendar cita por WhatsApp" en toda la web |
+El mantenimiento del sitio está a cargo de la desarrolladora. Para cambios en el contenido, contacta con ella.
 
-## Blog (Google Sheets)
-
-Los artículos se escriben en la hoja **"Blog - Clínica Dental San Martín de Porres"** de Google Drive
-(pestaña `Articulos`; instrucciones en la pestaña `Instrucciones`).
-
-- Un artículo se publica al poner **Sí** en la columna *Publicar*. Aparece en la web en unos 5 minutos.
-- La web lee la hoja desde el navegador (`src/composables/useArticulos.js`).
-- Al construir (`npm run build`), `scripts/fetch-blog.mjs` descarga la hoja y guarda una copia en
-  `src/data/blog.generated.js`, para generar la página de cada artículo (SEO) y el sitemap.
-  Si Google no responde, se usa la última copia.
-- GitHub reconstruye la web cada día a las 6:00 (hora de Perú), ver `.github/workflows/deploy.yml`.
-- El ID de la hoja está en `src/data/blogSheet.js`. La hoja debe seguir compartida como
-  "Cualquier persona con el enlace: lector".
+- **Datos de la clínica** (teléfono, dirección, horarios, redes): se actualizan en un único archivo de configuración.
+- **Blog**: los artículos los redactan los odontólogos de la clínica desde una hoja de Google privada. El acceso de edición es solo para personal autorizado.
+- **Publicación**: los cambios aprobados se publican automáticamente.

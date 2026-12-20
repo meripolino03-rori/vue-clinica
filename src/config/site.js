@@ -9,7 +9,7 @@ export const SITE = {
   nombreCorto: 'San Martín de Porres',
   url: 'https://meripolino03-rori.github.io/vue-clinica',
   descripcion:
-    'Clínica odontológica en Huánuco: odontopediatría, ortodoncia, implantes, limpieza y blanqueamiento dental para niños y adultos. Agenda tu cita por WhatsApp.',
+    'Clínica odontológica en Huánuco: odontopediatría, ortodoncia, carillas, endodoncia, limpieza y blanqueamiento dental para niños y adultos. Agenda tu cita por WhatsApp.',
 
   telefono: '+51990980113',
   telefonoVisible: '+51 990 980 113',

@@ -8,21 +8,21 @@ export const routes = [
     path: '/', name: 'home', component: HomeView,
     meta: {
       title: 'Clínica Dental en Huánuco | San Martín de Porres',
-      description: 'Clínica odontológica en Huánuco para niños y adultos: odontopediatría, ortodoncia, implantes, limpieza y blanqueamiento. Agenda tu cita por WhatsApp.',
+      description: 'Clínica odontológica en Huánuco para niños y adultos: odontopediatría, ortodoncia, carillas, endodoncia, limpieza y blanqueamiento. Agenda tu cita por WhatsApp.',
     },
   },
   {
     path: '/nosotros', name: 'nosotros', component: () => import('../views/NosotrosView.vue'),
     meta: {
       title: 'Nosotros y nuestro equipo de odontólogos | San Martín de Porres',
-      description: 'Conoce a los especialistas colegiados de la Clínica Dental San Martín de Porres en Huánuco: odontopediatría y ortodoncia con atención cercana.',
+      description: 'Conoce a los cirujanos dentistas colegiados de la Clínica Dental San Martín de Porres en Huánuco: atención cercana para niños y adultos.',
     },
   },
   {
     path: '/blog', name: 'blog', component: () => import('../views/BlogView.vue'),
     meta: {
       title: 'Blog de salud dental | San Martín de Porres',
-      description: 'Consejos de salud bucal para toda la familia: prevención, ortodoncia, implantes, blanqueamiento y cuidado dental infantil.',
+      description: 'Consejos de salud bucal para toda la familia: prevención, ortodoncia, blanqueamiento, encías y cuidado dental infantil.',
     },
   },
   {
@@ -40,7 +40,7 @@ export const routes = [
     path: '/servicios/adultos', name: 'adultos', component: () => import('../views/servicios/AdultosView.vue'),
     meta: {
       title: 'Odontología para adultos en Huánuco | San Martín de Porres',
-      description: 'Limpieza, ortodoncia, implantes, blanqueamiento y tratamiento de encías para adultos en Huánuco. Diagnóstico personalizado.',
+      description: 'Limpieza, ortodoncia, carillas, endodoncia, prótesis y blanqueamiento para adultos en Huánuco. Diagnóstico personalizado.',
     },
   },
   {

@@ -25,7 +25,7 @@
       </h1>
 
       <p class="hp__lead hp-in" style="--d: 0.3s">
-        Especialistas en niños y adultos, con tecnología moderna para que sonrías con confianza.
+        Odontología para niños y adultos, con tecnología moderna para que sonrías con confianza.
       </p>
 
       <!-- Dirección y horario -->
@@ -90,8 +90,8 @@
 
       <!-- Contador -->
       <div class="hp__counter hp-in" style="--d: 0.75s">
-        <p class="hp__counter-num">+{{ contadorTexto }}</p>
-        <p class="hp__counter-label">sonrisas cuidadas<br />en Huánuco</p>
+        <p class="hp__counter-num">Desde 2016</p>
+        <p class="hp__counter-label">cuidando sonrisas<br />en Huánuco</p>
       </div>
 
 
@@ -122,8 +122,8 @@ const checksDer = ['Ambiente Seguro y Cómodo', 'Atención Profesional sin Dolor
 
 
 
-// ⚠️ Pon aquí el número real de pacientes atendidos
-const SONRISAS = 1500
+// Contador desactivado: no hay una cifra confirmada de pacientes.
+const SONRISAS = 0
 
 // La entrada animada y el contador solo se ven la primera vez en la sesión;
 // al volver al Inicio la portada aparece directamente.
@@ -171,6 +171,8 @@ function loop() {
 // ── Contador animado (0 → SONRISAS) cuando la portada es visible ──
 let rafContador = 0
 function animarContador() {
+  return // sin contador numérico: se muestra "Desde 2016"
+  // eslint-disable-next-line no-unreachable
   if (reduce.matches || yaVisto) return
   let inicio = null
   const paso = t => {

@@ -141,8 +141,9 @@ const infoItems = [
 ]
 
 const servicios = [
-  'Consulta General', 'Odontopediatría', 'Ortodoncia',
-  'Implantes Dentales', 'Blanqueamiento', 'Limpieza Dental', 'Cirugía Oral', 'Otro',
+  'Consulta General', 'Odontopediatría', 'Ortodoncia y Ortopedia', 'Limpieza Dental',
+  'Curaciones con Resina', 'Blanqueamiento', 'Carillas', 'Endodoncia', 'Prótesis',
+  'Rehabilitación', 'Cirugía Oral', 'Otro',
 ]
 
 const vacio = () => ({ nombre: '', telefono: '', email: '', servicio: '', mensaje: '', acepto: false, web: '' })

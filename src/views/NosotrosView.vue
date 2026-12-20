@@ -42,10 +42,10 @@
           <h2>¿Quiénes somos?</h2>
           <p>
             Somos la Clínica Dental San Martín de Porres, un equipo de odontólogos en Huánuco
-            liderado por la <strong class="clave">Dra. Deysi Solorzano</strong>, odontopediatra, y el
-            <strong class="clave">Dr. Lincol Poma</strong>, ortodoncista. Frente a la RENIEC, en el centro de la
-            ciudad, atendemos a niños y adultos con odontología general, odontopediatría, ortodoncia y
-            tratamientos integrales.
+            liderado por la <strong class="clave">Dra. Deysi Solorzano</strong> y el
+            <strong class="clave">Dr. Lincol Poma</strong>, cirujanos dentistas colegiados. Frente a la RENIEC, en el
+            centro de la ciudad, atendemos a niños y adultos con odontología general, odontopediatría,
+            ortodoncia y ortopedia funcional, y tratamientos integrales.
           </p>
 
           <p>
@@ -106,7 +106,7 @@
             <span class="equipo__tag"><i class="bi bi-tooth"></i> <img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp"
                 alt="" aria-hidden="true" class="custom-icon" />
               Nuestro equipo</span>
-            <h2>Los especialistas detrás de tu sonrisa</h2>
+            <h2>El equipo detrás de tu sonrisa</h2>
             <p class="equipo__desc">
               Nuestro equipo está conformado por profesionales certificados, con amplia experiencia y vocación de
               servicio, comprometidos con brindar una atención odontológica de calidad en Huánuco.
@@ -172,8 +172,8 @@ const valores = [
 ]
 
 const doctores = [
-  { nombre: 'Dra. Deysi Guissela Solorzano Vigilio', cop: 'COP 27287', especialidad: 'Odontopediatra', descripcion: 'Cirujana dentista colegiada con amplia experiencia en atención clínica integral y salud bucal para niños y adultos.', foto: new URL('@/assets/images/doctora.webp', import.meta.url).href },
-  { nombre: 'Dr. Lincol Daniel Poma Merino', cop: 'COP 28361', especialidad: 'Ortodoncista', descripcion: 'Cirujano dentista colegiado, con experiencia en odontología general, cirugía, rehabilitación oral y atención integral de pacientes.', foto: new URL('@/assets/images/doctor.webp', import.meta.url).href },
+  { nombre: 'Dra. Deysi Guissela Solorzano Vigilio', cop: 'COP 27287', especialidad: 'Cirujana Dentista', descripcion: 'Cirujana dentista colegiada, con experiencia en atención clínica integral y salud bucal para niños y adultos.', foto: new URL('@/assets/images/doctora.webp', import.meta.url).href },
+  { nombre: 'Dr. Lincol Daniel Poma Merino', cop: 'COP 28361', especialidad: 'Cirujano Dentista', descripcion: 'Cirujano dentista colegiado, con experiencia en odontología general, cirugía, rehabilitación oral y atención integral de pacientes.', foto: new URL('@/assets/images/doctor.webp', import.meta.url).href },
 ]
 
 const razones = [

@@ -68,6 +68,8 @@
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
+// Foto real de un caso de la clínica (brackets)
+import fotoBrackets from '@/assets/images/caso-clase3-despues.webp'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para adultos.')
 const enfActivo = ref(null)
@@ -143,18 +145,18 @@ const tratamientos = [
         imagen: pexels(5622271),
     },
     {
-        titulo: 'Ortodoncia Invisible',
-        categoria: 'Correctivo',
-        desc: 'Alineadores transparentes y removibles que corrigen la posición dental sin brackets metálicos, discretos y cómodos.',
-        detalles: ['Plan digital de tu tratamiento', 'Alineadores removibles y discretos', 'Comes y te cepillas con normalidad', 'Controles periódicos de avance'],
-        imagen: pexels(11887613),
+        titulo: 'Ortodoncia y Ortopedia Funcional',
+        categoria: 'Ortodoncia',
+        desc: 'Corregimos la posición de los dientes y la mordida con brackets y aparatos funcionales, adaptados a cada etapa y a cada caso.',
+        detalles: ['Evaluación y plan de tratamiento', 'Brackets y aparatos funcionales', 'Controles periódicos de avance', 'Para adolescentes y adultos'],
+        imagen: fotoBrackets,
     },
     {
-        titulo: 'Implantes Dentales',
-        categoria: 'Rehabilitación',
-        desc: 'Reemplazo permanente de piezas perdidas con tecnología de titanio biocompatible, recuperando función y estética natural.',
-        detalles: ['Evaluación con radiografías', 'Titanio biocompatible', 'Corona con aspecto natural', 'Solución fija y duradera'],
-        imagen: pexels(6502305),
+        titulo: 'Cirugía Oral',
+        categoria: 'Cirugía',
+        desc: 'Extracciones simples y complejas, incluidas las muelas del juicio, con anestesia local y cuidados claros para una buena recuperación.',
+        detalles: ['Evaluación previa con radiografía', 'Con anestesia local', 'Muelas del juicio y extracciones complejas', 'Indicaciones para tu recuperación'],
+        imagen: pexels(6627569),
     },
     {
         titulo: 'Carillas Dentales',

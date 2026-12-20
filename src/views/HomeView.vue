@@ -34,8 +34,8 @@
               <h3>Vuelve a sonreír con tranquilidad</h3>
               <p>Atención clara, profesional y personalizada para cuidar tu sonrisa con confianza.</p>
               <ul class="scard__list">
-                <li><i class="bi bi-check-lg"></i> Ortodoncia e implantes</li>
-                <li><i class="bi bi-check-lg"></i> Blanqueamiento y estética</li>
+                <li><i class="bi bi-check-lg"></i> Ortodoncia y rehabilitación</li>
+                <li><i class="bi bi-check-lg"></i> Blanqueamiento y carillas</li>
                 <li><i class="bi bi-check-lg"></i> Diagnóstico personalizado</li>
               </ul>
               <RouterLink to="/servicios/adultos" class="scard__link">
@@ -84,7 +84,7 @@
       <div class="container faq__inner">
         <div class="faq__image">
           <div class="faq__image-marco">
-            <img loading="lazy" decoding="async" src="@/assets/images/consulta-bebe.webp" width="1024" height="1024" alt="Odontopediatra revisando con cuidado la boca de un bebé en la clínica" />
+            <img loading="lazy" decoding="async" src="@/assets/images/consulta-bebe.webp" width="1024" height="1024" alt="Odontóloga revisando con cuidado la boca de un bebé en la clínica" />
           </div>
         </div>
         <div class="faq__content">
@@ -136,7 +136,7 @@ const faqs = ref([
   { pregunta: '¿Cómo agendo mi cita?',            respuesta: 'Contáctanos por WhatsApp o teléfono y programa tu atención en el horario que mejor se adapte a ti.', open: false },
   { pregunta: '¿Qué sucede en la primera consulta?', respuesta: 'Realizamos una evaluación completa para conocer el estado de tu salud bucal.', open: false },
   { pregunta: '¿Recibiré un diagnóstico?',         respuesta: 'Sí. Te explicaremos los hallazgos y las opciones de tratamiento más adecuadas para ti.', open: false },
-  { pregunta: '¿Cuándo inicio mi tratamiento?',    respuesta: 'Una vez aprobado el plan, podrás comenzar tu tratamiento con el acompañamiento de nuestros especialistas.', open: false },
+  { pregunta: '¿Cuándo inicio mi tratamiento?',    respuesta: 'Una vez aprobado el plan, podrás comenzar tu tratamiento con el acompañamiento de nuestro equipo.', open: false },
   { pregunta: '¿Cuál es el resultado?',            respuesta: 'Una sonrisa más saludable, funcional y estética para mejorar tu bienestar y confianza.', open: false },
 ])
 </script>

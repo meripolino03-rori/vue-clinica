@@ -15,8 +15,8 @@
                         <i class="bi bi-balloon-heart-fill" aria-hidden="true"></i> Atención Infantil
                     </span>
                     <h1>Cuidamos la sonrisa de tus <em>pequeños</em></h1>
-                    <p>Hacemos que cada visita sea una experiencia divertida y sin miedo. Especialistas en
-                        odontopediatría con amor y paciencia.</p>
+                    <p>Hacemos que cada visita sea una experiencia divertida y sin miedo.
+                        Odontopediatría con amor y paciencia.</p>
                     <a :href="whatsappUrl" target="_blank" rel="noopener" class="hero__btn--primary">
                         <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
                     </a>
