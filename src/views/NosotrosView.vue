@@ -41,10 +41,12 @@
 
           <h2>¿Quiénes somos?</h2>
           <p>
-            En la Clínica Dental San Martín de Porres, frente a la RENIEC en el centro de Huánuco,
-            cuidamos la salud bucal de niños y adultos con odontología general, odontopediatría y
-            tratamientos integrales. Creemos que una buena atención comienza <mark class="clave">escuchándote</mark>:
-            nos tomamos el tiempo para conocer tus necesidades, resolver tus dudas y ayudarte a
+            Somos la Clínica Dental San Martín de Porres, un equipo de odontólogos en Huánuco
+            liderado por la <strong class="clave">Dra. Deysi Solorzano</strong>, odontopediatra, y el
+            <strong class="clave">Dr. Lincol Poma</strong>, ortodoncista. Frente a la RENIEC, en el centro de la
+            ciudad, atendemos a niños y adultos con odontología general, odontopediatría, ortodoncia y
+            tratamientos integrales. Creemos que una buena atención comienza escuchándote: nos tomamos
+            el tiempo para conocer tus necesidades, resolver tus dudas y ayudarte a
             <mark class="clave">recuperar la confianza en tu sonrisa</mark>.
           </p>
 
