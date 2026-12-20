@@ -448,26 +448,71 @@ const faqs = ref([
   display: grid;
   grid-template-columns: 1fr 1.2fr;
   gap: 3rem;
-  align-items: stretch;
+  align-items: start;
 }
 
-/* La imagen acompaña a las preguntas: crece con ellas al abrirlas */
+/* La imagen mantiene su tamaño y acompaña al bajar mientras se leen las respuestas */
 .faq__image {
-  position: relative;
-  min-height: 420px;
+  position: sticky;
+  top: calc(var(--navbar-height) + 1.5rem);
+  aspect-ratio: 6 / 5;
   border-radius: 24px;
   overflow: hidden;
   box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+  isolation: isolate;
 }
 
 .faq__image img {
-  position: absolute;
-  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
   display: block;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.8s ease;
+}
+
+/* Brillo tipo espejo que cruza la imagen */
+.faq__image::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.12) 30%,
+    rgba(255, 255, 255, 0.75) 47%,
+    rgba(255, 255, 255, 0.95) 50%,
+    rgba(255, 255, 255, 0.75) 53%,
+    rgba(255, 255, 255, 0.12) 70%,
+    transparent 100%);
+  mix-blend-mode: overlay;
+  transform: skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+  animation: faq-brillo 7s ease-in-out 2s infinite;
+}
+
+.faq__image:hover::after {
+  animation: faq-brillo-hover 0.9s ease-out;
+}
+
+.faq__image:hover img { transform: scale(1.04); filter: brightness(0.97) contrast(1.05); }
+
+@keyframes faq-brillo {
+  0%, 82% { left: -75%; }
+  100%    { left: 130%; }
+}
+
+@keyframes faq-brillo-hover {
+  from { left: -75%; }
+  to   { left: 130%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq__image::after { animation: none; display: none; }
+  .faq__image img { transition: none; }
 }
 
 .faq__tag {
