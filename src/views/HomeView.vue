@@ -83,7 +83,9 @@
     <section class="faq">
       <div class="container faq__inner">
         <div class="faq__image">
-          <img loading="lazy" decoding="async" src="@/assets/images/consulta-bebe.webp" width="1024" height="1024" alt="Odontopediatra revisando con cuidado la boca de un bebé en la clínica" />
+          <div class="faq__image-marco">
+            <img loading="lazy" decoding="async" src="@/assets/images/consulta-bebe.webp" width="1024" height="1024" alt="Odontopediatra revisando con cuidado la boca de un bebé en la clínica" />
+          </div>
         </div>
         <div class="faq__content">
           <span class="faq__tag">Preguntas Frecuentes</span>
@@ -460,13 +462,29 @@ const faqs = ref([
   align-items: center;
 }
 
-/* La imagen queda centrada respecto a las preguntas */
+/* La imagen queda centrada y con el mismo marco claro de las tarjetas del proceso */
 .faq__image {
   position: relative;
+  padding: 12px;
+  background: #f4f1eb;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18),
+              inset 0 1px 1px rgba(255, 255, 255, 0.9),
+              inset 0 -1px 1px rgba(255, 255, 255, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.faq__image:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.25);
+}
+
+.faq__image-marco {
+  position: relative;
   aspect-ratio: 6 / 5;
-  border-radius: 24px;
+  border-radius: 20px;
   overflow: hidden;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
   isolation: isolate;
 }
 
@@ -480,7 +498,7 @@ const faqs = ref([
 }
 
 /* Brillo tipo espejo que cruza la imagen */
-.faq__image::after {
+.faq__image-marco::after {
   content: '';
   position: absolute;
   top: 0;
@@ -502,7 +520,7 @@ const faqs = ref([
   animation: faq-brillo 7s ease-in-out 2s infinite;
 }
 
-.faq__image:hover::after {
+.faq__image:hover .faq__image-marco::after {
   animation: faq-brillo-hover 0.9s ease-out;
 }
 
@@ -519,7 +537,7 @@ const faqs = ref([
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .faq__image::after { animation: none; display: none; }
+  .faq__image-marco::after { animation: none; display: none; }
   .faq__image img { transition: none; }
 }
 
