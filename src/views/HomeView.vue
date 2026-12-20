@@ -462,13 +462,12 @@ const faqs = ref([
   align-items: center;
 }
 
-/* La imagen queda centrada y con el mismo marco claro de las tarjetas del proceso */
+/* La imagen queda centrada, con el mismo borde fino de las tarjetas del proceso */
 .faq__image {
   position: relative;
-  padding: 12px;
-  background: #f4f1eb;
   border-radius: 30px;
-  border: 1px solid rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  overflow: hidden;
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.18),
               inset 0 1px 1px rgba(255, 255, 255, 0.9),
               inset 0 -1px 1px rgba(255, 255, 255, 0.4);
@@ -483,7 +482,7 @@ const faqs = ref([
 .faq__image-marco {
   position: relative;
   aspect-ratio: 6 / 5;
-  border-radius: 20px;
+  border-radius: 28px;
   overflow: hidden;
   isolation: isolate;
 }
