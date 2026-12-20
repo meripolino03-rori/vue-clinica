@@ -43,14 +43,14 @@
 
           <h2>¿Quiénes somos?</h2>
           <p>
-            En Clínica San Martín creemos que una buena atención comienza escuchándote.
+            En Clínica San Martín creemos que una buena atención comienza <mark class="clave">escuchándote</mark>.
             Por eso, nos tomamos el tiempo para conocer tus necesidades, resolver tus
-            dudas y ayudarte a recuperar la confianza en tu sonrisa.
+            dudas y ayudarte a <mark class="clave">recuperar la confianza en tu sonrisa</mark>.
           </p>
 
           <p>
-            Nos gusta explicarte cada paso con claridad, ofrecerte las mejores
-            alternativas para tu caso y acompañarte durante todo tu tratamiento para
+            Nos gusta <mark class="clave">explicarte cada paso con claridad</mark>, ofrecerte las mejores
+            alternativas para tu caso y <mark class="clave">acompañarte durante todo tu tratamiento</mark> para
             que te sientas seguro y confiado en cada decisión. Porque tu sonrisa merece
             una atención que te haga sentir cómodo y seguro.
           </p>
@@ -279,21 +279,12 @@ const razones = [
 /* Antes y después: mismo borde fino de las tarjetas del inicio */
 .caso { margin: 0; }
 
+/* Imagen limpia: sin borde, sin sombra y con esquinas rectas */
 .caso__marco {
-  border-radius: 30px;
-  border: 2px solid rgba(255, 255, 255, 0.75);
   overflow: hidden;
-  box-shadow: 0 15px 35px rgba(19, 78, 134, 0.18),
-              inset 0 1px 1px rgba(255, 255, 255, 0.9);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.caso__marco:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 22px 44px rgba(19, 78, 134, 0.25);
-}
-
-.caso__marco :deep(.ad) { border-radius: 28px; }
+.caso__marco :deep(.ad) { border-radius: 0; }
 
 .caso__texto {
   margin-top: 1rem;
@@ -317,8 +308,11 @@ const razones = [
   font-size: 0.92rem;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .caso__marco { transition: none; }
+/* Palabras clave: solo negrita en azul */
+.clave {
+  background: none;
+  color: #134e86;
+  font-weight: 700;
 }
 
 .photobooth__frame--main::after {
