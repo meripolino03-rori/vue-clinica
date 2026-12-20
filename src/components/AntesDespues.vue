@@ -2,8 +2,8 @@
   <div
     ref="caja"
     class="ad"
-    :class="{ 'ad--arrastrando': arrastrando, 'ad--info': infoAbierta }"
-    :style="{ '--pos': pos + '%' }"
+    :class="{ 'ad--arrastrando': arrastrando }"
+    :style="{ '--pos': pos + '%', '--p': pos }"
     @pointerdown="empezar"
   >
     <img class="ad__img" :src="despues" :alt="altDespues" loading="lazy" decoding="async" draggable="false" />
@@ -20,25 +20,11 @@
       <span class="ad__mango"><i class="bi bi-chevron-left"></i><i class="bi bi-chevron-right"></i></span>
     </div>
 
-    <!-- Botón de información y descripción sobre cristal -->
-    <button
-      v-if="titulo || descripcion"
-      type="button"
-      class="ad__info-btn"
-      :aria-expanded="infoAbierta"
-      :aria-label="infoAbierta ? 'Ocultar descripción del caso' : 'Ver descripción del caso'"
-      @pointerdown.stop
-      @click.stop="infoAbierta = !infoAbierta"
-    >
-      <i :class="infoAbierta ? 'bi bi-x-lg' : 'bi bi-hand-index-thumb-fill'" aria-hidden="true"></i>
-      <span v-if="!infoAbierta" class="ad__info-txt">Ver el caso</span>
-    </button>
-    <Transition name="ad-info">
-      <div v-if="infoAbierta" class="ad__info" @pointerdown.stop>
-        <strong v-if="titulo">{{ titulo }}</strong>
-        <p v-if="descripcion">{{ descripcion }}</p>
-      </div>
-    </Transition>
+    <!-- Descripción del caso, siempre visible sobre cristal blanco -->
+    <div v-if="titulo || descripcion" class="ad__info" @pointerdown.stop>
+      <strong v-if="titulo">{{ titulo }}</strong>
+      <p v-if="descripcion">{{ descripcion }}</p>
+    </div>
 
     <input
       v-model.number="pos"
@@ -64,7 +50,6 @@ defineProps({
   descripcion: { type: String, default: '' },
 })
 
-const infoAbierta = ref(false)
 
 const caja = ref(null)
 const pos = ref(50)
@@ -131,7 +116,7 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
 
 .ad__etiqueta {
   position: absolute;
-  bottom: 12px;
+  top: 16px;
   z-index: 2;
   font-weight: 800;
   font-size: 0.85rem;
@@ -142,8 +127,9 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   pointer-events: none;
 }
 
-.ad__etiqueta { transition: opacity 0.2s; }
-.ad--info .ad__etiqueta { opacity: 0; }
+/* Cada etiqueta aparece según cuánto se ve de su foto al deslizar */
+.ad__etiqueta--antes { opacity: clamp(0, calc((var(--p) - 12) / 22), 1); }
+.ad__etiqueta--despues { opacity: clamp(0, calc((88 - var(--p)) / 22), 1); }
 
 .ad__etiqueta--antes { left: 18px; }
 .ad__etiqueta--despues { right: 18px; }
@@ -196,38 +182,6 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
 .ad__rango:focus-visible ~ .ad__linea .ad__mango { outline: 3px solid #80e89b; outline-offset: 3px; }
 
 /* Información del caso */
-.ad__info-btn {
-  position: absolute;
-  top: 14px;
-  right: 14px;
-  z-index: 6;
-  min-width: 40px;
-  height: 40px;
-  padding: 0 0.95rem;
-  border-radius: 999px;
-  border: 0;
-  background: #80e89b;
-  color: #134e86;
-  font-family: inherit;
-  font-weight: 800;
-  font-size: 0.88rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  cursor: pointer;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
-  transition: transform 0.2s, background 0.2s;
-}
-
-.ad__info-btn[aria-expanded="true"] { padding: 0; width: 40px; }
-
-.ad__info-btn i { font-size: 1rem; }
-.ad__info-btn:hover { transform: scale(1.05); background: #6add89; }
-
-
-.ad__info-btn:focus-visible { outline: 3px solid #80e89b; outline-offset: 2px; }
-
 .ad__info {
   position: absolute;
   left: 14px;
@@ -247,6 +201,4 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
 .ad__info strong { display: block; font-weight: 800; font-size: 1rem; margin-bottom: 0.2rem; color: #134e86; }
 .ad__info p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #1f3f66; }
 
-.ad-info-enter-active, .ad-info-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
-.ad-info-enter-from, .ad-info-leave-to { opacity: 0; transform: translateY(10px); }
 </style>
