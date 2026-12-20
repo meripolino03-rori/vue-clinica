@@ -144,9 +144,37 @@
           <div class="valor__item" v-for="(v, index) in valores" :key="v.titulo">
             <div class="valor__header-row">
               <span class="valor__number">{{ String(index + 1).padStart(2, '0') }}</span>
-              <h4>{{ v.titulo }}</h4>
+              <h3>{{ v.titulo }}</h3>
             </div>
             <p>{{ v.desc }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NUESTRA CLÍNICA (foto real de la entrada) -->
+    <section class="visita" aria-labelledby="visita-titulo">
+      <div class="container visita__inner">
+        <figure class="visita__foto">
+          <img src="@/assets/images/clinica.webp" alt="Entrada de la Clínica Dental San Martín de Porres en Huánuco, con el cartel de servicios" width="1600" height="1055" loading="lazy" decoding="async" />
+        </figure>
+        <div class="visita__texto">
+          <span class="visita__tag"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Nuestra clínica</span>
+          <h2 id="visita-titulo">Así nos encuentras</h2>
+          <p>Estamos en pleno centro de Huánuco, frente a la RENIEC. Al llegar verás nuestro cartel con todos los servicios en la entrada.</p>
+          <ul class="visita__datos">
+            <li><i class="bi bi-pin-map" aria-hidden="true"></i><span><strong>{{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}</strong><br>{{ SITE.direccion.referencia }}</span></li>
+            <li v-for="h in SITE.horarios" :key="h.dias"><i class="bi bi-clock" aria-hidden="true"></i><span><strong>{{ h.dias }}:</strong> {{ h.horas }}</span></li>
+            <li><i class="bi bi-calendar-heart" aria-hidden="true"></i><span>Atendiendo en este local desde 2016</span></li>
+            <li><i class="bi bi-patch-check" aria-hidden="true"></i><span>Cirujanos dentistas colegiados · COP 27287 y COP 28361</span></li>
+          </ul>
+          <div class="visita__acciones">
+            <a :href="mapaUrl" target="_blank" rel="noopener" class="visita__btn visita__btn--mapa">
+              <i class="bi bi-sign-turn-right" aria-hidden="true"></i> Cómo llegar
+            </a>
+            <a :href="waLink()" target="_blank" rel="noopener" class="visita__btn visita__btn--wa">
+              <i class="bi bi-whatsapp" aria-hidden="true"></i> {{ CTA_TEXTO }}
+            </a>
           </div>
         </div>
       </div>
@@ -158,6 +186,9 @@
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import AntesDespues from '@/components/AntesDespues.vue'
+
+// Abre Google Maps con la dirección de la clínica
+const mapaUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${SITE.nombre}, ${SITE.direccion.calle}, ${SITE.direccion.ciudad}, Perú`)}`
 import casoAntes from '@/assets/images/caso-clase3-antes.webp'
 import casoDespues from '@/assets/images/caso-clase3-despues.webp'
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
@@ -554,6 +585,152 @@ const razones = [
 }
 
 /* ===== VALORES ===== */
+/* ── Nuestra clínica ── */
+.visita {
+  background: #fff;
+  padding: 6rem 0;
+}
+
+.visita__inner {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.visita__foto {
+  position: relative;
+  margin: 0;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  box-shadow: 0 18px 40px rgba(19, 78, 134, 0.16);
+  aspect-ratio: 16 / 11;
+}
+
+.visita__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Brillo tipo espejo, igual que en el resto de la web */
+.visita__foto::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -75%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 0%, rgba(255, 255, 255, 0.4) 50%, transparent 100%);
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.visita__foto:hover::after { animation: visita-brillo 1s ease; }
+
+@keyframes visita-brillo { to { left: 130%; } }
+
+.visita__tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #eae6e3;
+  color: #134e86;
+  font-weight: 700;
+  padding: 0.3rem 0.9rem;
+  border-radius: 999px;
+  margin-bottom: 0.6rem;
+}
+
+.visita__texto h2 {
+  font-weight: 900;
+  color: #134e86;
+  letter-spacing: -0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.visita__texto > p {
+  color: #4b5b70;
+  line-height: 1.75;
+  margin-bottom: 1.25rem;
+}
+
+.visita__datos {
+  list-style: none;
+  margin: 0 0 1.75rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.visita__datos li {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  color: #1f3f66;
+  line-height: 1.5;
+  font-size: var(--text-small);
+}
+
+.visita__datos i {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #e3f7e9;
+  color: #1a8a4a;
+}
+
+.visita__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.visita__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0.7rem 1.5rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  font-size: var(--text-small);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.visita__btn:hover { transform: translateY(-2px); }
+
+.visita__btn--mapa {
+  color: #134e86;
+  border: 2px solid #134e86;
+}
+
+.visita__btn--mapa:hover { background: #134e86; color: #fff; }
+
+.visita__btn--wa {
+  background: #80e89b;
+  color: #134e86;
+  border: 2px solid #80e89b;
+}
+
+.visita__btn--wa:hover { background: #6add89; box-shadow: 0 8px 24px rgba(128, 232, 155, 0.4); }
+
+@media (max-width: 900px) {
+  .visita { padding: 4rem 0; }
+  .visita__inner { grid-template-columns: 1fr; gap: 2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visita__foto:hover::after { animation: none; }
+}
+
 .valores {
   background: #f8f9fa;
   padding: 6rem 0;
@@ -633,7 +810,7 @@ const razones = [
   transform: translateY(35px);
 }
 
-.valor__header-row h4 {
+.valor__header-row h3 {
   font-size: 1.2rem;
   font-weight: 800;
   color: #134e86;

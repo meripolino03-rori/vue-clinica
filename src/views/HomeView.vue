@@ -14,9 +14,9 @@
             <div class="scard__content">
               <span class="scard__badge"><img loading="lazy" decoding="async" src="@/assets/images/diente-icono.webp" alt="" aria-hidden="true" class="custom-icon"> Para niños</span>
               <h3>Odontología para los más pequeños</h3>
-              <p>Hacemos que cada visita sea tranquila y divertida, con atención especializada para los más pequeños.</p>
+              <p>Hacemos que cada visita sea tranquila y divertida, con una atención pensada para los más pequeños.</p>
               <ul class="scard__list">
-                <li><i class="bi bi-check-lg"></i> Odontopediatría especializada</li>
+                <li><i class="bi bi-check-lg"></i> Odontopediatría con paciencia</li>
                 <li><i class="bi bi-check-lg"></i> Ambiente 100% amigable</li>
                 <li><i class="bi bi-check-lg"></i> Prevención desde temprana edad</li>
               </ul>

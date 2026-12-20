@@ -114,8 +114,8 @@ import { trackEvent } from '@/composables/useConsent.js'
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
-const checksIzq = ['Diagnóstico Personalizado', 'Ubicación Céntrica en Huánuco']
-const checksDer = ['Ambiente Seguro y Cómodo', 'Atención Profesional sin Dolor']
+const checksIzq = ['Diagnóstico personalizado', 'Ubicación céntrica en Huánuco']
+const checksDer = ['Ambiente seguro y cómodo', 'Atención cuidadosa y sin apuros']
 
 
 

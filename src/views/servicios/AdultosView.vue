@@ -57,7 +57,7 @@
                             <span class="adults-diseases__item-plus" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
                             <div class="adults-diseases__item-overlay">
                                 <p class="adults-diseases__item-desc">{{ e.desc }}</p>
-                                <h4>{{ e.titulo }}</h4>
+                                <h3>{{ e.titulo }}</h3>
                             </div>
                         </div>
                     </div>
@@ -83,14 +83,15 @@ import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vu
 // Foto real de un caso de la clínica (brackets)
 import fotoBrackets from '@/assets/images/ortodoncia-brackets.webp' // foto propia, recortada sin el texto
 
+// Fotos guardadas en el proyecto (optimizadas en .webp): cargan rápido y funcionan sin internet
+const fotos = import.meta.glob('@/assets/images/tratamientos/*.webp', { eager: true, import: 'default' })
+const foto = (nombre) => fotos[`/src/assets/images/tratamientos/${nombre}.webp`]
+
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para adultos.')
 const enfActivo = ref(null)
 
 // Fotos de Pexels (licencia libre, uso comercial permitido, sin atribución obligatoria).
 // Todas muestran pacientes adultos o modelos dentales de adultos.
-// Si la clínica tiene fotos propias, reemplázalas aquí.
-const pexels = (id, w = 700) =>
-    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 
 
 
@@ -107,37 +108,37 @@ const enfermedades = [
     {
         titulo: 'Caries Dental',
         desc: 'Destrucción progresiva del esmalte por ácidos bacterianos. Si no se trata a tiempo, puede afectar la pulpa dental y causar dolor intenso.',
-        imagen: pexels(6809670),
+        imagen: foto('adulto-caries'),
     },
     {
         titulo: 'Enfermedad Periodontal',
         desc: 'Inflamación e infección de las encías y el hueso que sostiene los dientes. Es la principal causa de pérdida dental en adultos.',
-        imagen: pexels(3845856),
+        imagen: foto('adulto-periodontal'),
     },
     {
         titulo: 'Sensibilidad Dental',
         desc: 'Dolor agudo ante estímulos fríos, calientes o dulces, causado por desgaste del esmalte o retracción de encías.',
-        imagen: pexels(6193198),
+        imagen: foto('adulto-sensibilidad'),
     },
     {
         titulo: 'Bruxismo',
         desc: 'Hábito de apretar o rechinar los dientes, frecuentemente relacionado al estrés, que desgasta el esmalte y afecta la mandíbula.',
-        imagen: pexels(14624608),
+        imagen: foto('adulto-bruxismo'),
     },
     {
         titulo: 'Manchas y Decoloración',
         desc: 'Cambios en el color natural del diente por café, tabaco, vino o el paso del tiempo, afectando la estética de la sonrisa.',
-        imagen: pexels(6627575),
+        imagen: foto('adulto-manchas'),
     },
     {
         titulo: 'Pérdida Dental',
         desc: 'Ausencia de una o más piezas dentales por caries avanzada, trauma o enfermedad periodontal, que afecta masticación y estética.',
-        imagen: pexels(6812500),
+        imagen: foto('adulto-perdida'),
     },
     {
         titulo: 'Mal Aliento (Halitosis)',
         desc: 'Olor bucal persistente causado por bacterias, mala higiene, enfermedad de encías o problemas digestivos.',
-        imagen: pexels(7699479),
+        imagen: foto('adulto-halitosis'),
     },
 ]
 
@@ -145,58 +146,58 @@ const tratamientos = [
     {
         titulo: 'Limpieza Dental Profesional',
         categoria: 'Preventivo',
-        desc: 'Eliminación de placa bacteriana y sarro mediante ultrasonido, dejando tus dientes limpios y previniendo enfermedades futuras.',
+        desc: 'Retiramos placa y sarro con ultrasonido para prevenir caries y problemas de encías.',
         detalles: ['Duración: 30 a 45 minutos aprox.', 'Con ultrasonido y pulido final', 'Recomendada cada 6 meses', 'Previene caries y problemas de encías'],
-        imagen: 'https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&q=80',
+        imagen: foto('adulto-limpieza'),
     },
     {
         titulo: 'Blanqueamiento Dental',
         categoria: 'Estético',
-        desc: 'Tratamiento profesional que aclara varios tonos el color de tus dientes de forma segura, con resultados visibles desde la primera sesión.',
+        desc: 'Aclaramos el tono de tus dientes de forma segura y controlada por el odontólogo.',
         detalles: ['Evaluación previa del esmalte', 'Protección de encías durante el proceso', 'Resultados visibles desde la primera sesión', 'Indicaciones para mantener el color'],
-        imagen: pexels(5622271),
+        imagen: foto('adulto-blanqueamiento'),
     },
     {
         titulo: 'Ortodoncia y Ortopedia Funcional',
         categoria: 'Ortodoncia',
-        desc: 'Corregimos la posición de los dientes y la mordida con brackets y aparatos funcionales, adaptados a cada etapa y a cada caso.',
+        desc: 'Corregimos la posición de los dientes y la mordida con brackets o aparatos funcionales.',
         detalles: ['Evaluación y plan de tratamiento', 'Brackets y aparatos funcionales', 'Controles periódicos de avance', 'Para adolescentes y adultos'],
         imagen: fotoBrackets,
     },
     {
         titulo: 'Cirugía Oral',
         categoria: 'Cirugía',
-        desc: 'Extracciones simples y complejas, incluidas las muelas del juicio, con anestesia local y cuidados claros para una buena recuperación.',
+        desc: 'Extracciones simples y de muelas del juicio, con anestesia local y cuidados claros.',
         detalles: ['Evaluación previa con radiografía', 'Con anestesia local', 'Muelas del juicio y extracciones complejas', 'Indicaciones para tu recuperación'],
-        imagen: pexels(6627569),
+        imagen: foto('adulto-cirugia'),
     },
     {
         titulo: 'Carillas Dentales',
         categoria: 'Estético',
-        desc: 'Láminas ultrafinas de porcelana o resina que cubren la cara visible del diente, corrigiendo forma, color y alineación.',
+        desc: 'Láminas finas de resina o porcelana que mejoran la forma y el color de tus dientes.',
         detalles: ['Diseño de tu sonrisa antes de empezar', 'Porcelana o resina según tu caso', 'Corrigen color, forma y pequeñas separaciones', 'Mínimo desgaste del diente'],
-        imagen: pexels(6627571),
+        imagen: foto('adulto-carillas'),
     },
     {
         titulo: 'Endodoncia',
         categoria: 'Tratamiento de Conducto',
-        desc: 'Eliminación de tejido infectado dentro del diente para salvarlo de una extracción, deteniendo el dolor y la infección.',
+        desc: 'Tratamos el nervio infectado para aliviar el dolor y conservar tu diente.',
         detalles: ['Con anestesia local', 'Elimina el dolor y la infección', 'Conserva tu diente natural', 'Suele completarse en 1 o 2 sesiones'],
-        imagen: pexels(4687410),
+        imagen: foto('adulto-endodoncia'),
     },
     {
         titulo: 'Prótesis Dentales',
         categoria: 'Rehabilitación',
-        desc: 'Reposición de una o varias piezas dentales con prótesis fijas o removibles, adaptadas a tu anatomía y necesidades.',
+        desc: 'Reponemos dientes perdidos con prótesis fijas o removibles hechas a tu medida.',
         detalles: ['Opciones fijas o removibles', 'Hechas a la medida de tu boca', 'Recuperas la masticación', 'Controles para un ajuste cómodo'],
-        imagen: pexels(11768114),
+        imagen: foto('adulto-protesis'),
     },
     {
         titulo: 'Tratamiento Periodontal',
         categoria: 'Terapéutico',
-        desc: 'Control y tratamiento de enfermedades de encías mediante limpieza profunda, evitando la pérdida dental a futuro.',
+        desc: 'Limpieza profunda de encías para detener la inflamación y evitar perder dientes.',
         detalles: ['Diagnóstico del estado de tus encías', 'Limpieza profunda bajo la encía', 'Reduce el sangrado y la inflamación', 'Plan de mantenimiento personalizado'],
-        imagen: pexels(6627532),
+        imagen: foto('adulto-periodontal-trat'),
     },
 ]
 </script>
@@ -483,7 +484,7 @@ const tratamientos = [
     justify-content: flex-end;
 }
 
-.adults-diseases__item-overlay h4 {
+.adults-diseases__item-overlay h3 {
     color: #fff;
     font-weight: 800;
     font-size: var(--text-card-title, 1.2rem);

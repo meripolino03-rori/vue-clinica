@@ -48,4 +48,12 @@ onUnmounted(() => mo?.disconnect())
   font-weight: 700;
 }
 .skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Evita que el margen negativo de algunas portadas "arrastre" este contenedor
+   al cargar la página (eso hacía saltar todo el contenido 70 px). */
+#contenido {
+  display: flow-root;
+  /* Mientras carga una página, el pie no aparece arriba para luego bajar de golpe */
+  min-height: calc(100vh - var(--navbar-height));
+}
 </style>

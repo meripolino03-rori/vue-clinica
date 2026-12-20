@@ -33,7 +33,7 @@
         @scroll.passive="alDesplazar"
         @pointerdown="iniciarArrastre"
       >
-        <article
+        <div
           v-for="(t, i) in lista"
           :key="i"
           class="tc__card"
@@ -76,7 +76,7 @@
               <span class="tc__close">✕ Cerrar</span>
             </div>
           </div>
-        </article>
+        </div>
       </div>
 
     </div>
@@ -657,6 +657,8 @@ onUnmounted(() => {
 
 .tc--ninos .tc__card:nth-child(3n + 2) { --kid: #80e89b; --kid-dark: #4cc274; }
 .tc--ninos .tc__card:nth-child(3n + 3) { --kid: #FFE68A; --kid-dark: #FFD95A; }
+/* Número amarillo más oscuro para que se lea bien sobre blanco (contraste) */
+.tc--ninos .tc__card:nth-child(3n + 3) .tc__num { color: #b8860b; }
 
 .tc--ninos .tc__card:hover { transform: translateY(-8px); }
 .tc--ninos .tc__card--open,

@@ -56,7 +56,7 @@
                             <span class="enf__item-plus" aria-hidden="true"><i class="bi bi-plus-lg"></i></span>
                             <div class="enf__item-overlay">
                                 <p class="enf__item-desc">{{ e.desc }}</p>
-                                <h4>{{ e.titulo }}</h4>
+                                <h3>{{ e.titulo }}</h3>
                             </div>
                         </div>
                     </div>
@@ -78,7 +78,7 @@
         <TratamientosCarrusel
             variante="ninos"
             titulo="Tratamientos para niños"
-            subtitulo="Cómo solucionamos cada problema de forma segura y sin dolor."
+            subtitulo="Cómo solucionamos cada problema de forma segura y con mucha paciencia."
             :items="tratamientos"
         />
 
@@ -91,6 +91,10 @@ import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
 import { ref } from 'vue'
 import TratamientosCarrusel from '@/components/servicios/TratamientosCarrusel.vue'
 import JuegosModal from '@/components/ninos/JuegosModal.vue'
+
+// Fotos guardadas en el proyecto (optimizadas en .webp): cargan rápido y funcionan sin internet
+const fotos = import.meta.glob('@/assets/images/tratamientos/*.webp', { eager: true, import: 'default' })
+const foto = (nombre) => fotos[`/src/assets/images/tratamientos/${nombre}.webp`]
 
 const whatsappUrl = waLink('Hola, quisiera agendar una cita para mi hijo/a.')
 const enfActivo = ref(null)
@@ -145,66 +149,63 @@ const enfermedades = [
     },
 ]
 
-// Fotos de Pexels (licencia libre), una por tratamiento, todas con niños
-const pexels = (id, w = 700) =>
-    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 
 const tratamientos = [
     {
         titulo: 'Limpieza Dental',
         categoria: 'Preventivo',
-        desc: 'Eliminación profesional de placa bacteriana y sarro acumulado con instrumentos suaves especialmente seleccionados para la boca de los más pequeños, dejando sus dientes limpios y saludables.',
-        detalles: ['Duración: 30 minutos aprox.', 'Sin dolor, totalmente seguro', 'Recomendado cada 6 meses', 'Incluye pulido dental infantil'],
-        imagen: pexels(7800568),
+        desc: 'Retiramos placa y sarro con instrumentos suaves, pensados para la boca de los más pequeños.',
+        detalles: ['Duración: 30 minutos aprox.', 'Suave y seguro', 'Recomendado cada 6 meses', 'Incluye pulido dental infantil'],
+        imagen: foto('nino-limpieza'),
     },
     {
         titulo: 'Fluorización',
         categoria: 'Preventivo',
-        desc: 'Aplicación tópica de flúor en alta concentración para fortalecer el esmalte dental y crear una barrera protectora natural contra la caries, ideal para niños en plena etapa de crecimiento.',
-        detalles: ['Solo 10–15 minutos', 'Sin dolor ni incomodidad', 'Ideal desde los 3 años', 'Reduce el riesgo de caries hasta 40%'],
-        imagen: pexels(7800577),
+        desc: 'Aplicamos flúor para fortalecer el esmalte y proteger los dientes contra la caries.',
+        detalles: ['Solo 10–15 minutos', 'Rápido y cómodo', 'Ideal desde los 3 años', 'Ayuda a prevenir la caries'],
+        imagen: foto('nino-fluor'),
     },
     {
         titulo: 'Sellantes Dentales',
         categoria: 'Preventivo',
-        desc: 'Finas capas de resina aplicadas en las fosas y fisuras de los molares infantiles para evitar la acumulación de bacterias en zonas de difícil acceso con el cepillo dental.',
-        detalles: ['Sin anestesia ni taladro', 'Duración: 5 a 10 años', 'Ideal al brotar molares a los 6 y 12 años', 'Protección del 80% contra caries molar'],
-        imagen: pexels(7789705),
+        desc: 'Una capa fina de resina protege las muelas donde el cepillo no llega bien.',
+        detalles: ['Sin anestesia ni taladro', 'Duración: 5 a 10 años', 'Ideal al brotar molares a los 6 y 12 años', 'Protege las muelas contra la caries'],
+        imagen: foto('nino-sellantes'),
     },
     {
         titulo: 'Obturaciones (Resinas)',
         categoria: 'Restaurador',
-        desc: 'Tratamiento de caries con resinas compuestas del mismo color del diente, diseñadas para restaurar función y estética de forma segura, sin mercurio y con resultado inmediato.',
+        desc: 'Reparamos la caries con resina del color del diente, sin mercurio y en una sola cita.',
         detalles: ['Material 100% seguro, sin mercurio', 'Del color exacto del diente', 'Anestesia tópica suave si es necesario', 'Resultado en una sola sesión'],
-        imagen: pexels(19775904),
+        imagen: foto('nino-resinas'),
     },
     {
         titulo: 'Pulpotomía',
         categoria: 'Endodoncia',
-        desc: 'Tratamiento del nervio en dientes de leche para eliminar la infección y preservar el diente hasta su caída natural, sin afectar el diente permanente que está formándose debajo.',
+        desc: 'Tratamos el nervio del diente de leche para conservarlo hasta que caiga de forma natural.',
         detalles: ['Alternativa al nervio en leche', 'Evita la pérdida dental prematura', 'Con anestesia local para mayor comodidad', 'Protege el diente permanente en formación'],
-        imagen: pexels(7800657),
+        imagen: foto('nino-pulpotomia'),
     },
     {
         titulo: 'Ortopedia Maxilar',
         categoria: 'Correctivo',
-        desc: 'Corrección temprana de alteraciones en el desarrollo de los maxilares mediante aparatos removibles o fijos, previniendo tratamientos mucho más complejos y costosos en el futuro.',
-        detalles: ['Diagnóstico digital con radiografías', 'Aparatos cómodos y fáciles de usar', 'Ideal entre los 5 y 10 años', 'Reduce la necesidad de ortodoncia futura'],
-        imagen: pexels(35000862),
+        desc: 'Guiamos el crecimiento de los maxilares con aparatos cómodos para prevenir problemas mayores.',
+        detalles: ['Evaluación con radiografías', 'Aparatos cómodos y fáciles de usar', 'Ideal entre los 5 y 10 años', 'Reduce la necesidad de ortodoncia futura'],
+        imagen: foto('nino-ortopedia'),
     },
     {
         titulo: 'Extracciones Infantiles',
         categoria: 'Cirugía Menor',
-        desc: 'Extracción segura y sin dolor de dientes de leche que no caen naturalmente, que generan molestia o que interfieren con la correcta erupción de los dientes permanentes.',
+        desc: 'Retiramos con cuidado los dientes de leche que no caen solos o que causan molestias.',
         detalles: ['Anestesia local adaptada a niños', 'Procedimiento rápido y controlado', 'Post-operatorio sencillo', 'Indicaciones claras para los padres'],
-        imagen: pexels(8224633),
+        imagen: foto('nino-extraccion'),
     },
     {
         titulo: 'Mantenedores de Espacio',
         categoria: 'Preventivo',
-        desc: 'Dispositivos fijos o removibles que preservan el espacio dejado por un diente de leche perdido prematuramente, guiando la correcta erupción y posición del diente permanente.',
+        desc: 'Guardan el espacio de un diente de leche perdido antes de tiempo para el diente definitivo.',
         detalles: ['Evitan apiñamiento dental futuro', 'Materiales hipoalergénicos y seguros', 'Fácil adaptación para el niño', 'Control periódico cada 3 a 6 meses'],
-        imagen: pexels(7800569),
+        imagen: foto('nino-mantenedor'),
     },
 ]
 </script>
@@ -529,7 +530,7 @@ const tratamientos = [
     justify-content: flex-end;
 }
 
-.enf__item-overlay h4 {
+.enf__item-overlay h3 {
     color: #fff;
     font-weight: 800;
     font-size: var(--text-card-title);

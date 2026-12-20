@@ -37,3 +37,6 @@ __screenshots__/
 
 # Vite
 *.timestamp-*-*.mjs
+
+# Imágenes del blog descargadas al construir (scripts/fetch-blog.mjs)
+public/blog-img/

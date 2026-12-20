@@ -58,6 +58,7 @@
     <!-- RESULTADOS -->
     <section class="resultados">
       <div class="container">
+        <h2 class="sr-only">Artículos</h2>
 
         <div class="blog__grid" v-if="articulosFiltrados.length > 0">
           <RouterLink

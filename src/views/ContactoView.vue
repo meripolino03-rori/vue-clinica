@@ -25,7 +25,7 @@
           <p>Completa el formulario y te responderemos a la brevedad.</p>
           <div class="formulario__rapido">
             <div class="rapido__texto">
-              <h4>¿Prefieres otra forma?</h4>
+              <h3>¿Prefieres otra forma?</h3>
               <p>Llámanos directamente o abre la ruta para llegar a la clínica.</p>
             </div>
             <div class="rapido__btns">
@@ -101,6 +101,22 @@
     </section>
    </div>
 
+    <!-- PRIMERA CITA: QUÉ ESPERAR -->
+    <section class="pasos" aria-labelledby="pasos-titulo">
+      <div class="container">
+        <h2 id="pasos-titulo" class="pasos__titulo">¿Qué pasa después de escribirnos?</h2>
+        <ol class="pasos__lista">
+          <li v-for="(p, i) in pasos" :key="p.titulo" class="pasos__item">
+            <span class="pasos__num" aria-hidden="true">{{ i + 1 }}</span>
+            <div>
+              <h3>{{ p.titulo }}</h3>
+              <p>{{ p.texto }}</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <!-- CTA FINAL: REDES -->
     <section class="cta-final">
       <div class="container cta-final__inner">
@@ -123,6 +139,13 @@
 </template>
 
 <script setup>
+// Qué esperar en la primera cita (reduce la incertidumbre, sobre todo de los papás)
+const pasos = [
+  { titulo: 'Te respondemos', texto: 'Por WhatsApp, en horario de atención, y coordinamos el día y la hora que te queden mejor.' },
+  { titulo: 'Te evaluamos con calma', texto: 'Revisamos tu boca (o la de tu hijo), resolvemos tus dudas y no hacemos nada sin explicarte antes.' },
+  { titulo: 'Recibes tu plan', texto: 'Te mostramos las opciones, cuántas citas necesitas y el costo, para que decidas tranquilo.' },
+]
+
 import { SITE, waLink } from '@/config/site.js'
 import dienteOrbita from '@/assets/images/diente-orbita.webp'
 import { ref } from 'vue'
@@ -400,7 +423,7 @@ function enviarFormulario() {
   padding: 1.1rem 1.25rem;
 }
 
-.rapido__texto h4 {
+.rapido__texto h3 {
   font-weight: 700;
   margin-bottom: 0.15rem;
   color: #fff;
@@ -586,6 +609,73 @@ function enviarFormulario() {
 /* ============================================================
    CTA FINAL
 ============================================================ */
+/* ── Primera cita: qué esperar ── */
+.pasos {
+  background: #fff;
+  padding: 4rem 0;
+}
+
+.pasos__titulo {
+  text-align: center;
+  font-weight: 900;
+  color: #134e86;
+  letter-spacing: -0.3px;
+  font-size: var(--text-section-title);
+  margin-bottom: 2.25rem;
+}
+
+.pasos__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  counter-reset: none;
+}
+
+.pasos__item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  padding: 1.4rem 1.4rem 1.5rem;
+  border-radius: 24px;
+  background: #f3f8ff;
+  border: 2px solid #e3efff;
+}
+
+.pasos__num {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #134e86;
+  color: #80e89b;
+  font-weight: 900;
+  font-size: 1.15rem;
+}
+
+.pasos__item h3 {
+  font-weight: 800;
+  color: #134e86;
+  font-size: var(--text-card-title, 1.1rem);
+  margin-bottom: 0.3rem;
+}
+
+.pasos__item p {
+  color: #4b5b70;
+  font-size: var(--text-small);
+  line-height: 1.6;
+  margin: 0;
+}
+
+@media (max-width: 860px) {
+  .pasos__lista { grid-template-columns: 1fr; }
+}
+
 .cta-final {
   background: #8ec5ff;
   padding: 4rem 0;

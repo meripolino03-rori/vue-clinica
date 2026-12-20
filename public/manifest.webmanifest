@@ -1,0 +1,16 @@
+{
+  "name": "Clínica Dental San Martín de Porres",
+  "short_name": "San Martín de Porres",
+  "description": "Clínica odontológica en Huánuco para niños y adultos.",
+  "lang": "es-PE",
+  "start_url": "/vue-clinica/",
+  "scope": "/vue-clinica/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#134e86",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

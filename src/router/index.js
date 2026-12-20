@@ -33,7 +33,7 @@ export const routes = [
     path: '/contacto', name: 'contacto', component: () => import('../views/ContactoView.vue'),
     meta: {
       title: 'Contacto y ubicación en Huánuco | San Martín de Porres',
-      description: 'Visítanos en Jr. 28 de Julio 844, Huánuco. Horarios, teléfono, mapa y WhatsApp para agendar tu cita dental.',
+      description: 'Visítanos en Jr. 28 de Julio 844, Huánuco, frente a la RENIEC. Horarios, teléfono y WhatsApp para agendar tu cita dental.',
     },
   },
   {

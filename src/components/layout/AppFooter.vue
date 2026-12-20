@@ -10,7 +10,7 @@
             <span class="footer__logo-name">San Martín de Porres</span>
             <span class="footer__logo-sub">Clínica Odontológica</span>
           </RouterLink>
-          <p class="footer__desc">Tu sonrisa es nuestra misión. Atención especializada para toda la familia en el corazón de Huánuco.</p>
+          <p class="footer__desc">Tu sonrisa es nuestra misión. Atención cercana para toda la familia en el corazón de Huánuco.</p>
           <div class="footer__social">
             <a :href="SITE.redes.facebook" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook" aria-hidden="true"></i></a>
             <a :href="SITE.redes.instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram" aria-hidden="true"></i></a>
@@ -28,9 +28,9 @@
           </ul>
         </nav>
 
-        <!-- Atención -->
+        <!-- Servicios -->
         <div class="footer__col">
-          <h2 class="footer__title">Atención</h2>
+          <h2 class="footer__title">Servicios</h2>
           <ul>
             <li><RouterLink to="/servicios/infantil">Atención Infantil</RouterLink></li>
             <li><RouterLink to="/servicios/adultos">Atención para Adultos</RouterLink></li>

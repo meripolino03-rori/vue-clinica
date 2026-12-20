@@ -24,7 +24,7 @@
         <RouterLink to="/nosotros" class="navbar__link" @click="closeAll">Nosotros</RouterLink>
         <RouterLink to="/blog" class="navbar__link" @click="closeAll">Blog</RouterLink>
 
-        <!-- Dropdown Atención -->
+        <!-- Dropdown Servicios -->
         <div class="navbar__dropdown" @mouseenter="openDropdown" @mouseleave="closeDropdown">
           <button
             class="navbar__link navbar__dropdown-trigger"
@@ -33,7 +33,7 @@
             aria-haspopup="true"
             @click="toggleDropdown"
           >
-            Atención
+            Servicios
             <i class="bi bi-chevron-down arrow" :class="{ 'arrow--up': dropdownOpen }"></i>
           </button>
           <div class="dropdown__menu" :class="{ 'dropdown__menu--open': dropdownOpen }">
