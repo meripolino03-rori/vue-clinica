@@ -18,24 +18,26 @@
       <div class="container quienes__inner">
 
         <div class="quienes__img">
-          <!-- POLAROID COMPLETA CON IMAGEN Y UBICACIÓN -->
+          <!-- ANTES Y DESPUÉS DE UN CASO REAL -->
           <div class="photobooth">
             <div class="photobooth__frame photobooth__frame--main">
-              <img src="@/assets/images/clinica.webp" alt="Fachada e interior de la Clínica Dental San Martín de Porres en Huánuco" fetchpriority="high" />
+              <AntesDespues
+                :antes="casoAntes"
+                :despues="casoDespues"
+                alt-antes="Antes: mordida cruzada anterior (clase III) en paciente de 11 años"
+                alt-despues="Después de 4 meses de tratamiento interceptivo con brackets"
+              />
             </div>
 
-            <!-- UBICACIÓN DENTRO DEL MARCO POLAROID -->
-            <a href="https://maps.google.com/?q=JR.+28+DE+JULIO+844,+Hu%C3%A1nuco,+Per%C3%BA" target="_blank"
-              rel="noopener noreferrer" class="location-card">
+            <div class="location-card caso-card">
               <div class="location-card__body">
-                <h4> <i class="bi bi-geo-alt-fill"></i> Nuestra ubicación
-                </h4>
+                <h4><i class="bi bi-stars" aria-hidden="true"></i> Antes y después</h4>
                 <p>
-                  Jr. 28 de Julio N.° 844. Pje. Perricholi 129<br />
-                  <small>Frente a la RENIEC</small>
+                  Tratamiento interceptivo de clase III en paciente de 11 años<br />
+                  <small>4 meses de evolución · Desliza para comparar</small>
                 </p>
               </div>
-            </a>
+            </div>
           </div>
         </div>
 
@@ -160,6 +162,9 @@
 
 <script setup>
 import { SITE, waLink, CTA_TEXTO } from '@/config/site.js'
+import AntesDespues from '@/components/AntesDespues.vue'
+import casoAntes from '@/assets/images/caso-clase3-antes.webp'
+import casoDespues from '@/assets/images/caso-clase3-despues.webp'
 const whatsappUrl = waLink('Hola, quisiera agendar una cita en la clínica.')
 
 const valores = [
@@ -277,14 +282,7 @@ const razones = [
   border-radius: 6px;
 }
 
-.photobooth__frame--main img {
-  width: 100%;
-  height: 340px;
-  object-fit: cover;
-  border-radius: 6px;
-  display: block;
-  position: relative;
-}
+.caso-card { cursor: default; }
 
 .photobooth__frame--main::after {
   content: '';

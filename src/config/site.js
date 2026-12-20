@@ -11,9 +11,9 @@ export const SITE = {
   descripcion:
     'Clínica odontológica en Huánuco: odontopediatría, ortodoncia, implantes, limpieza y blanqueamiento dental para niños y adultos. Agenda tu cita por WhatsApp.',
 
-  telefono: '+51934423066',
-  telefonoVisible: '+51 934 423 066',
-  whatsapp: '51934423066',
+  telefono: '+51990980113',
+  telefonoVisible: '+51 990 980 113',
+  whatsapp: '51990980113', // citas y consultas
   email: 'contacto@clinicasanmartin.pe', // ⚠️ verifica que este correo exista
 
   direccion: {
@@ -30,7 +30,7 @@ export const SITE = {
   ],
 
   redes: {
-    facebook: 'https://www.facebook.com/Clinicadentalsanmartindeporres',
+    facebook: 'https://www.facebook.com/joel.ayala.90038882/',
     instagram: 'https://www.instagram.com/dentalsanmartindeporres/',
   },
 
