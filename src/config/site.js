@@ -14,10 +14,13 @@ export const SITE = {
   telefono: '+51990980113',
   telefonoVisible: '+51 990 980 113',
   whatsapp: '51990980113', // citas y consultas
-  email: 'contacto@clinicasanmartin.pe', // ⚠️ verifica que este correo exista
+  // Sin correo confirmado: déjalo vacío y no se muestra en la web.
+  // Cuando la clínica tenga uno real, escríbelo aquí y aparecerá solo.
+  email: '',
 
   direccion: {
     calle: 'Jr. 28 de Julio 844',
+    referencia: 'Pje. Perricholi 129, frente a la RENIEC',
     ciudad: 'Huánuco',
     region: 'Huánuco',
     pais: 'PE',
@@ -34,10 +37,13 @@ export const SITE = {
     instagram: 'https://www.instagram.com/dentalsanmartindeporres/',
   },
 
-  // ⚠️ Completa con los datos reales del titular (aparecen en Aviso legal / Privacidad)
+  // Datos del titular para Aviso legal / Privacidad.
+  // El RUC 20601159067 (Centro Odontológico San Martín de Porres E.I.R.L.) figura en SUNAT
+  // con BAJA DE OFICIO desde el 31/01/2025, por eso NO se usa. Cuando la clínica dé su
+  // razón social y RUC actuales, escríbelos aquí y aparecerán solos.
   titular: {
-    razonSocial: '[RAZÓN SOCIAL DEL TITULAR]',
-    ruc: '[RUC]',
+    razonSocial: '',
+    ruc: '',
   },
 
   // Google Analytics 4: pega tu ID (ej. 'G-XXXXXXXXXX').

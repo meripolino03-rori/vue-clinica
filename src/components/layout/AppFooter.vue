@@ -43,7 +43,8 @@
           <ul class="footer__contact">
             <li>
               <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
-              {{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}
+              {{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}<br />
+              <small class="footer__ref">{{ SITE.direccion.referencia }}</small>
             </li>
             <li v-for="h in SITE.horarios" :key="h.dias">
               <i class="bi bi-clock-fill" aria-hidden="true"></i>
@@ -53,7 +54,7 @@
               <i class="bi bi-telephone-fill" aria-hidden="true"></i>
               <a :href="`tel:${SITE.telefono}`">{{ SITE.telefonoVisible }}</a>
             </li>
-            <li>
+            <li v-if="SITE.email">
               <i class="bi bi-envelope-fill" aria-hidden="true"></i>
               <a :href="`mailto:${SITE.email}`">{{ SITE.email }}</a>
             </li>
@@ -216,6 +217,7 @@ const year = new Date().getFullYear()
 }
 
 .footer__contact a { overflow-wrap: anywhere; }
+.footer__ref { color: rgba(255, 255, 255, 0.6); font-size: 0.85rem; }
 
 /* Bottom */
 .footer__bottom {

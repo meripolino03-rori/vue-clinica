@@ -10,11 +10,11 @@
         <h2>1. Titular de la web</h2>
         <ul>
           <li><strong>Nombre comercial:</strong> {{ SITE.nombre }}</li>
-          <li><strong>Razón social:</strong> {{ SITE.titular.razonSocial }}</li>
-          <li><strong>RUC:</strong> {{ SITE.titular.ruc }}</li>
-          <li><strong>Dirección:</strong> {{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}, Perú</li>
-          <li><strong>Teléfono:</strong> {{ SITE.telefonoVisible }}</li>
-          <li><strong>Correo:</strong> {{ SITE.email }}</li>
+          <li v-if="SITE.titular.razonSocial"><strong>Razón social:</strong> {{ SITE.titular.razonSocial }}</li>
+          <li v-if="SITE.titular.ruc"><strong>RUC:</strong> {{ SITE.titular.ruc }}</li>
+          <li><strong>Dirección:</strong> {{ SITE.direccion.calle }} ({{ SITE.direccion.referencia }}), {{ SITE.direccion.ciudad }}, Perú</li>
+          <li><strong>Teléfono / WhatsApp:</strong> {{ SITE.telefonoVisible }}</li>
+          <li v-if="SITE.email"><strong>Correo:</strong> {{ SITE.email }}</li>
         </ul>
 
         <h2>2. Objeto</h2>
@@ -30,7 +30,7 @@
         <p>Procuramos que la información sea correcta y esté actualizada, pero no garantizamos la ausencia de errores. No nos hacemos responsables del contenido de webs de terceros enlazadas desde aquí (por ejemplo, WhatsApp, Facebook, Instagram o mapas).</p>
 
         <h2>6. Libro de Reclamaciones</h2>
-        <p>Conforme al Código de Protección y Defensa del Consumidor, puedes solicitar el Libro de Reclamaciones en nuestro local o escribirnos a {{ SITE.email }}.</p>
+        <p>Conforme al Código de Protección y Defensa del Consumidor, puedes solicitar el Libro de Reclamaciones en nuestro local o escribirnos por WhatsApp al {{ SITE.telefonoVisible }}{{ SITE.email ? ` o a ${SITE.email}` : '' }}.</p>
 
         <h2>7. Legislación aplicable</h2>
         <p>Este aviso se rige por la legislación peruana.</p>
@@ -42,7 +42,7 @@
         <p>En {{ SITE.nombre }} protegemos tus datos personales conforme a la Ley N.º 29733, Ley de Protección de Datos Personales, y su Reglamento (Decreto Supremo N.º 016-2024-JUS).</p>
 
         <h2>1. Responsable del tratamiento</h2>
-        <p>{{ SITE.titular.razonSocial }} (RUC {{ SITE.titular.ruc }}), con domicilio en {{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}. Contacto: {{ SITE.email }} · {{ SITE.telefonoVisible }}.</p>
+        <p>{{ SITE.titular.razonSocial || SITE.nombre }}<template v-if="SITE.titular.ruc"> (RUC {{ SITE.titular.ruc }})</template>, con domicilio en {{ SITE.direccion.calle }}, {{ SITE.direccion.ciudad }}. Contacto: {{ SITE.telefonoVisible }}<template v-if="SITE.email"> · {{ SITE.email }}</template>.</p>
 
         <h2>2. Qué datos recogemos</h2>
         <ul>
@@ -67,7 +67,7 @@
         <p>Al usar el formulario, el mensaje se abre en WhatsApp (Meta Platforms), que lo procesa según su propia política. Si aceptas la analítica, Google Analytics recibe datos de navegación. Estos proveedores pueden almacenar información fuera del Perú.</p>
 
         <h2>6. Tus derechos</h2>
-        <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO) escribiendo a {{ SITE.email }} con tu nombre y una copia de tu documento de identidad. Si no quedas conforme con la respuesta, puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
+        <p>Puedes ejercer tus derechos de acceso, rectificación, cancelación y oposición (ARCO) escribiéndonos por WhatsApp al {{ SITE.telefonoVisible }}{{ SITE.email ? ` o a ${SITE.email}` : '' }} con tu nombre y una copia de tu documento de identidad, o acudiendo a nuestro local. Si no quedas conforme con la respuesta, puedes acudir a la Autoridad Nacional de Protección de Datos Personales del Ministerio de Justicia y Derechos Humanos.</p>
 
         <h2>7. Seguridad</h2>
         <p>La web se sirve mediante conexión cifrada (HTTPS) y aplicamos medidas razonables para proteger tu información.</p>

@@ -41,9 +41,11 @@
 
           <h2>¿Quiénes somos?</h2>
           <p>
-            En Clínica San Martín creemos que una buena atención comienza <mark class="clave">escuchándote</mark>.
-            Por eso, nos tomamos el tiempo para conocer tus necesidades, resolver tus
-            dudas y ayudarte a <mark class="clave">recuperar la confianza en tu sonrisa</mark>.
+            En la Clínica Dental San Martín de Porres, frente a la RENIEC en el centro de Huánuco,
+            cuidamos la salud bucal de niños y adultos con odontología general, odontopediatría y
+            tratamientos integrales. Creemos que una buena atención comienza <mark class="clave">escuchándote</mark>:
+            nos tomamos el tiempo para conocer tus necesidades, resolver tus dudas y ayudarte a
+            <mark class="clave">recuperar la confianza en tu sonrisa</mark>.
           </p>
 
           <p>

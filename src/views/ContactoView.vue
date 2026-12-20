@@ -46,7 +46,7 @@
                   <h3>{{ item.titulo }}</h3>
                 </div>
                 <p v-for="linea in item.lineas" :key="linea">
-                  <a v-if="item.href" :href="item.href">{{ linea }}</a>
+                  <a v-if="item.href" :href="item.href" :target="item.externo ? '_blank' : undefined" :rel="item.externo ? 'noopener noreferrer' : undefined">{{ linea }}</a>
                   <template v-else>{{ linea }}</template>
                 </p>
               </div>
@@ -132,9 +132,11 @@ import { trackEvent } from '@/composables/useConsent.js'
 const mapsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Jr. 28 de Julio 844, Huánuco, Perú')
 
 const infoItems = [
-  { icono: 'bi bi-geo-alt-fill',   titulo: 'Dirección', lineas: ['Jr. 28 de Julio 844', 'Huánuco, Perú'] },
+  { icono: 'bi bi-geo-alt-fill',   titulo: 'Dirección', lineas: [`${SITE.direccion.calle}, ${SITE.direccion.ciudad}`, SITE.direccion.referencia] },
   { icono: 'bi bi-telephone-fill', titulo: 'Teléfono',  lineas: [SITE.telefonoVisible], href: `tel:${SITE.telefono}` },
-  { icono: 'bi bi-envelope-fill',  titulo: 'Correo',    lineas: [SITE.email.replace('@', '@\u200b')], href: `mailto:${SITE.email}` },
+  SITE.email
+    ? { icono: 'bi bi-envelope-fill', titulo: 'Correo', lineas: [SITE.email.replace('@', '@\u200b')], href: `mailto:${SITE.email}` }
+    : { icono: 'bi bi-facebook', titulo: 'Facebook', lineas: ['Clínica Dental San Martín de Porres'], href: SITE.redes.facebook, externo: true },
   { icono: 'bi bi-clock-fill',     titulo: 'Horarios',  lineas: SITE.horarios.map(h => `${h.dias}: ${h.horas}`) },
 ]
 

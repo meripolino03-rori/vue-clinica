@@ -44,7 +44,7 @@ const jsonLd = {
   image: `${SITE.url}/og-image.jpg`,
   logo: `${SITE.url}/icon-512.png`,
   telephone: SITE.telefono,
-  email: SITE.email,
+  ...(SITE.email ? { email: SITE.email } : {}),
   address: {
     '@type': 'PostalAddress',
     streetAddress: SITE.direccion.calle,

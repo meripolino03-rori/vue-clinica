@@ -30,7 +30,8 @@
       @pointerdown.stop
       @click.stop="infoAbierta = !infoAbierta"
     >
-      <i :class="infoAbierta ? 'bi bi-x-lg' : 'bi bi-info-lg'" aria-hidden="true"></i>
+      <i :class="infoAbierta ? 'bi bi-x-lg' : 'bi bi-hand-index-thumb-fill'" aria-hidden="true"></i>
+      <span v-if="!infoAbierta" class="ad__info-txt">Ver el caso</span>
     </button>
     <Transition name="ad-info">
       <div v-if="infoAbierta" class="ad__info" @pointerdown.stop>
@@ -200,23 +201,56 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   top: 14px;
   right: 14px;
   z-index: 6;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255, 255, 255, 0.6);
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: #fff;
-  font-size: 1.05rem;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 0.95rem;
+  border-radius: 999px;
+  border: 2px solid #fff;
+  background: #80e89b;
+  color: #134e86;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 0.88rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 6px;
   cursor: pointer;
-  transition: background 0.2s, color 0.2s, transform 0.2s;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s, background 0.2s;
 }
 
-.ad__info-btn:hover { background: #fff; color: #134e86; transform: scale(1.06); }
+.ad__info-btn[aria-expanded="true"] { padding: 0; width: 40px; }
+
+/* Pulso suave para invitar a tocar */
+.ad__info-btn[aria-expanded="false"]::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid #80e89b;
+  animation: ad-pulso 2.2s ease-out infinite;
+  pointer-events: none;
+}
+
+@keyframes ad-pulso {
+  0%   { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.35, 1.6); opacity: 0; }
+}
+
+.ad__info-btn i { font-size: 1rem; }
+.ad__info-btn[aria-expanded="false"] i { animation: ad-tap 2.2s ease-in-out infinite; }
+
+@keyframes ad-tap {
+  0%, 60%, 100% { transform: translateY(0); }
+  70%           { transform: translateY(2px) scale(0.92); }
+}
+
+.ad__info-btn:hover { transform: scale(1.05); background: #6add89; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ad__info-btn::after, .ad__info-btn i { animation: none !important; }
+}
 .ad__info-btn:focus-visible { outline: 3px solid #80e89b; outline-offset: 2px; }
 
 .ad__info {
