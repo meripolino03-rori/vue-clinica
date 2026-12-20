@@ -45,16 +45,15 @@
             liderado por la <strong class="clave">Dra. Deysi Solorzano</strong>, odontopediatra, y el
             <strong class="clave">Dr. Lincol Poma</strong>, ortodoncista. Frente a la RENIEC, en el centro de la
             ciudad, atendemos a niños y adultos con odontología general, odontopediatría, ortodoncia y
-            tratamientos integrales. Creemos que una buena atención comienza escuchándote: nos tomamos
-            el tiempo para conocer tus necesidades, resolver tus dudas y ayudarte a
-            <mark class="clave">recuperar la confianza en tu sonrisa</mark>.
+            tratamientos integrales.
           </p>
 
           <p>
-            Nos gusta <mark class="clave">explicarte cada paso con claridad</mark>, ofrecerte las mejores
-            alternativas para tu caso y <mark class="clave">acompañarte durante todo tu tratamiento</mark> para
-            que te sientas seguro y confiado en cada decisión. Porque tu sonrisa merece
-            una atención que te haga sentir cómodo y seguro.
+            Creemos que una buena atención comienza escuchándote. Nos gusta
+            <mark class="clave">explicarte cada paso con claridad</mark>, ofrecerte las mejores alternativas para
+            tu caso y <mark class="clave">acompañarte durante todo tu tratamiento</mark> para que te sientas seguro
+            y confiado en cada decisión. Porque tu sonrisa merece una atención que te haga sentir cómodo
+            y seguro.
           </p>
         </div>
       </div>

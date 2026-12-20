@@ -205,7 +205,7 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   height: 40px;
   padding: 0 0.95rem;
   border-radius: 999px;
-  border: 2px solid #fff;
+  border: 0;
   background: #80e89b;
   color: #134e86;
   font-family: inherit;
@@ -222,35 +222,10 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
 
 .ad__info-btn[aria-expanded="true"] { padding: 0; width: 40px; }
 
-/* Pulso suave para invitar a tocar */
-.ad__info-btn[aria-expanded="false"]::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  border: 2px solid #80e89b;
-  animation: ad-pulso 2.2s ease-out infinite;
-  pointer-events: none;
-}
-
-@keyframes ad-pulso {
-  0%   { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(1.35, 1.6); opacity: 0; }
-}
-
 .ad__info-btn i { font-size: 1rem; }
-.ad__info-btn[aria-expanded="false"] i { animation: ad-tap 2.2s ease-in-out infinite; }
-
-@keyframes ad-tap {
-  0%, 60%, 100% { transform: translateY(0); }
-  70%           { transform: translateY(2px) scale(0.92); }
-}
-
 .ad__info-btn:hover { transform: scale(1.05); background: #6add89; }
 
-@media (prefers-reduced-motion: reduce) {
-  .ad__info-btn::after, .ad__info-btn i { animation: none !important; }
-}
+
 .ad__info-btn:focus-visible { outline: 3px solid #80e89b; outline-offset: 2px; }
 
 .ad__info {
@@ -261,16 +236,14 @@ onUnmounted(() => window.removeEventListener('pointermove', mover))
   z-index: 5;
   padding: 1rem 1.15rem;
   border-radius: 20px;
-  background: rgba(13, 53, 96, 0.55);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #fff;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  color: #134e86;
   cursor: default;
 }
 
-.ad__info strong { display: block; font-weight: 800; font-size: 1rem; margin-bottom: 0.2rem; }
-.ad__info p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: rgba(255, 255, 255, 0.92); }
+.ad__info strong { display: block; font-weight: 800; font-size: 1rem; margin-bottom: 0.2rem; color: #134e86; }
+.ad__info p { margin: 0; font-size: 0.9rem; line-height: 1.5; color: #4b5563; }
 
 .ad-info-enter-active, .ad-info-leave-active { transition: opacity 0.25s ease, transform 0.25s ease; }
 .ad-info-enter-from, .ad-info-leave-to { opacity: 0; transform: translateY(10px); }
